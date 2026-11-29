@@ -11,16 +11,6 @@
   --polish-lavender: #c9b6e4;
 }
 
-/* One consistent editorial voice: the "Your next move." serif look.
- * Applied to every text-bearing element so no theme can reintroduce
- * a second typeface. Icons and media are untouched.
- */
-html.polish-ready :is(body, h1, h2, h3, h4, h5, h6, p, a, button, input,
-  select, textarea, label, li, td, th, summary, small, strong, b, em,
-  span, div, figcaption, blockquote) {
-  font-family: "Cormorant Garamond", var(--font-serif, Georgia, serif) !important;
-}
-
 /* ---------------------------------------------------------------------------
    Typography, rhythm and depth — quiet, theme-neutral refinements
    --------------------------------------------------------------------------- */
@@ -231,9 +221,8 @@ html.polish-ready :is(.section-head, .section-header, .portal-section-heading) {
    --------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: no-preference) {
   html.polish-ready #loader::before {
-    font-family: "Cormorant Garamond", var(--font-serif, Georgia, serif) !important;
-    font-weight: 600;
-    letter-spacing: .24em !important;
+    font-family: "Cinzel", var(--font-display, Georgia, serif) !important;
+    font-weight: 700;
     background: linear-gradient(90deg,
       #C9A86A 0%, #E6DED4 38%, #C14A54 70%, #7d6a82 100%);
     background-size: 200% 100%;
@@ -250,11 +239,6 @@ html.polish-ready :is(.section-head, .section-header, .portal-section-heading) {
   0%, 100% { background-position: 0% 50%; }
   50%      { background-position: 100% 50%; }
 }
-/* Re-declared to match the narrower serif wordmark. */
-@keyframes ww-loader-arrive {
-  from { opacity: 0; transform: translateY(-8px); letter-spacing: .34em; }
-  to   { opacity: 1; transform: none; letter-spacing: .24em; }
-}
 
 /* ---------------------------------------------------------------------------
    Reduced motion — everything settled, nothing hidden or animated
@@ -267,9 +251,6 @@ html.polish-ready :is(.section-head, .section-header, .portal-section-heading) {
   }
   html.polish-ready .fog::after { display: none; }
   html.polish-ready #loader::before {
-    font-family: "Cormorant Garamond", var(--font-serif, Georgia, serif) !important;
-    font-weight: 600;
-    letter-spacing: .24em !important;
     background: none !important;
     -webkit-text-fill-color: currentColor;
     color: var(--crimson-bright, #C14A54) !important;
