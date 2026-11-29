@@ -52,14 +52,6 @@
     background-color: #f2eee5;
     color: #101b2c;
   }
-  body.cinema-page.cinema-paper .nav-links {
-    background: rgba(242, 238, 229, .85);
-    border-color: rgba(16, 27, 44, .18);
-  }
-  body.cinema-page.cinema-paper .nav-links > a[aria-current] {
-    background-color: #101b2c;
-    color: #f2eee5;
-  }
   body.cinema-page .journey-bottom { display: none !important; }
 }
 
@@ -156,17 +148,6 @@
     stroke-linecap: round;
     stroke-linejoin: round;
   }
-  body.cinema-page.cinema-paper .journey-bottom {
-    background: rgba(242, 238, 229, .98);
-    border-top-color: rgba(16, 27, 44, .18);
-  }
-  body.cinema-page.cinema-paper .journey-bottom a { color: #536172; }
-  body.cinema-page.cinema-paper .journey-bottom a[aria-current] {
-    background-color: #101b2c;
-    color: #f2eee5;
-    box-shadow: inset 0 -2px #d49b70;
-  }
-
   body.cinema-page { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
   body.cinema-page .showcase-apply-shortcut {
     bottom: calc(86px + env(safe-area-inset-bottom));
@@ -216,17 +197,6 @@ body.cinema-page .nav-links > a[aria-current] {
   color: #f2eee5;
   box-shadow: inset 0 0 0 1px rgba(242, 238, 229, .32);
 }
-body.cinema-page.cinema-paper .nav-links {
-  background-color: rgba(242, 238, 229, .72);
-  background-image: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .45) 50%, transparent 70%);
-  border-color: rgba(16, 27, 44, .18);
-}
-body.cinema-page.cinema-paper .nav-links > a[aria-current] {
-  background-color: rgba(16, 27, 44, .88);
-  color: #f2eee5;
-  box-shadow: none;
-}
-
 /* Utility buttons use the same glass, but the bar behind them stays flat. */
 body.cinema-page .nav-actions > a,
 body.cinema-page .nav-actions > button {
@@ -237,13 +207,6 @@ body.cinema-page .nav-actions > button {
   -webkit-backdrop-filter: blur(12px) saturate(135%);
   transition: background-color .35s ease, border-color .35s ease, color .35s ease;
 }
-body.cinema-page.cinema-paper .nav-actions > a,
-body.cinema-page.cinema-paper .nav-actions > button {
-  color: #16263a;
-  background: rgba(242, 238, 229, .62);
-  border-color: rgba(16, 27, 44, .18);
-}
-
 body.cinema-page .navbar.nav-open .nav-links {
   background-color: rgba(8, 14, 25, .88);
   background-image: none;
@@ -260,11 +223,6 @@ body.cinema-page .navbar.nav-open .nav-links {
     animation: ww-glass-pan 18s ease-in-out infinite;
     backdrop-filter: blur(16px) saturate(135%);
     -webkit-backdrop-filter: blur(16px) saturate(135%);
-  }
-  body.cinema-page.cinema-paper .journey-bottom {
-    background-color: rgba(242, 238, 229, .74);
-    background-image: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, .42) 50%, transparent 75%);
-    border-top-color: rgba(16, 27, 44, .16);
   }
 }
 
