@@ -265,10 +265,24 @@ html.polish-ready :is(.section-head, .section-header, .portal-section-heading) {
  */
 html.polish-ready .community-spread figure {
   position: relative;
+  /* Keep the tall 480x854 clip fully inside the viewport (including the
+     caption) so it fits on smaller screens and when zoomed out. */
+  width: min(100%, 440px, calc((100svh - 210px) * 480 / 854));
   border: 1px solid color-mix(in srgb, var(--polish-lavender) 58%, transparent);
   border-radius: 16px;
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--polish-lavender) 14%, transparent),
               0 24px 60px rgba(125, 106, 130, .22);
+}
+html.polish-ready .community-spread video {
+  width: 100%;
+  height: auto;
+  max-height: calc(100svh - 210px);
+  aspect-ratio: 480 / 854;
+  object-fit: contain;
+}
+html.polish-ready .community-spread figcaption {
+  flex-wrap: wrap;
+  line-height: 1.4;
 }
 @media (prefers-reduced-motion: no-preference) {
   @keyframes ww-lavender-breathe {
