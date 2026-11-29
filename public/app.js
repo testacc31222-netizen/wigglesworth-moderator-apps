@@ -1857,6 +1857,31 @@ function setStage(pct, text){
   if(txt && text) txt.textContent = text;
 }
 function maybeOpenLoader(){ if(pageReady && minTime) openLoader(); }
+
+// The intro used to clear after 2200ms. Hold it 3500ms longer so the
+// refined loader animation is actually visible on fast connections.
+const LOADER_MIN_MS = 2200 + 3500;
+const loaderStartedAt = (typeof performance !== 'undefined' && performance.now)
+  ? performance.now() : Date.now();
+function loaderNow(){
+  return (typeof performance !== 'undefined' && performance.now)
+    ? performance.now() : Date.now();
+}
+function tickLoaderStage(){
+  const el = document.getElementById('loader');
+  if(!el || el.classList.contains('open')) return;
+  const elapsed = loaderNow() - loaderStartedAt;
+  if(elapsed >= LOADER_MIN_MS) return;
+  const pct = Math.min(96, Math.round(12 + (elapsed / LOADER_MIN_MS) * 84));
+  if(pct >= loadPct){
+    const label = elapsed < 1600 ? 'Waking the server…'
+      : elapsed < 3000 ? 'Contacting HQ…'
+      : elapsed < 4400 ? 'Loading roles…'
+      : 'Polishing pixels…';
+    setStage(pct, label);
+  }
+  requestAnimationFrame(tickLoaderStage);
+}
 function showLoadError(){
   openLoader();
   document.body.style.overflow = '';
@@ -1883,12 +1908,13 @@ function openLoader(){
   document.body.style.overflow = '';
   setTimeout(()=>{ l.style.display = 'none'; }, 1600);
 }
-setTimeout(()=>{ minTime = true; maybeOpenLoader(); }, 2200);
+setTimeout(()=>{ minTime = true; maybeOpenLoader(); }, LOADER_MIN_MS);
 setTimeout(()=>{ if(!pageReady) openLoader(); }, 120000);
 window.addEventListener('load', ()=>setStage(55, 'Waking the visuals…'));
 window.addEventListener('DOMContentLoaded', ()=>{
   document.body.style.overflow = 'hidden';
   setStage(12, 'Waking the server…');
+  requestAnimationFrame(tickLoaderStage);
   $('editor').addEventListener('input', markDirty);
   $('editor').addEventListener('change', markDirty);
   const dz = $('evdrop'), fz = $('r_files');
