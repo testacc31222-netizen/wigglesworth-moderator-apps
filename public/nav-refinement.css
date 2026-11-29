@@ -168,3 +168,100 @@
     bottom: calc(86px + env(safe-area-inset-bottom));
   }
 }
+
+/* ---------- Glass header: no flat white flash on light sections ----------
+   cinema.js toggles .cinema-paper while scrolling over light sections, and the
+   older themes swap the header to an almost-opaque cream (#f2eee5f5). These
+   overrides keep both modes translucent, blurred and slowly shifting so the
+   top always reads as glass instead of a bright bar. */
+@keyframes ww-glass-pan {
+  0%, 100% { background-position: 170% 0, 0 0; }
+  50%      { background-position: -70% 0, 0 0; }
+}
+
+body.cinema-page .navbar,
+body.cinema-page.application-focus .navbar {
+  background-color: rgba(8, 14, 25, .62);
+  background-image:
+    linear-gradient(110deg, transparent 24%, rgba(176, 213, 236, .11) 45%, transparent 66%),
+    linear-gradient(180deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, 0));
+  background-size: 220% 100%, auto;
+  animation: ww-glass-pan 18s ease-in-out infinite;
+  border-bottom: 1px solid rgba(176, 213, 236, .22);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .22);
+  transition: background-color .35s ease, border-color .35s ease, color .35s ease;
+}
+
+body.cinema-page.cinema-paper .navbar,
+body.cinema-page.portal-account .top {
+  color: #16263a;
+  background-color: rgba(242, 238, 229, .64);
+  background-image:
+    linear-gradient(110deg, transparent 24%, rgba(255, 255, 255, .38) 45%, transparent 66%),
+    linear-gradient(180deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, 0));
+  background-size: 220% 100%, auto;
+  animation: ww-glass-pan 18s ease-in-out infinite;
+  border-bottom: 1px solid rgba(16, 27, 44, .16);
+  backdrop-filter: blur(18px) saturate(125%);
+  -webkit-backdrop-filter: blur(18px) saturate(125%);
+  box-shadow: 0 8px 26px rgba(16, 27, 44, .12);
+}
+
+body.cinema-page .nav-links {
+  background-color: rgba(8, 14, 25, .5);
+  background-image: linear-gradient(110deg, transparent 30%, rgba(176, 213, 236, .12) 50%, transparent 70%);
+  background-size: 220% 100%;
+  animation: ww-glass-pan 18s ease-in-out infinite;
+  backdrop-filter: blur(12px) saturate(135%);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+}
+body.cinema-page .nav-links > a[aria-current] {
+  background: rgba(242, 238, 229, .17);
+  color: #f2eee5;
+  box-shadow: inset 0 0 0 1px rgba(242, 238, 229, .32);
+}
+body.cinema-page.cinema-paper .nav-links {
+  background-color: rgba(242, 238, 229, .72);
+  background-image: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .45) 50%, transparent 70%);
+  border-color: rgba(16, 27, 44, .18);
+}
+body.cinema-page.cinema-paper .nav-links > a[aria-current] {
+  background: rgba(16, 27, 44, .88);
+  color: #f2eee5;
+  box-shadow: none;
+}
+
+body.cinema-page .navbar.nav-open .nav-links {
+  background-color: rgba(8, 14, 25, .88);
+  background-image: none;
+  animation: none;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+@media (max-width: 1023px) {
+  body.cinema-page .journey-bottom {
+    background-color: rgba(8, 14, 25, .82);
+    background-image: linear-gradient(110deg, transparent 25%, rgba(176, 213, 236, .1) 50%, transparent 75%);
+    background-size: 220% 100%;
+    animation: ww-glass-pan 18s ease-in-out infinite;
+    backdrop-filter: blur(16px) saturate(135%);
+    -webkit-backdrop-filter: blur(16px) saturate(135%);
+  }
+  body.cinema-page.cinema-paper .journey-bottom {
+    background-color: rgba(242, 238, 229, .74);
+    background-image: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, .42) 50%, transparent 75%);
+    border-top-color: rgba(16, 27, 44, .16);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.cinema-page .navbar,
+  body.cinema-page.portal-account .top,
+  body.cinema-page .nav-links,
+  body.cinema-page .journey-bottom {
+    animation: none;
+  }
+}
