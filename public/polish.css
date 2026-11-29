@@ -1,0 +1,260 @@
+/* Final visual-polish layer.
+ *
+ * Loaded after every theme stylesheet. It never removes markup, IDs, handlers,
+ * or state classes. All motion is additive, opt-out via prefers-reduced-motion,
+ * and driven by marker classes added by polish.js.
+ */
+:root {
+  --polish-ease: cubic-bezier(.22, .61, .36, 1);
+  --polish-line: rgba(170, 165, 160, .18);
+  --polish-shadow: 0 18px 44px rgba(0, 0, 0, .22);
+}
+
+/* ---------------------------------------------------------------------------
+   Typography, rhythm and depth — quiet, theme-neutral refinements
+   --------------------------------------------------------------------------- */
+html.polish-ready :is(.section-head h2, .section-header h2, .portal-section-heading h2,
+  .community-title h2, .world-editorial h2, .application-heading h2,
+  .form-section-heading h3, .account-shell h2, .dlg h2) {
+  font-family: "Cinzel", var(--font-display, Georgia, serif);
+  font-weight: 600;
+  letter-spacing: .015em;
+  line-height: 1.18;
+}
+
+html.polish-ready :is(.world-note p, .community-note p, .role-copy p,
+  .portal-section-heading p, .faq-item p, .community-card p) {
+  font-family: "Cormorant Garamond", var(--font-serif, Georgia, serif);
+  font-size: 1.07em;
+  line-height: 1.62;
+  letter-spacing: .003em;
+}
+
+html.polish-ready :is(.panel, .card, .role-row, .team-card, .submission,
+  .ticket-row, .app, .faq-item, .dashboard-card, .account-card, .notice) {
+  border-color: var(--polish-line);
+  border-radius: 14px;
+}
+
+html.polish-ready :is(.section-head, .section-header, .portal-section-heading) {
+  margin-bottom: clamp(18px, 2.4vw, 32px);
+}
+
+/* ---------------------------------------------------------------------------
+   Scroll reveal — small, calm entrances; state owned by polish.js
+   --------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  html.polish-ready .ww-reveal {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+    transition: opacity .65s var(--polish-ease), transform .65s var(--polish-ease);
+  }
+  html.polish-ready .ww-reveal.ww-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Atmospheric movement — very low opacity, compositor-friendly transforms
+   --------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  html.polish-ready .fog::after {
+    content: "";
+    position: absolute;
+    inset: -8%;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 22% 30%, rgba(193, 74, 84, .10), transparent 58%),
+      radial-gradient(ellipse at 78% 68%, rgba(201, 168, 106, .09), transparent 60%);
+    animation: ww-polish-atmos 34s ease-in-out infinite alternate;
+    will-change: transform, opacity;
+  }
+  html.polish-ready .specks i,
+  html.polish-ready #embers i {
+    animation-duration: 12s;
+  }
+  html.polish-ready .orn b,
+  html.polish-ready .cnr {
+    transition: opacity .5s ease;
+  }
+}
+
+@keyframes ww-polish-atmos {
+  from { transform: translate3d(-2%, 1%, 0) scale(1); opacity: .55; }
+  to   { transform: translate3d(3%, -2%, 0) scale(1.08); opacity: 1; }
+}
+
+/* ---------------------------------------------------------------------------
+   Buttons and cards — tactile but restrained
+   --------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  html.polish-ready :is(a, button, summary) {
+    transition: color .25s ease, background-color .25s ease,
+      border-color .25s ease, box-shadow .25s ease;
+  }
+  html.polish-ready :is(.card, .panel, .role-row, .team-card, .submission,
+    .ticket-row, .app, .dashboard-card, .showcase-card, .feature-card,
+    .contact-card, .info-card, .rule-card) {
+    transition: transform .28s var(--polish-ease), box-shadow .28s var(--polish-ease),
+      border-color .28s ease, background-color .28s ease;
+  }
+  html.polish-ready :is(.card, .panel, .role-row, .team-card, .submission,
+    .ticket-row, .app, .dashboard-card, .showcase-card, .feature-card,
+    .contact-card, .info-card, .rule-card):not(#editor):hover {
+    transform: translate3d(0, -2px, 0);
+    box-shadow: var(--polish-shadow);
+    border-color: rgba(201, 168, 106, .34);
+  }
+  html.polish-ready :is(.hero-discover, .detail-apply, .btn-primary,
+    .btn-confirm, .primary, .step-next, .step-submit) {
+    transition: transform .25s var(--polish-ease), box-shadow .25s ease,
+      border-color .25s ease, background-color .25s ease;
+  }
+  html.polish-ready :is(.hero-discover, .detail-apply, .btn-primary,
+    .btn-confirm, .primary, .step-next, .step-submit):hover {
+    transform: translate3d(0, -2px, 0);
+    box-shadow: 0 12px 26px rgba(166, 44, 53, .22);
+  }
+  html.polish-ready :is(.hero-discover, .detail-apply, .btn-primary,
+    .btn-confirm, .primary, .step-next, .step-submit):active {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   FAQ accordion — native <details> behaviour is untouched
+   --------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  html.polish-ready .faq-item summary {
+    transition: color .3s ease, padding .3s var(--polish-ease),
+      background-color .3s ease;
+  }
+  html.polish-ready .faq-item[open] summary {
+    color: var(--crimson-bright, #C14A54);
+  }
+  html.polish-ready .faq-item.ww-faq-opening > p {
+    animation: ww-faq-in .42s var(--polish-ease) both;
+  }
+  html.polish-ready .faq-item.ww-faq-closing > p {
+    animation: ww-faq-out .32s ease both;
+  }
+}
+
+@keyframes ww-faq-in {
+  from { opacity: 0; transform: translate3d(0, -7px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes ww-faq-out {
+  from { opacity: 1; transform: none; }
+  to   { opacity: 0; transform: translate3d(0, -5px, 0); }
+}
+
+/* ---------------------------------------------------------------------------
+   Counters — animate the wrapper, never the digits app.js rewrites
+   --------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  html.polish-ready .ww-count-pop {
+    animation: ww-count-pop .6s var(--polish-ease);
+  }
+}
+@keyframes ww-count-pop {
+  0%   { transform: scale(1); opacity: 1; }
+  38%  { transform: scale(1.09); color: var(--crimson-bright, #C14A54); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ---------------------------------------------------------------------------
+   Page, step and modal transitions
+   --------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  html.polish-ready body.application-focus #applyCard,
+  html.polish-ready body.application-received #success,
+  html.polish-ready #ticketCreated,
+  html.polish-ready #reportDone,
+  html.polish-ready #statusResult.shown {
+    animation: ww-panel-in .48s var(--polish-ease) both;
+  }
+  html.polish-ready .step-link {
+    transition: color .3s ease, background-color .3s ease,
+      border-color .3s ease, transform .3s var(--polish-ease);
+  }
+  html.polish-ready .step-link.active {
+    transform: translate3d(2px, 0, 0);
+  }
+  html.polish-ready #codeModal .dlg.ww-modal-open {
+    animation: ww-modal-in .34s var(--polish-ease) both;
+  }
+  html.polish-ready dialog[open] {
+    animation: ww-modal-in .32s var(--polish-ease) both;
+  }
+  html.polish-ready dialog[open]::backdrop {
+    animation: ww-backdrop-in .32s ease both;
+  }
+  html.polish-ready .msg.busy,
+  html.polish-ready .msg.ok,
+  html.polish-ready .msg.err {
+    animation: ww-msg-in .3s ease both;
+  }
+}
+
+@keyframes ww-panel-in {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes ww-modal-in {
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(.985); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes ww-backdrop-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes ww-msg-in {
+  from { opacity: .4; transform: translate3d(0, 4px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------------------------------------------------------------------------
+   Loading screen wordmark — site display font + full brand palette
+   --------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  html.polish-ready #loader::before {
+    font-family: "Cinzel", var(--font-display, Georgia, serif) !important;
+    font-weight: 700;
+    background: linear-gradient(90deg,
+      #C9A86A 0%, #E6DED4 38%, #C14A54 70%, #7d6a82 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 2px 12px rgba(193, 74, 84, .28));
+    animation: ww-loader-arrive 1s ease both, ww-polish-wordmark 5.5s ease-in-out 1s infinite;
+  }
+}
+@keyframes ww-polish-wordmark {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+/* ---------------------------------------------------------------------------
+   Reduced motion — everything settled, nothing hidden or animated
+   --------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html.polish-ready .ww-reveal,
+  html.polish-ready .ww-reveal.ww-in {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  html.polish-ready .fog::after { display: none; }
+  html.polish-ready #loader::before {
+    background: none !important;
+    -webkit-text-fill-color: currentColor;
+    color: var(--crimson-bright, #C14A54) !important;
+    text-shadow: 0 0 18px rgba(193, 74, 84, .35);
+    filter: none;
+    animation: none !important;
+  }
+}
