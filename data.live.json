@@ -4247,7 +4247,7 @@
       "adminNote": "",
       "email": "rasbery194@gmail.com",
       "emailUpdates": true,
-      "accountId": "acc_123857c4ba8de1233806e521",
+      "accountId": "acc_d1d57a556050d47bed569527",
       "notifiedStatus": "",
       "username": "NZX",
       "discord": "nzx0187",
@@ -6193,6 +6193,12 @@
   ],
   "audit": [
     {
+      "t": "2026-12-01T15:30:28.709Z",
+      "act": "account_recover",
+      "id": "MOD-H52EDE",
+      "by": ""
+    },
+    {
       "t": "2026-11-19T03:40:05.734Z",
       "act": "account_recover",
       "id": "CC-K5PWTN",
@@ -6782,12 +6788,6 @@
     },
     {
       "t": "2026-11-14T07:16:11.447Z",
-      "act": "config_saved",
-      "id": "",
-      "by": ""
-    },
-    {
-      "t": "2026-11-14T06:23:06.037Z",
       "act": "config_saved",
       "id": "",
       "by": ""
@@ -7917,6 +7917,12 @@
       "id": "acc_37f4e3a656d78b10d62c4f00",
       "email": "lommo9985@gmail.com",
       "createdAt": "2026-11-27T20:51:54.624Z",
+      "emailUpdates": true
+    },
+    {
+      "id": "acc_d1d57a556050d47bed569527",
+      "email": "rasbery194@gmail.com",
+      "createdAt": "2026-12-01T15:30:28.709Z",
       "emailUpdates": true
     }
   ],
