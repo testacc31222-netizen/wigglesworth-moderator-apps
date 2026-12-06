@@ -1217,7 +1217,7 @@ setTimeout(function(){if(!window.__booted)window.__showFatal('Taking too long to
 
     <div id="tab-staffaccounts" class="tabpane">
       <h3>Staff sign-in accounts</h3>
-      <p class="hint">Create a username and password for someone you trust. They sign in at <b>/signin</b> → <b>Staff</b> and can edit the site and review applications. Only the owner can manage these accounts.</p>
+      <p class="hint">Create a username and password for someone you trust. They sign in at <b>/signin</b> → <b>Staff</b>. Staff can edit the site and review applications; reviewers can only review applications. Only the owner can manage these accounts.</p>
       <div id="staffAccountList"></div>
       <form id="staffAccountForm" onsubmit="addStaffAccount(event)" style="margin-top:16px">
         <label for="staffNewUser">New staff username</label>
@@ -1225,7 +1225,7 @@ setTimeout(function(){if(!window.__booted)window.__showFatal('Taking too long to
         <label for="staffNewPass">Password (at least 8 characters)</label>
         <input id="staffNewPass" type="password" autocomplete="new-password" placeholder="Choose a password">
         <label for="staffNewRole">Access level</label>
-        <select id="staffNewRole"><option value="staff">Staff — edit site + accept/deny applications</option><option value="viewer">Viewer — see applications only (no accept/deny)</option><option value="owner">Owner — also manage staff accounts</option></select>
+        <select id="staffNewRole"><option value="staff">Staff — edit site + accept/deny applications</option><option value="viewer">Viewer — see applications only (no accept/deny)</option><option value="owner">Owner — also manage staff accounts</option><option value="reviewer">Reviewer — check applications (approve/deny, AI, notes)</option></select>
         <div class="row"><button type="submit" class="btn-confirm">Add staff account</button></div>
       </form>
       <p id="staffAccountMsg" class="hint" role="status" aria-live="polite"></p>

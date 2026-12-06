@@ -652,6 +652,8 @@ async function initStaffSession(){
   }catch{}
 }
 function isViewer(){ return !!(staffSession && staffSession.role === 'viewer'); }
+function isReviewer(){ return !!(staffSession && staffSession.role === 'reviewer'); }
+function isLimitedStaff(){ return isViewer() || isReviewer(); }
 function applyStaffTabVisibility(){
   const staffBtn = $('tabBtnStaffAccounts');
   if(staffBtn){
@@ -668,26 +670,29 @@ function applyStaffTabVisibility(){
 }
 function applyStaffRoleUI(){
   const viewer = isViewer();
-  if(viewer){
+  const reviewer = isReviewer();
+  const limited = isLimitedStaff();
+  if(limited){
+    const allowed = viewer ? ['apps','staffreview'] : ['staffreview'];
     document.querySelectorAll('#editor .tabs button[data-tab]').forEach(b=>{
       const tab = b.getAttribute('data-tab');
-      b.style.display = (tab === 'apps' || tab === 'staffreview') ? '' : 'none';
+      b.style.display = allowed.includes(tab) ? '' : 'none';
     });
   }
   const saveButtons = '#editor button[onclick="saveConfig()"], #editor button[onclick="resetConfig()"]';
-  document.querySelectorAll(saveButtons).forEach(b=>{ b.style.display = viewer ? 'none' : ''; });
+  document.querySelectorAll(saveButtons).forEach(b=>{ b.style.display = limited ? 'none' : ''; });
   ['exportCSV(','backupAll(','clearSubs('].forEach(fn=>{
-    document.querySelectorAll('#editor button[onclick*="'+fn+'"]').forEach(b=>{ b.style.display = viewer ? 'none' : ''; });
+    document.querySelectorAll('#editor button[onclick*="'+fn+'"]').forEach(b=>{ b.style.display = limited ? 'none' : ''; });
   });
   const restoreBtn = document.querySelector('#editor button[onclick*="restoreFile"]');
-  if(restoreBtn) restoreBtn.style.display = viewer ? 'none' : '';
+  if(restoreBtn) restoreBtn.style.display = limited ? 'none' : '';
   const dirty = $('dirtyDot');
-  if(dirty) dirty.style.display = viewer ? 'none' : '';
-  if(viewer){
+  if(dirty) dirty.style.display = limited ? 'none' : '';
+  if(limited){
     const active = document.querySelector('#editor .tabs button.active');
     if(active && active.style.display === 'none'){
-      const btn = document.querySelector('#editor .tabs button[data-tab="staffreview"]') ||
-                  document.querySelector('#editor .tabs button[data-tab="apps"]');
+      const btn = (reviewer ? null : document.querySelector('#editor .tabs button[data-tab="apps"]')) ||
+                  document.querySelector('#editor .tabs button[data-tab="staffreview"]');
       if(btn) switchTab(btn.getAttribute('data-tab'), btn);
     }
   }
@@ -722,13 +727,13 @@ async function renderStaffAccounts(){
     if(!accounts.length){ list.innerHTML = '<p class="hint">No staff accounts yet.</p>'; return; }
     list.innerHTML = accounts.map(a=>{
       const last = a.lastLoginAt ? new Date(a.lastLoginAt).toLocaleString() : 'never';
-      const roleLabel = a.role === 'owner' ? 'Owner' : a.role === 'viewer' ? 'Viewer (read-only)' : 'Staff';
+      const roleLabel = a.role === 'owner' ? 'Owner' : a.role === 'viewer' ? 'Viewer (read-only)' : a.role === 'reviewer' ? 'Reviewer (applications only)' : 'Staff';
       const opt = (value, label) => `<option value="${value}"${a.role === value ? ' selected' : ''}>${label}</option>`;
       return `<div class="staff-account-item">`
         + `<div><b>${esc(a.username)}</b> <span class="hint">${roleLabel}${a.active === false ? ' · disabled' : ''}</span>`
         + `<br><span class="hint">Added ${esc(String(a.createdAt || '').slice(0,10))} · last sign-in ${esc(last)}</span></div>`
         + `<div class="row" style="margin:0"><select aria-label="Access level for ${esc(a.username)}" onchange="setStaffRole('${esc(a.id)}', this.value)">`
-        + opt('staff','Staff — edit + decide') + opt('viewer','Viewer — read-only') + opt('owner','Owner')
+        + opt('staff','Staff — edit + decide') + opt('viewer','Viewer — read-only') + opt('owner','Owner') + opt('reviewer','Reviewer — apps only')
         + `</select><button type="button" class="btn-small" onclick="resetStaffPassword('${esc(a.id)}')">Set password</button>`
         + `<button type="button" class="btn-small" onclick="removeStaffAccount('${esc(a.id)}')">Remove</button></div>`
         + `</div>`;
@@ -740,7 +745,7 @@ async function addStaffAccount(e){
   const msg = $('staffAccountMsg');
   const username = ($('staffNewUser').value || '').trim().toLowerCase();
   const password = $('staffNewPass').value || '';
-  const role = ['owner','viewer'].includes($('staffNewRole').value) ? $('staffNewRole').value : 'staff';
+  const role = ['owner','viewer','reviewer'].includes($('staffNewRole').value) ? $('staffNewRole').value : 'staff';
   if(!username || password.length < 8){
     msg.textContent = 'Enter a username and a password of at least 8 characters.';
     return;
@@ -1066,7 +1071,7 @@ async function renderSubs(scope=''){
   let subs = await r.json();
   if(!Array.isArray(subs)) subs = [];
   adminCache = subs;
-  if(!readOnly) renderAudit(scope);
+  if(!isLimitedStaff()) renderAudit(scope);
   if(el('appDateFrom')?.value || el('appDateTo')?.value) window.__newestLimit = 0;
   let shown = subs.filter(s=>{
     if(f && s.status!==f) return false;

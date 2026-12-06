@@ -4,7 +4,7 @@
 import { cfg, publicUrl } from '../env.js';
 import { json } from '../http.js';
 import {
-  accountFromReq, staffFromReq, isAdmin, canViewApplications, staffOwner,
+  accountFromReq, staffFromReq, isAdmin, canViewApplications, canReviewApplications, staffOwner,
 } from '../auth.js';
 import { queueMail, flushOutbox } from '../mail.js';
 import { discordNotify } from '../discord.js';
@@ -17,6 +17,7 @@ export function currentStaff(c) { return c.staff || staffFromReq(c.req, c.db, c.
 export function staffId(c) { const s = currentStaff(c); return s ? s.id : ''; }
 export function isStaffAdmin(c) { return isAdmin(c.db, staffId(c), c.req, c.env); }
 export function canStaffView(c) { return canViewApplications(c.db, staffId(c), c.req, c.env); }
+export function canStaffReview(c) { return canReviewApplications(c.db, staffId(c), c.req, c.env); }
 export function isStaffOwner(c) { return staffOwner(c.db, staffId(c), c.req, c.env); }
 
 const FAQ_STOP = new Set('a,an,the,and,or,but,if,then,so,for,to,of,in,on,at,by,do,does,did,is,are,was,were,be,been,am,i,you,he,she,it,we,they,me,him,her,us,them,my,your,his,our,their,what,when,where,who,whom,which,how,why,can,could,should,would,will,just,very,here,there,this,that,these,those,any,all,anyone,anybody,please,thanks,thank,hi,hello,hey,get,got,have,has,had'.split(','));

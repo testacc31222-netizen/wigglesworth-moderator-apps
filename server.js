@@ -684,7 +684,7 @@ function hashStaffPassword(password, saltHex) {
   const salt = Buffer.from(saltHex, 'hex');
   return crypto.scryptSync(String(password), salt, 64).toString('hex');
 }
-const STAFF_ROLES = ['owner', 'staff', 'viewer'];
+const STAFF_ROLES = ['owner', 'staff', 'viewer', 'reviewer'];
 function cleanStaffRole(role) {
   return STAFF_ROLES.includes(role) ? role : 'staff';
 }
@@ -970,6 +970,11 @@ function isAdmin(req, db) {
 // Viewers may list/read applications but cannot change anything.
 function canViewApplications(req, db) {
   return !!staffRole(req, db);
+}
+// Reviewers can decide on applications only; no site editing or staff tools.
+function canReviewApplications(req, db) {
+  const role = staffRole(req, db);
+  return role === 'owner' || role === 'staff' || role === 'reviewer';
 }
 function publicConfig(db) {
   const { editCode, ...rest } = db.config;
@@ -2158,7 +2163,7 @@ app.post('/api/admin/config', adminLimit, express.json({ limit: '8mb' }), (req, 
 // staff can still edit the note afterwards.
 app.post('/api/admin/applications/:id/decision', aiLimit, async (req, res) => {
   const db = loadDB();
-  if (!isAdmin(req, db)) return res.status(401).json({ error: 'Unauthorized' });
+  if (!canReviewApplications(req, db)) return res.status(401).json({ error: 'Unauthorized' });
   if (!validAppId(req.params.id)) return res.status(404).json({ error: 'Not found' });
   const s = db.submissions.find(x => x.appId === req.params.id);
   if (!s) return res.status(404).json({ error: 'Not found' });
@@ -2212,7 +2217,7 @@ app.post('/api/admin/applications/:id/decision', aiLimit, async (req, res) => {
 // Stored on the submission (one AI call per application; "Re-summarize" overwrites it).
 app.post('/api/admin/applications/:id/summarize', aiLimit, async (req, res) => {
   const db = loadDB();
-  if (!isAdmin(req, db)) return res.status(401).json({ error: 'Unauthorized' });
+  if (!canReviewApplications(req, db)) return res.status(401).json({ error: 'Unauthorized' });
   if (!validAppId(req.params.id)) return res.status(404).json({ error: 'Not found' });
   const s = db.submissions.find(x => x.appId === req.params.id);
   if (!s) return res.status(404).json({ error: 'Not found' });
@@ -2266,7 +2271,7 @@ app.post('/api/admin/ai-check', aiLimit, async (req, res) => {
 
 app.post('/api/admin/applications/:id/status', adminLimit, async (req, res) => {
   const db = loadDB();
-  if (!isAdmin(req, db)) return res.status(401).json({ error: 'Unauthorized' });
+  if (!canReviewApplications(req, db)) return res.status(401).json({ error: 'Unauthorized' });
   if (!validAppId(req.params.id)) return res.status(404).json({ error: 'Not found' });
   const s = db.submissions.find(x => x.appId === req.params.id);
   if (!s) return res.status(404).json({ error: 'Not found' });
@@ -2312,7 +2317,7 @@ app.post('/api/admin/applications/:id/status', adminLimit, async (req, res) => {
 // had not joined yet or the bot permissions were wrong at approval time.
 app.post('/api/admin/applications/:id/role', adminLimit, async (req, res) => {
   const db = loadDB();
-  if (!isAdmin(req, db)) return res.status(401).json({ error: 'Unauthorized' });
+  if (!canReviewApplications(req, db)) return res.status(401).json({ error: 'Unauthorized' });
   if (!validAppId(req.params.id)) return res.status(404).json({ error: 'Not found' });
   const s = db.submissions.find(x => x.appId === req.params.id);
   if (!s) return res.status(404).json({ error: 'Not found' });
@@ -2337,7 +2342,7 @@ app.post('/api/admin/applications/:id/role', adminLimit, async (req, res) => {
 // Force a fresh decision email (e.g. staff changed the note after deciding).
 app.post('/api/admin/applications/:id/notify', adminLimit, (req, res) => {
   const db = loadDB();
-  if (!isAdmin(req, db)) return res.status(401).json({ error: 'Unauthorized' });
+  if (!canReviewApplications(req, db)) return res.status(401).json({ error: 'Unauthorized' });
   if (!validAppId(req.params.id)) return res.status(404).json({ error: 'Not found' });
   const s = db.submissions.find(x => x.appId === req.params.id);
   if (!s) return res.status(404).json({ error: 'Not found' });
@@ -2353,7 +2358,7 @@ app.post('/api/admin/applications/:id/notify', adminLimit, (req, res) => {
 
 app.delete('/api/admin/applications/:id', adminLimit, (req, res) => {
   const db = loadDB();
-  if (!isAdmin(req, db)) return res.status(401).json({ error: 'Unauthorized' });
+  if (!canReviewApplications(req, db)) return res.status(401).json({ error: 'Unauthorized' });
   db.submissions = db.submissions.filter(x => x.appId !== req.params.id);
   audit(db, 'deleted', req.params.id, req);
   saveDB(db);

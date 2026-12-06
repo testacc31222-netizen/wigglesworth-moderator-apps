@@ -7,7 +7,7 @@ import { grantRoleForSubmission, announceAcceptance } from '../discord.js';
 import {
   audit, cleanStr, cleanText, validAppId, validDiscordId, hasSlur, typeById,
   genId, displayName, mailConfigured, queueReceiptEmail, queueDecisionEmail, scheduleFlush,
-  currentUser, isStaffAdmin, canStaffView,
+  currentUser, isStaffAdmin, canStaffView, canStaffReview,
 } from './misc.js';
 
 const AI_BASE = env => cfg(env, 'AI_BASE_URL', 'https://api.groq.com/openai/v1').replace(/\/$/, '');
@@ -110,7 +110,7 @@ export function register(router) {
 
   router.post('/api/admin/applications/:id/decision', async c => {
     const db = c.db;
-    if (!await isStaffAdmin(c)) return json({ error: 'Unauthorized' }, 401);
+    if (!await canStaffReview(c)) return json({ error: 'Unauthorized' }, 401);
     if (!validAppId(c.params.id)) return json({ error: 'Not found' }, 404);
     const s = db.submissions.find(x => x.appId === c.params.id);
     if (!s) return json({ error: 'Not found' }, 404);
@@ -151,7 +151,7 @@ export function register(router) {
 
   router.post('/api/admin/applications/:id/summarize', async c => {
     const db = c.db;
-    if (!await isStaffAdmin(c)) return json({ error: 'Unauthorized' }, 401);
+    if (!await canStaffReview(c)) return json({ error: 'Unauthorized' }, 401);
     if (!validAppId(c.params.id)) return json({ error: 'Not found' }, 404);
     const s = db.submissions.find(x => x.appId === c.params.id);
     if (!s) return json({ error: 'Not found' }, 404);
@@ -201,7 +201,7 @@ export function register(router) {
 
   router.post('/api/admin/applications/:id/status', async c => {
     const db = c.db;
-    if (!await isStaffAdmin(c)) return json({ error: 'Unauthorized' }, 401);
+    if (!await canStaffReview(c)) return json({ error: 'Unauthorized' }, 401);
     if (!validAppId(c.params.id)) return json({ error: 'Not found' }, 404);
     const s = db.submissions.find(x => x.appId === c.params.id);
     if (!s) return json({ error: 'Not found' }, 404);
@@ -243,7 +243,7 @@ export function register(router) {
 
   router.post('/api/admin/applications/:id/role', async c => {
     const db = c.db;
-    if (!await isStaffAdmin(c)) return json({ error: 'Unauthorized' }, 401);
+    if (!await canStaffReview(c)) return json({ error: 'Unauthorized' }, 401);
     if (!validAppId(c.params.id)) return json({ error: 'Not found' }, 404);
     const s = db.submissions.find(x => x.appId === c.params.id);
     if (!s) return json({ error: 'Not found' }, 404);
@@ -264,7 +264,7 @@ export function register(router) {
 
   router.post('/api/admin/applications/:id/notify', async c => {
     const db = c.db;
-    if (!await isStaffAdmin(c)) return json({ error: 'Unauthorized' }, 401);
+    if (!await canStaffReview(c)) return json({ error: 'Unauthorized' }, 401);
     if (!validAppId(c.params.id)) return json({ error: 'Not found' }, 404);
     const s = db.submissions.find(x => x.appId === c.params.id);
     if (!s) return json({ error: 'Not found' }, 404);
@@ -282,7 +282,7 @@ export function register(router) {
 
   router.delete('/api/admin/applications/:id', async c => {
     const db = c.db;
-    if (!await isStaffAdmin(c)) return json({ error: 'Unauthorized' }, 401);
+    if (!await canStaffReview(c)) return json({ error: 'Unauthorized' }, 401);
     db.submissions = db.submissions.filter(x => x.appId !== c.params.id);
     audit(c, 'deleted', c.params.id);
     await c.store.save();

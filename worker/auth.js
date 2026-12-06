@@ -256,6 +256,13 @@ export function canViewApplications(db, staffId, req, env) {
   return !!staffRole(db, staffId, req, env);
 }
 
+// Reviewer accounts can decide on applications but cannot edit the site,
+// staff accounts, tickets, or reports.
+export function canReviewApplications(db, staffId, req, env) {
+  const role = staffRole(db, staffId, req, env);
+  return role === 'owner' || role === 'staff' || role === 'reviewer';
+}
+
 export function staffOwner(db, staffId, req, env) {
   const u = unpack(db, staffId, req, env);
   const code = u.req ? header(u.req, 'x-edit-code') : '';

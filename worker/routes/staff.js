@@ -9,7 +9,7 @@ import { sameOrigin, setSessionCookie, clearSessionCookie } from '../auth.js';
 import { audit, currentStaff, isStaffAdmin, isStaffOwner } from './misc.js';
 
 const STAFF_MIN_PASSWORD = 8;
-const STAFF_ROLES = ['owner', 'staff', 'viewer'];
+const STAFF_ROLES = ['owner', 'staff', 'viewer', 'reviewer'];
 const STAFF_USERNAME_RE = /^[a-z0-9][a-z0-9_.-]{2,31}$/;
 
 function cleanStaffRole(role) { return STAFF_ROLES.includes(role) ? role : 'staff'; }

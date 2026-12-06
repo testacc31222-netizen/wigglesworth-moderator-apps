@@ -407,7 +407,7 @@ export const DEFAULT_CONFIG = {
   applicationTypes: clone(DEFAULT_TYPES),
 };
 
-export const STAFF_ROLES = ['owner', 'staff', 'viewer'];
+export const STAFF_ROLES = ['owner', 'staff', 'viewer', 'reviewer'];
 
 export function cleanStaffRole(role) {
   return STAFF_ROLES.includes(role) ? role : 'staff';
