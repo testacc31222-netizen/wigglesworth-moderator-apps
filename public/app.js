@@ -797,11 +797,13 @@ async function removeStaffAccount(id){
 function switchTab(name,btn){
   if(name === 'staffaccounts') renderStaffAccounts();
   if(name === 'staffreview'){ renderSubs('staff'); markLongAnswers(appEl('subs','staff')); }
+  if(name === 'apps'){ renderSubs(); markLongAnswers($('subs')); }
+  if(name === 'tickets') renderTickets();
+  if(name === 'reports') renderReports();
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
   document.querySelectorAll('.tabpane').forEach(p=>p.classList.remove('active'));
   $('tab-'+name).classList.add('active');
-  if(name === 'apps') markLongAnswers($('subs'));
 }
 async function loadMailStatus(){
   const box=$('mailStatus'); if(!box) return;
@@ -1056,6 +1058,7 @@ async function renderAudit(scope=''){  try{
 async function renderSubs(scope=''){
   const el = id => appEl(id, scope);
   const idOf = id => appName(id, scope);
+  try{
   const searchEl = el('appSearch');
   const qr = (searchEl ? searchEl.value : '') || '';
   const q = qr.toLowerCase();
@@ -1174,6 +1177,9 @@ async function renderSubs(scope=''){
     d.appendChild(bar); d.appendChild(bar2); w.appendChild(d);
     markLongAnswers(d);
   });
+  }catch(e){
+    const w = el('subs'); if(w) w.innerHTML = '<p class="hint">Could not load applications. Check connection and try again.</p>';
+  }
 }
 function toggleAnswer(ans){
   if(!ans) return;
