@@ -525,7 +525,7 @@ app.get('/signin', (req, res) => {
 
 const general = rateLimit({ windowMs: 60 * 1000, max: 120 });
 const submitLimit = rateLimit({ windowMs: 10 * 60 * 1000, max: 10, message: { error: 'Too many applications, try again later.' } });
-const adminLimit = rateLimit({ windowMs: 10 * 60 * 1000, max: 60, message: { error: 'Too many attempts, slow down.' } });
+const adminLimit = rateLimit({ windowMs: 10 * 60 * 1000, max: 120, message: { error: 'Too many attempts, slow down.' } });
 const statusLimit = rateLimit({ windowMs: 60 * 1000, max: 30 });
 const configLimit = rateLimit({ windowMs: 60 * 1000, max: 40 });
 const accountLimit = rateLimit({ windowMs: 15 * 60 * 1000, max: 20, message: { error: 'Too many sign-in emails. Wait a few minutes.' } });

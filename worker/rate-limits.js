@@ -11,7 +11,7 @@ const DEFAULT_MESSAGE = 'Too many requests, please try again later.';
 export const LIMITS = {
   general:   { windowMs: 60_000,           max: 120, message: DEFAULT_MESSAGE },
   submit:    { windowMs: 10 * 60_000,      max: 10,  message: 'Too many applications, try again later.' },
-  admin:     { windowMs: 10 * 60_000,      max: 60,  message: 'Too many attempts, slow down.' },
+  admin:     { windowMs: 10 * 60_000,      max: 120, message: 'Too many attempts, slow down.' },
   status:    { windowMs: 60_000,           max: 30,  message: DEFAULT_MESSAGE },
   config:    { windowMs: 60_000,           max: 40,  message: DEFAULT_MESSAGE },
   account:   { windowMs: 15 * 60_000,      max: 20,  message: 'Too many sign-in emails. Wait a few minutes.' },

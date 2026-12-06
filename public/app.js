@@ -716,8 +716,8 @@ async function renderStaffAccounts(){
   try{
     const r = await fetch('/api/admin/staff',{headers:headers()});
     if(r.status === 403){ list.innerHTML = '<p class="hint">Only the owner can manage staff accounts.</p>'; return; }
-    if(!r.ok) throw 0;
-    const j = await r.json();
+    const j = await r.json().catch(()=>({}));
+    if(!r.ok){ list.innerHTML = '<p class="hint">'+esc(j.error||'Could not load staff accounts. Try again.')+'</p>'; return; }
     const accounts = j.accounts || [];
     if(!accounts.length){ list.innerHTML = '<p class="hint">No staff accounts yet.</p>'; return; }
     list.innerHTML = accounts.map(a=>{
@@ -885,13 +885,20 @@ function showEditor(refetch=true){
   loadMailStatus();
   markClean();
   if(window.__refT) clearInterval(window.__refT);
+  const refreshActiveStaffPane = ()=>{
+    const active = document.querySelector('#editor .tabs button.active')?.getAttribute('data-tab');
+    if(active === 'staffreview') renderSubs('staff');
+    else if(active === 'apps') renderSubs();
+    else if(active === 'tickets') renderTickets();
+    else if(active === 'reports') renderReports();
+  };
   window.__refT = setInterval(()=>{
     if(!unlocked) return;
     const a = document.activeElement;
     if(a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) return;
-    renderSubs(); renderSubs('staff'); renderTickets(); renderReports();
+    refreshActiveStaffPane();
   }, 30000);
-  if(refetch){ renderSubs(); renderSubs('staff'); renderTickets(); renderReports(); }
+  if(refetch){ renderSubs(); renderTickets(); renderReports(); }
 }
 async function lockEditor(){
   if(unlocked && editorDirty){
@@ -1051,11 +1058,13 @@ async function renderSubs(scope=''){
   const f = fEl ? fEl.value : '', tf = tfEl ? tfEl.value : '';
   const readOnly = isViewer();
   const r = await fetch('/api/admin/applications',{headers:{'x-edit-code':editCode}});
-  if(r.status===401 || r.status===403){
-    const w = el('subs'); if(w) w.innerHTML='<p class="hint">Your staff session expired — sign in again.</p>';
+  if(!r.ok){
+    const j = await r.json().catch(()=>({}));
+    const w = el('subs'); if(w) w.innerHTML = '<p class="hint">'+esc(j.error||'Could not load applications. Try again.')+'</p>';
     return;
   }
   let subs = await r.json();
+  if(!Array.isArray(subs)) subs = [];
   adminCache = subs;
   if(!readOnly) renderAudit(scope);
   if(el('appDateFrom')?.value || el('appDateTo')?.value) window.__newestLimit = 0;
@@ -1349,8 +1358,9 @@ async function renderTickets(){
   const q=qr.toLowerCase();
   const f=$('ticketFilter').value;
   const r = await fetch('/api/admin/tickets',{headers:{'x-edit-code':editCode}});
-  if(r.status===401){ $('ticketList').innerHTML='<p class="hint">Wrong code — lock and unlock again.</p>'; return; }
-  ticketAdminCache = await r.json();
+  const tj = await r.json().catch(()=>({}));
+  if(!r.ok){ $('ticketList').innerHTML='<p class="hint">'+esc(tj.error||'Could not load tickets. Try again.')+'</p>'; $('ticketBadge').textContent=''; return; }
+  ticketAdminCache = Array.isArray(tj) ? tj : [];
   const unread = ticketAdminCache.filter(t=>t.unread && t.status==='open').length;
   $('ticketBadge').textContent = unread || '';
   const shown = ticketAdminCache.filter(t=>{
@@ -1468,8 +1478,9 @@ async function renderReports(){
   const q = qr.toLowerCase();
   const f = $('reportFilter').value;
   const r = await fetch('/api/admin/reports',{headers:{'x-edit-code':editCode}});
-  if(r.status === 401){ $('reportList').innerHTML = '<p class="hint">Wrong code — lock and unlock again.</p>'; return; }
-  reportAdminCache = await r.json();
+  const rj = await r.json().catch(()=>({}));
+  if(!r.ok){ $('reportList').innerHTML='<p class="hint">'+esc(rj.error||'Could not load reports. Try again.')+'</p>'; $('reportBadge').textContent=''; return; }
+  reportAdminCache = Array.isArray(rj) ? rj : [];
   const open = reportAdminCache.filter(t => t.status === 'open').length;
   $('reportBadge').textContent = open || '';
   const shown = reportAdminCache.filter(t=>{
