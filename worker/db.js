@@ -313,6 +313,27 @@ export const DEFAULT_TYPES = [
     ],
   },
   {
+    id: 'wiggle-guide', name: 'Wiggle Guide', prefix: 'GUIDE',
+    blurb: 'Guide the community and help members when they need it.',
+    intro: 'Wiggle Guides are the rank below Moderator. They help members find their way, answer questions, and make everyone feel welcome.',
+    successMessage: 'Thanks! Your Wiggle Guide application was received. Save your Application ID and check your decision below.',
+    showApproved: true,
+    open: true,
+    glow: true,
+    questions: [
+      Q('username', 'In-game Username', 'text', 'Your username', true),
+      Q('discord', 'Discord Username', 'text', 'Your exact Discord username, e.g. quantummzz', true),
+      Q('age', 'Age', 'number', 'e.g. 16', true),
+      Q('timezone', 'Timezone / Availability', 'text', 'e.g. EST, 3-5hrs daily', true),
+      Q('messages', 'How many messages do you have in the Discord (50+)', 'number', '', true),
+      Q('why', 'Why do you want to be a Wiggle Guide?', 'textarea', 'Give detail', true),
+      Q('newmember', 'A new member asks where to start — how would you guide them?', 'textarea', 'Explain step-by-step', true),
+      Q('helped', 'Describe a time you helped someone feel welcome in a community', 'textarea', 'Give detail', true),
+      Q('quiet', 'A member is sitting quiet or being ignored — what would you do?', 'textarea', 'Explain step-by-step', true),
+      Q('rulebreak', 'Have you ever been banned? If so, why?', 'text', 'Be honest', true),
+    ],
+  },
+  {
     id: 'creator', name: 'Content Creator', prefix: 'CC',
     blurb: 'Make videos and streams that grow the community.',
     intro: 'Creators represent Wigglesworth on their channels. Apply here with your best work.',
@@ -382,6 +403,7 @@ export const DEFAULT_CONFIG = {
     { q: 'Can I apply for two roles?', a: 'Yes — one application per role. Pick the closest fit first.' },
     { q: 'What gets denied instantly?', a: 'Lying, copied answers, blank fields, or applying twice to skip the queue.' },
   ],
+  roleGlow: { enabled: true, color: '#99d8f5', newText: 'NEW', newColor: '#ffd76a' },
   applicationTypes: clone(DEFAULT_TYPES),
 };
 
@@ -501,6 +523,14 @@ export function normalizeDB(db, env = {}) {
     if (typeof db.config.countdown[k] !== 'string' || !db.config.countdown[k]) db.config.countdown[k] = dflt;
   }
   if (!db.config.layout || typeof db.config.layout !== 'object') db.config.layout = {};
+  const glowDefault = clone(DEFAULT_CONFIG.roleGlow);
+  const glow = db.config.roleGlow && typeof db.config.roleGlow === 'object' ? db.config.roleGlow : {};
+  db.config.roleGlow = {
+    enabled: typeof glow.enabled === 'boolean' ? glow.enabled : glowDefault.enabled,
+    color: /^#[0-9a-fA-F]{6}$/.test(glow.color || '') ? glow.color : glowDefault.color,
+    newText: typeof glow.newText === 'string' ? glow.newText.slice(0, 12) : glowDefault.newText,
+    newColor: /^#[0-9a-fA-F]{6}$/.test(glow.newColor || '') ? glow.newColor : glowDefault.newColor,
+  };
   const _accent = String(db.config.accent || '').toLowerCase();
   if (['#6366f1', '#5865f2', '#6cb8f0', '#8fa8ff', '#00bdba', '#d96b24', '#ff701f'].includes(_accent)) db.config.accent = '#A62C35';
   const _bg = String(db.config.bg || '').toLowerCase();
@@ -685,7 +715,13 @@ async function loadFromD1(env) {
     db.audit = clone(memory.audit || []);
     return normalizeDB(setEnv(db, env), env);
   }
-  const configRows = parseRows(await safeAll(env, 'SELECT id, json FROM config LIMIT 1'));
+  // Prefer the row we write on save. Old databases also have a legacy
+  // "singleton" row that was the only row when the Worker was first deployed;
+  // without the WHERE the LIMIT could pick that stale copy instead.
+  const configRows = parseRows(await safeAll(env, "SELECT id, json FROM config WHERE id = 'config' LIMIT 1"));
+  if (!configRows.length) {
+    configRows.push(...parseRows(await safeAll(env, 'SELECT id, json FROM config LIMIT 1')));
+  }
   if (configRows.length && configRows[0] && typeof configRows[0] === 'object') db.config = configRows[0];
   for (const name of Object.keys(COLLECTIONS)) {
     db[name] = parseRows(await safeAll(env, `SELECT json FROM ${name}`));

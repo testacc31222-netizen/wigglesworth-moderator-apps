@@ -9,6 +9,8 @@ const DEFAULT_ABOUT = {
   featureTitle2:'Stand with a team', featureText2:'Work alongside dedicated and passionate members.',
   featureTitle3:'Grow your craft', featureText3:'Build valuable skills in moderation and community management.'
 };
+const DEFAULT_GLOW = { enabled:true, color:'#99d8f5', newText:'NEW', newColor:'#ffd76a' };
+function glowConfig(){ return Object.assign({}, DEFAULT_GLOW, config && config.roleGlow ? config.roleGlow : {}); }
 function sendDiag(failed){
   try{
     const tag = document.getElementById('buildTag');
@@ -34,6 +36,8 @@ let adminCache = [];
 let staffSession = null;
 
 const $ = id => document.getElementById(id);
+function appName(id, scope){ return scope ? id + '_' + scope : id; }
+function appEl(id, scope){ return $(appName(id, scope)); }
 function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function busyOn(btn, text){
   if(!btn || btn.disabled) return ()=>{};
@@ -55,6 +59,7 @@ function headers(){ const h = { 'Content-Type':'application/json', 'x-edit-code'
 function dispName(s){ return s.username || s.discord || s.appId || 'Applicant'; }
 function curType(){ return (config.applicationTypes||[]).find(t=>t.id===currentTypeId) || config.applicationTypes[0]; }
 function typeName(id){ const t=(config.applicationTypes||[]).find(x=>x.id===id); return t?t.name:id; }
+function safeHex(v, fallback){ return /^#[0-9a-fA-F]{6}$/.test(v || '') ? v : fallback; }
 
 async function fetchConfig(){
   setStage(35, 'Contacting HQ…');
@@ -81,6 +86,7 @@ async function fetchConfig(){
   if(!Array.isArray(config.decor)) config.decor = [];
   if(!Array.isArray(config.faq)) config.faq = [];
   config.about = Object.assign({}, DEFAULT_ABOUT, config.about || {});
+  config.roleGlow = glowConfig();
   if(!Array.isArray(config.applicationTypes) || !config.applicationTypes.length){
     try{
       const n = parseInt(sessionStorage.getItem('cfg_reload') || '0');
@@ -291,11 +297,17 @@ function renderCountdown(){
 function renderTypeCards(){
   const w = $('roleCards'); w.innerHTML = '';
   const openN = config.applicationTypes.filter(t=>t.open!==false).length;
+  const gc = glowConfig();
   config.applicationTypes.forEach(t=>{
     const b = document.createElement('button');
     const closed = t.open === false;
+    const highlighted = t.glow === true && gc.enabled !== false;
     b.type = 'button';
-    b.className = 'role-card role-row' + (closed ? ' is-closed' : ' is-open');
+    b.className = 'role-card role-row' + (closed ? ' is-closed' : ' is-open') + (highlighted ? ' has-glow' : '');
+    if(highlighted){
+      b.style.setProperty('--role-glow-color', safeHex(gc.color, DEFAULT_GLOW.color));
+      b.style.setProperty('--role-new-color', safeHex(gc.newColor, DEFAULT_GLOW.newColor));
+    }
     b.dataset.roleId = t.id;
     b.disabled = closed;
     b.onclick = ()=>showRoleDetail(t.id);
@@ -303,6 +315,7 @@ function renderTypeCards(){
     b.setAttribute("aria-expanded","false");
     const emblems = {
       moderator:'M12 3 20 6v6c0 4-4 7-8 9-4-2-8-5-8-9V6ZM8 12l3 3 5-6',
+      guide:'M12 2l2.8 7.2L22 12l-7.2 2.8L12 22l-2.8-7.2L2 12l7.2-2.8Z',
       content:'M4 5h16v14H4ZM10 9l5 3-5 3Z',
       developer:'m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18'
     };
@@ -311,7 +324,8 @@ function renderTypeCards(){
     emblem.className = 'role-sigil';
     emblem.setAttribute('aria-hidden','true');
     emblem.innerHTML = `<svg viewBox="0 0 24 24" fill="none"><path d="${emblems[emblemKey] || 'm12 3 9 9-9 9-9-9Z'}"/></svg>`;
-    b.innerHTML = `<span class="role-copy"><h4>${esc(t.name)}</h4><p>${esc(t.blurb || (closed ? 'Applications are currently closed.' : 'Help the Wigglesworth community.'))}</p></span><span class="role-row-actions"><span class="tick">${closed ? 'Closed' : 'Open'}</span>${closed ? '' : '<span class="go">View role <span aria-hidden="true">↗</span></span>'}</span>`;
+    const badge = highlighted ? `<span class="role-new">${esc(String(gc.newText || DEFAULT_GLOW.newText).slice(0,12))}</span>` : '';
+    b.innerHTML = `<span class="role-copy"><h4>${esc(t.name)}</h4><p>${esc(t.blurb || (closed ? 'Applications are currently closed.' : 'Help the Wigglesworth community.'))}</p></span><span class="role-row-actions">${badge}<span class="tick">${closed ? 'Closed' : 'Open'}</span>${closed ? '' : '<span class="go">View role <span aria-hidden="true">↗</span></span>'}</span>`;
     w.appendChild(b);
     b.prepend(emblem);
   });
@@ -639,30 +653,43 @@ async function initStaffSession(){
 }
 function isViewer(){ return !!(staffSession && staffSession.role === 'viewer'); }
 function applyStaffTabVisibility(){
-  const btn = $('tabBtnStaffAccounts');
-  if(!btn) return;
-  const isOwner = !!(staffSession && staffSession.role === 'owner');
-  // The legacy edit code also unlocks owner-only tools.
-  const legacyOwner = !staffSession && !!editCode;
-  btn.style.display = (isOwner || legacyOwner) ? '' : 'none';
+  const staffBtn = $('tabBtnStaffAccounts');
+  if(staffBtn){
+    const isOwner = !!(staffSession && staffSession.role === 'owner');
+    // The legacy edit code also unlocks owner-only tools.
+    const legacyOwner = !staffSession && !!editCode;
+    staffBtn.style.display = (isOwner || legacyOwner) ? '' : 'none';
+  }
+  const reviewBtn = $('tabBtnStaffReview');
+  if(reviewBtn){
+    // Staff accounts (including viewers) and legacy edit-code owners get the review tab.
+    reviewBtn.style.display = (!!staffSession || !!editCode) ? '' : 'none';
+  }
 }
 function applyStaffRoleUI(){
   const viewer = isViewer();
-  document.querySelectorAll('#editor .tabs button[data-tab]').forEach(b=>{
-    b.style.display = viewer && b.getAttribute('data-tab') !== 'apps' ? 'none' : '';
-  });
+  if(viewer){
+    document.querySelectorAll('#editor .tabs button[data-tab]').forEach(b=>{
+      const tab = b.getAttribute('data-tab');
+      b.style.display = (tab === 'apps' || tab === 'staffreview') ? '' : 'none';
+    });
+  }
   const saveButtons = '#editor button[onclick="saveConfig()"], #editor button[onclick="resetConfig()"]';
   document.querySelectorAll(saveButtons).forEach(b=>{ b.style.display = viewer ? 'none' : ''; });
-  ['exportCSV()','backupAll()','clearSubs()'].forEach(fn=>{
-    document.querySelectorAll('#editor button[onclick="'+fn+'"]').forEach(b=>{ b.style.display = viewer ? 'none' : ''; });
+  ['exportCSV(','backupAll(','clearSubs('].forEach(fn=>{
+    document.querySelectorAll('#editor button[onclick*="'+fn+'"]').forEach(b=>{ b.style.display = viewer ? 'none' : ''; });
   });
   const restoreBtn = document.querySelector('#editor button[onclick*="restoreFile"]');
   if(restoreBtn) restoreBtn.style.display = viewer ? 'none' : '';
   const dirty = $('dirtyDot');
   if(dirty) dirty.style.display = viewer ? 'none' : '';
   if(viewer){
-    const btn = document.querySelector('#editor .tabs button[data-tab="apps"]');
-    if(btn && !btn.classList.contains('active')) switchTab('apps', btn);
+    const active = document.querySelector('#editor .tabs button.active');
+    if(active && active.style.display === 'none'){
+      const btn = document.querySelector('#editor .tabs button[data-tab="staffreview"]') ||
+                  document.querySelector('#editor .tabs button[data-tab="apps"]');
+      if(btn) switchTab(btn.getAttribute('data-tab'), btn);
+    }
   }
 }
 function openCodeModal(){
@@ -764,6 +791,7 @@ async function removeStaffAccount(id){
 }
 function switchTab(name,btn){
   if(name === 'staffaccounts') renderStaffAccounts();
+  if(name === 'staffreview'){ renderSubs('staff'); markLongAnswers(appEl('subs','staff')); }
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
   document.querySelectorAll('.tabpane').forEach(p=>p.classList.remove('active'));
@@ -791,7 +819,7 @@ async function sendTestMail(){
   alert('Test sent from '+j.from);
   loadMailStatus();
 }
-async function notifyApp(appId){
+async function notifyApp(appId, scope=''){
   const r=await fetch('/api/admin/applications/'+appId+'/notify',{method:'POST',headers:headers()});
   const j=await r.json().catch(()=>({}));
   if(!r.ok){ alert(j.error||'Could not send'); return; }
@@ -804,6 +832,16 @@ function clearImg(k){ config[k]=''; syncImgPreviews(); }
 function syncImgPreviews(){
   const map={bannerImage:'p_banner',logoImage:'p_logo',backgroundImage:'p_bg'};
   for(const k in map){ const img=$(map[k]); if(!img) continue; if(config[k]){ img.src=config[k]; img.style.display='block'; } else img.style.display='none'; }
+}
+function syncGlowEditor(){
+  const g = glowConfig();
+  if(!$('e_glowOn')) return;
+  $('e_glowOn').checked = g.enabled !== false;
+  const color = safeHex(g.color, DEFAULT_GLOW.color);
+  $('e_glowColor').value = color; $('e_glowColorText').value = color;
+  $('e_newText').value = g.newText || DEFAULT_GLOW.newText;
+  const newColor = safeHex(g.newColor, DEFAULT_GLOW.newColor);
+  $('e_newColor').value = newColor; $('e_newColorText').value = newColor;
 }
 function showEditor(refetch=true){
   applyStaffTabVisibility();
@@ -841,9 +879,9 @@ function showEditor(refetch=true){
   const about = Object.assign({}, DEFAULT_ABOUT, config.about || {});
   Object.keys(DEFAULT_ABOUT).forEach(k=>{ const el=$('e_about'+k[0].toUpperCase()+k.slice(1)); if(el) el.value=about[k]; });
   $('e_staffName').value=staffName();
-  syncImgPreviews(); renderTypeEditor(); syncQType(); renderQEditor(); renderFaqEditor(); renderDecor(); renderDecorList();
+  syncImgPreviews(); renderTypeEditor(); syncQType(); renderQEditor(); renderFaqEditor(); renderDecor(); renderDecorList(); syncGlowEditor();
   renderPublicCopyEditor();
-  syncAppTypeFilter();
+  syncAppTypeFilter(); syncAppTypeFilter('staff');
   loadMailStatus();
   markClean();
   if(window.__refT) clearInterval(window.__refT);
@@ -851,9 +889,9 @@ function showEditor(refetch=true){
     if(!unlocked) return;
     const a = document.activeElement;
     if(a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) return;
-    renderSubs(); renderTickets(); renderReports();
+    renderSubs(); renderSubs('staff'); renderTickets(); renderReports();
   }, 30000);
-  if(refetch){ renderSubs(); renderTickets(); renderReports(); }
+  if(refetch){ renderSubs(); renderSubs('staff'); renderTickets(); renderReports(); }
 }
 async function lockEditor(){
   if(unlocked && editorDirty){
@@ -883,7 +921,7 @@ function renderTypeEditor(){
     d.innerHTML=`<b>${esc(t.name)}</b> <span class="hint">id: ${esc(t.id)} · prefix: ${esc(t.prefix)}</span>
       <label>Role name</label><input value="${esc(t.name)}" oninput="edType(${i}).name=this.value">
       <label>Dropdown blurb</label><input value="${esc(t.blurb||'')}" oninput="edType(${i}).blurb=this.value">
-      <div class="row"><span style="flex:1"><label>ID prefix (on application IDs)</label><input value="${esc(t.prefix||'')}" oninput="edType(${i}).prefix=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4)"></span></div>
+      <div class="row"><span style="flex:1"><label>ID prefix (on application IDs)</label><input value="${esc(t.prefix||'')}" oninput="edType(${i}).prefix=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6)"></span></div>
       <label>Intro (above the form)</label><textarea rows="2" oninput="edType(${i}).intro=this.value">${esc(t.intro||'')}</textarea>
       <label>Success message</label><textarea rows="2" oninput="edType(${i}).successMessage=this.value">${esc(t.successMessage||'')}</textarea>
       <label style="font-size:13px"><input type="checkbox" ${t.showApproved!==false?'checked':''} style="width:auto" onchange="edType(${i}).showApproved=this.checked"> Show in public Accepted list</label>
@@ -948,6 +986,12 @@ function collectEditor(){
   config.approvedTitle = $('e_approvedTitle').value;
   config.accent = $('e_accent').value;
   config.bg = $('e_bg').value;
+  if($('e_glowOn')) config.roleGlow = {
+    enabled: $('e_glowOn').checked,
+    color: safeHex($('e_glowColor').value, DEFAULT_GLOW.color),
+    newText: ($('e_newText').value || DEFAULT_GLOW.newText).slice(0,12),
+    newColor: safeHex($('e_newColor').value, DEFAULT_GLOW.newColor),
+  };
   const bu = $('e_bannerUrl').value.trim(); if(bu) config.bannerImage = bu;
   config.showBanner = $('e_showBanner').checked;
   const lu = $('e_logoUrl').value.trim(); if(lu) config.logoImage = lu;
@@ -979,38 +1023,47 @@ async function resetConfig(){
   markClean();
   await fetchConfig();
 }
-function syncAppTypeFilter(){
-  const s=$('appTypeFilter'); const keep=s.value;
+function syncAppTypeFilter(scope=''){
+  const s=appEl('appTypeFilter', scope); if(!s) return;
+  const keep=s.value;
   s.innerHTML='<option value="">All roles</option>';
   config.applicationTypes.forEach(t=>{ const o=document.createElement('option'); o.value=t.id; o.textContent=t.name; s.appendChild(o); });
   s.value=keep;
 }
-async function renderAudit(){  try{
+async function renderAudit(scope=''){  try{
     const r = await fetch('/api/admin/audit',{headers:{'x-edit-code':editCode}});
     if(!r.ok) return;
     const log = await r.json();
-    const w = $('auditLog');
+    const w = appEl('auditLog', scope);
+    if(!w) return;
     if(!log.length){ w.innerHTML=''; return; }
     w.innerHTML = '<div class="hint" style="margin-bottom:4px">Security log — latest staff actions:</div>' +
       log.slice(0,8).map(e=>`<div class="hint">· ${esc(e.t||'').slice(0,16).replace('T',' ')} — ${esc(e.act)}${e.id?' '+esc(e.id):''}${e.by?' · by '+esc(e.by):''}</div>`).join('');
   }catch{}
 }
-async function renderSubs(){
-  const qr=($('appSearch').value||'');
-  const q=qr.toLowerCase();
-  const f=$('appFilter').value, tf=$('appTypeFilter').value;
+async function renderSubs(scope=''){
+  const el = id => appEl(id, scope);
+  const idOf = id => appName(id, scope);
+  const searchEl = el('appSearch');
+  const qr = (searchEl ? searchEl.value : '') || '';
+  const q = qr.toLowerCase();
+  const fEl = el('appFilter'), tfEl = el('appTypeFilter');
+  const f = fEl ? fEl.value : '', tf = tfEl ? tfEl.value : '';
   const readOnly = isViewer();
   const r = await fetch('/api/admin/applications',{headers:{'x-edit-code':editCode}});
-  if(r.status===401 || r.status===403){ $('subs').innerHTML='<p class="hint">Your staff session expired — sign in again.</p>'; return; }
+  if(r.status===401 || r.status===403){
+    const w = el('subs'); if(w) w.innerHTML='<p class="hint">Your staff session expired — sign in again.</p>';
+    return;
+  }
   let subs = await r.json();
   adminCache = subs;
-  if(!readOnly) renderAudit();
-  if($('appDateFrom')?.value || $('appDateTo')?.value) window.__newestLimit = 0;
+  if(!readOnly) renderAudit(scope);
+  if(el('appDateFrom')?.value || el('appDateTo')?.value) window.__newestLimit = 0;
   let shown = subs.filter(s=>{
     if(f && s.status!==f) return false;
     if(tf && s.type!==tf) return false;
     if(q && !JSON.stringify(s).toLowerCase().includes(q)) return false;
-    const from = $('appDateFrom')?.value, to = $('appDateTo')?.value;
+    const from = el('appDateFrom')?.value, to = el('appDateTo')?.value;
     if(from || to){
       const d = mstDateStr(s.date);
       if(from && d < from) return false;
@@ -1018,17 +1071,19 @@ async function renderSubs(){
     }
     return true;
   });
-  const oldest = $('appSort')?.value === 'oldest';
+  const sortEl = el('appSort');
+  const oldest = sortEl && sortEl.value === 'oldest';
   shown.sort((a,b)=>{
     const time = value => Number.isFinite(Date.parse(value)) ? Date.parse(value) : 0;
     const delta = time(a.date)-time(b.date);
     return oldest ? delta : -delta;
   });
   if(window.__newestLimit && window.__newestLimit > 0){ shown = shown.slice(0, window.__newestLimit); }
-  const overview = $('staffOverview');
+  const overview = el('staffOverview');
   if(overview) overview.textContent = `${subs.length} applications · ${subs.filter(s=>s.status==='pending').length} awaiting review · ${subs.filter(s=>s.status==='approved').length} accepted · ${subs.filter(s=>s.status==='denied').length} denied`;
-  $('subCount').textContent = shown.length + ' of ' + subs.length;
-  const w=$('subs'); w.innerHTML = shown.length?'':'<p class="hint">No matches. Try a name, ID, or any answer word.</p>';
+  const countEl = el('subCount'); if(countEl) countEl.textContent = shown.length + ' of ' + subs.length;
+  const w = el('subs'); if(!w) return;
+  w.innerHTML = shown.length?'':'<p class="hint">No matches. Try a name, ID, or any answer word.</p>';
   const qmap = {};
   config.applicationTypes.forEach(t=>t.questions.forEach(x=>{ qmap[t.id+':'+x.id]=x.label; }));
   shown.forEach(s=>{
@@ -1072,37 +1127,35 @@ async function renderSubs(){
       markLongAnswers(d);
       return;
     }
-    html+=`<label>Discord User ID (optional — only if the username lookup fails):</label><input value="${esc(s.discordId||'')}" id="discord_${esc(s.appId)}" inputmode="numeric" placeholder="17-20 digit Discord User ID">`;
-    html+=`<label>Applicant email (used for the decision):</label><input type="email" value="${esc(s.email||'')}" id="email_${esc(s.appId)}" placeholder="name@example.com">`;
-    html+=`<label>Staff note (seen by applicant):</label><input value="${esc(s.adminNote||'')}" id="note_${esc(s.appId)}" placeholder="e.g. Great app, welcome!">`;
+    html+=`<label>Discord User ID (optional — only if the username lookup fails):</label><input value="${esc(s.discordId||'')}" id="${esc(idOf('discord_'+s.appId))}" inputmode="numeric" placeholder="17-20 digit Discord User ID">`;
+    html+=`<label>Applicant email (used for the decision):</label><input type="email" value="${esc(s.email||'')}" id="${esc(idOf('email_'+s.appId))}" placeholder="name@example.com">`;
+    html+=`<label>Staff note (seen by applicant):</label><input value="${esc(s.adminNote||'')}" id="${esc(idOf('note_'+s.appId))}" placeholder="e.g. Great app, welcome!">`;
     d.innerHTML=html;
     const bar=document.createElement('div'); bar.className='row';
     const bar2=document.createElement('div'); bar2.className='row';
     const mk=(t3,cls,fn)=>{ const b=document.createElement('button'); b.className=cls; b.textContent=t3; b.onclick=fn; return b; };
     bar.append(
-      mk('Approve','btn-approve',()=>setStatus(s.appId,'approved')),
-      mk('Deny','btn-deny',()=>setStatus(s.appId,'denied')),
-      mk('Pending','btn-pending',()=>setStatus(s.appId,'pending'))
+      mk('Approve','btn-approve',()=>setStatus(s.appId,'approved',scope)),
+      mk('Deny','btn-deny',()=>setStatus(s.appId,'denied',scope)),
+      mk('Pending','btn-pending',()=>setStatus(s.appId,'pending',scope))
     );
-    if(s.status === 'approved') bar.append(mk('Grant role','btn-small',()=>grantRole(s.appId)));
-    const sumBtn = mk(s.aiSummary?'Re-summarize':'Summarize (AI)','btn-small',()=>summarizeApp(s.appId,sumBtn));
+    if(s.status === 'approved') bar.append(mk('Grant role','btn-small',()=>grantRole(s.appId,scope)));
+    const sumBtn = mk(s.aiSummary?'Re-summarize':'Summarize (AI)','btn-small',()=>summarizeApp(s.appId,sumBtn,scope));
     bar2.append(
       sumBtn,
-      mk('AI Accept','btn-small',()=>aiDecision(s.appId,'approved')),
-      mk('AI Deny','btn-small',()=>aiDecision(s.appId,'denied')),
+      mk('AI Accept','btn-small',()=>aiDecision(s.appId,'approved',scope)),
+      mk('AI Deny','btn-small',()=>aiDecision(s.appId,'denied',scope)),
       mk('Save note','btn-small',async()=>{
-        const note=document.getElementById('note_'+s.appId).value;
-        const emailEl=document.getElementById('email_'+s.appId);
-        const discordEl=document.getElementById('discord_'+s.appId);
-        const r=await fetch('/api/admin/applications/'+s.appId+'/status',{method:'POST',headers:headers(),body:JSON.stringify({adminNote:note,email:emailEl?emailEl.value:undefined,discordId:discordEl?discordEl.value:undefined})});
+        const noteEl=el('note_'+s.appId), emailEl=el('email_'+s.appId), discordEl=el('discord_'+s.appId);
+        const r=await fetch('/api/admin/applications/'+s.appId+'/status',{method:'POST',headers:headers(),body:JSON.stringify({adminNote:noteEl?noteEl.value:undefined,email:emailEl?emailEl.value:undefined,discordId:discordEl?discordEl.value:undefined})});
         const j=await r.json().catch(()=>({}));
         if(!r.ok){ alert(j.error||'Could not save.'); return; }
-        renderSubs();
+        renderSubs(scope);
       }),
-      mk('Delete','btn-small',()=>{ if(confirm('Delete ' + dispName(s) + ' (' + s.appId + ') forever?')) delSub(s.appId); })
+      mk('Delete','btn-small',()=>{ if(confirm('Delete ' + dispName(s) + ' (' + s.appId + ') forever?')) delSub(s.appId,scope); })
     );
     if(s.email && (s.status==='approved'||s.status==='denied')){
-      bar2.insertBefore(mk('Re-email decision','btn-small',()=>notifyApp(s.appId)), bar2.lastChild);
+      bar2.insertBefore(mk('Re-email decision','btn-small',()=>notifyApp(s.appId,scope)), bar2.lastChild);
     }
     d.appendChild(bar); d.appendChild(bar2); w.appendChild(d);
     markLongAnswers(d);
@@ -1128,51 +1181,51 @@ function markLongAnswers(root){
     btn.hidden = !(clipped || text.length > 260);
   });
 }
-async function setStatus(appId,st){
-  const noteEl = document.getElementById('note_'+appId);
-  const emailEl = document.getElementById('email_'+appId);
-  const discordEl = document.getElementById('discord_'+appId);
+async function setStatus(appId,st,scope=''){
+  const noteEl = appEl('note_'+appId, scope);
+  const emailEl = appEl('email_'+appId, scope);
+  const discordEl = appEl('discord_'+appId, scope);
   const r = await fetch('/api/admin/applications/'+appId+'/status',{method:'POST',headers:headers(),body:JSON.stringify({status:st, adminNote: noteEl?noteEl.value:undefined, email: emailEl?emailEl.value:undefined, discordId: discordEl?discordEl.value:undefined})});
   const j = await r.json().catch(()=>({}));
   if(!r.ok){ alert(j.error||'Could not save the decision.'); return; }
   if(j.role && !j.role.assigned) alert('Decision saved, but the Discord role was not assigned:\n\n'+(j.role.error||'Unknown error')+'\n\nFix the ID or bot permissions, then click Grant role.');
-  renderSubs(); renderApprovedPublic();
+  renderSubs(scope); renderApprovedPublic();
 }
 
-async function grantRole(appId){
-  const el = document.getElementById('discord_'+appId);
+async function grantRole(appId,scope=''){
+  const el = appEl('discord_'+appId, scope);
   const r = await fetch('/api/admin/applications/'+appId+'/role',{method:'POST',headers:headers(),body:JSON.stringify({discordId: el ? el.value : undefined})});
   const j = await r.json().catch(()=>({}));
   if(!r.ok){ alert(j.error||'Could not assign the role.'); return; }
   if(j.role && !j.role.assigned) alert('Role not assigned:\n\n'+(j.role.error||'Unknown error'));
   else alert('Discord role assigned.');
-  renderSubs();
+  renderSubs(scope);
 }
-async function aiDecision(appId, decision){
+async function aiDecision(appId, decision, scope=''){
   try{
     const r = await fetch('/api/admin/applications/'+appId+'/decision',{method:'POST',headers:headers(),body:JSON.stringify({decision})});
     const j = await r.json();
     if(!r.ok) throw new Error(j.error || 'AI unavailable');
     if(j.role && !j.role.assigned) alert('Decision saved, but the Discord role was not assigned:\n\n'+(j.role.error||'Unknown error')+'\n\nFix the ID or bot permissions, then click Grant role.');
-    renderSubs(); renderApprovedPublic();
+    renderSubs(scope); renderApprovedPublic();
   }catch(err){ alert(err.message); }
 }
-async function summarizeApp(appId, btn){
+async function summarizeApp(appId, btn, scope=''){
   const done = busyOn(btn, 'Summarizing');
   try{
     const r = await fetch('/api/admin/applications/'+appId+'/summarize',{method:'POST',headers:headers()});
     const j = await r.json();
     if(!r.ok) throw new Error(j.error || 'AI unavailable');
-    await renderSubs();
+    await renderSubs(scope);
   }catch(err){ alert(err.message); }
   finally{ done(); }
 }
-async function delSub(appId){
+async function delSub(appId, scope=''){
   await fetch('/api/admin/applications/'+appId,{method:'DELETE',headers:{'x-edit-code':editCode}});
-  renderSubs(); renderApprovedPublic();
+  renderSubs(scope); renderApprovedPublic();
 }
-function setAppDateRange(mode){
-  const from = $('appDateFrom'), to = $('appDateTo');
+function setAppDateRange(mode, scope=''){
+  const from = appEl('appDateFrom', scope), to = appEl('appDateTo', scope);
   if(!from || !to) return;
   const today = mstDateStr(new Date().toISOString());
   const addDays = (d, n) => { const x = new Date(d + 'T00:00:00Z'); x.setUTCDate(x.getUTCDate() + n); const p=v=>String(v).padStart(2,'0'); return x.getUTCFullYear()+'-'+p(x.getUTCMonth()+1)+'-'+p(x.getUTCDate()); };
@@ -1180,22 +1233,22 @@ function setAppDateRange(mode){
   else if(mode === 'today'){ from.value = today; to.value = today; }
   else if(mode === '7d'){ from.value = addDays(today, -6); to.value = today; }
   else if(mode === '30d'){ from.value = addDays(today, -29); to.value = today; }
-  else if(mode === 'newest25'){ from.value = ''; to.value = ''; $('appSort').value = 'newest'; }
-  renderSubs();
+  else if(mode === 'newest25'){ from.value = ''; to.value = ''; const sortEl = appEl('appSort', scope); if(sortEl) sortEl.value = 'newest'; }
+  renderSubs(scope);
   if(mode === 'newest25'){
     // limit display to newest 25 by trimming after sort (handled in renderSubs via a flag)
     window.__newestLimit = 25;
-    renderSubs();
+    renderSubs(scope);
   } else {
     window.__newestLimit = 0;
   }
 }
-async function clearSubs(){
+async function clearSubs(scope=''){
   if(!confirm('Delete ALL submissions?')) return;
   await fetch('/api/admin/applications',{method:'DELETE',headers:{'x-edit-code':editCode}});
-  renderSubs(); renderApprovedPublic();
+  renderSubs(scope); renderApprovedPublic();
 }
-async function backupAll(){
+async function backupAll(scope=''){
   const r = await fetch('/api/admin/backup',{headers:{'x-edit-code':editCode}});
   if(!r.ok){ alert('Backup failed — unlock again.'); return; }
   const a=document.createElement('a');
@@ -1203,7 +1256,7 @@ async function backupAll(){
   a.download='wigglesworth-backup-'+new Date().toISOString().slice(0,10)+'.json'; a.click();
   alert('Backup downloaded. Keep it — one click restores everything if the free host ever wipes.');
 }
-function exportCSV(){
+function exportCSV(scope=''){
   if(!adminCache.length){ alert('No submissions (unlock editor first)'); return; }
   const keySet=['appId','type','date','status','adminNote','aiSummary','aiSummaryAt'];
   adminCache.forEach(s=>Object.keys(s).forEach(k=>{ if(!keySet.includes(k)) keySet.push(k); }));
@@ -1481,8 +1534,6 @@ const DREG = {
   statusTitle:{label:'Decision heading',text:true},
   acceptedEyebrow:{label:'Accepted eyebrow',text:true},
   acceptedTitle:{label:'Accepted heading',tab:'general',field:'e_approvedTitle'},
-  contactEyebrow:{label:'Tickets eyebrow',text:true},
-  contactTitle:{label:'Tickets heading',text:true},
   faqEyebrow:{label:'FAQ eyebrow',text:true},
   faqTitle:{label:'FAQ heading',text:true},
   foot:{label:'Footer'},
@@ -1947,7 +1998,7 @@ window.addEventListener('DOMContentLoaded', ()=>{
   }catch{}
   $('codeInput').addEventListener('keydown',e=>{ if(e.key==='Enter') checkCode(); });
   $('statusInput').addEventListener('keydown',e=>{ if(e.key==='Enter') checkStatus(); });
-  $('ticketInput').addEventListener('keydown',e=>{ if(e.key==='Enter') checkTicket(); });
+  $('ticketInput')?.addEventListener('keydown',e=>{ if(e.key==='Enter') checkTicket(); });
   ['e_bannerFile','e_logoFile','e_bgFile','e_inlineFile'].forEach(id=>{
     $(id)?.addEventListener('change',e=>{
       const f=e.target.files[0]; if(!f) return;
@@ -1964,20 +2015,22 @@ window.addEventListener('DOMContentLoaded', ()=>{
     const f=e.target.files[0]; if(!f) return;
     fileToDataUrl(f,url=>{ config.decor.push({id:Date.now(),kind:'img',src:url,x:65,y:25,w:200,r:0,o:1,z:5}); e.target.value=''; renderDecor(); alert('Added! Now drag it anywhere.'); });
   });
-  $('restoreFile')?.addEventListener('change',e=>{
-    const f=e.target.files[0]; if(!f) return;
-    const rd=new FileReader();
-    rd.onload=async ()=>{
-      try{
-        const r=await fetch('/api/admin/restore',{method:'POST',headers:headers(),body:rd.result});
-        const j=await r.json();
-        if(!r.ok) throw new Error(j.error||'Restore failed');
-        e.target.value='';
-        await fetchConfig();
-        alert('Restored! '+j.submissions+' applications back.');
-      }catch(err){ alert(err.message); }
-    };
-    rd.readAsText(f);
+  ['restoreFile','restoreFile_staff'].forEach(id=>{
+    $(id)?.addEventListener('change',e=>{
+      const f=e.target.files[0]; if(!f) return;
+      const rd=new FileReader();
+      rd.onload=async ()=>{
+        try{
+          const r=await fetch('/api/admin/restore',{method:'POST',headers:headers(),body:rd.result});
+          const j=await r.json();
+          if(!r.ok) throw new Error(j.error||'Restore failed');
+          e.target.value='';
+          await fetchConfig();
+          alert('Restored! '+j.submissions+' applications back.');
+        }catch(err){ alert(err.message); }
+      };
+      rd.readAsText(f);
+    });
   });
   ['e_bannerUrl','e_logoUrl','e_bgUrl'].forEach(id=>{
     $(id)?.addEventListener('input',e=>{

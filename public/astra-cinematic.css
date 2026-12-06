@@ -11,9 +11,9 @@
   --wx-muted:#AAA5A0;
   --wx-line:rgba(230,222,212,.12);
   --wx-line-strong:rgba(193,74,84,.42);
-  --wx-display:"Cinzel",Georgia,serif;
-  --wx-serif:"Cormorant Garamond",Georgia,serif;
-  --wx-sans:"Inter",system-ui,sans-serif;
+  --wx-display:"Playfair Display",Georgia,serif;
+  --wx-serif:"Playfair Display",Georgia,serif;
+  --wx-sans:"Manrope",system-ui,sans-serif;
   --wx-ease:cubic-bezier(.2,.75,.25,1);
 }
 html{scroll-padding-top:92px}

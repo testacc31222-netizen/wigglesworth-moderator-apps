@@ -8,7 +8,7 @@
 <meta name="description" content="Sign in to track your Wigglesworth staff application and receive the decision by email.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Cormorant+Garamond:ital,wght@0,400..700;1,400..700&family=Inter:wght@300..800&family=Manrope:wght@300..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..800&family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg0:#080809; --bg:#0d0d10; --card:#111114; --card-solid:#0d0d10;
@@ -22,9 +22,9 @@
     --red:#C2505A; --green:#8FB89B; --yellow:#C9A86A;
     --radius:8px;
     --shadow:0 24px 60px rgba(0,0,0,.58);
-    --font-display:"Cinzel",Georgia,"Times New Roman",serif;
-    --font-serif:"Cormorant Garamond",Georgia,serif;
-    --font-sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    --font-display:"Playfair Display",Georgia,"Times New Roman",serif;
+    --font-serif:"Playfair Display",Georgia,"Times New Roman",serif;
+    --font-sans:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -367,9 +367,6 @@ footer{max-width:1180px;border-top-color:rgba(190,177,166,.12);padding-top:21px;
         <div class="dashboard-grid">
         <section aria-label="Your applications"><h3 class="section">Your applications</h3>
         <div id="appList"></div></section>
-
-        <section aria-label="Your support tickets"><h3 class="section">Your support tickets</h3>
-        <div id="ticketList"></div></section>
         </div>
 
         <form class="linkbox" id="linkForm" onsubmit="linkApp(event)" novalidate>
@@ -378,7 +375,7 @@ footer{max-width:1180px;border-top-color:rgba(190,177,166,.12);padding-top:21px;
             <input id="linkId" name="appId" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="MOD-ABC234">
             <button class="secondary" type="submit">Link</button>
           </div>
-          <p class="hint">Submitted before accounts existed? Add its Application ID here. Enter a TKT- ticket ID to open that private thread instead.</p>
+          <p class="hint">Submitted before accounts existed? Add its Application ID here.</p>
         </form>
 
         <div id="dashMsg" class="msg" role="status" aria-live="polite"></div>

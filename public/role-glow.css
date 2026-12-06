@@ -1,0 +1,74 @@
+/* Wiggle Guide "NEW" role highlight. Loaded after the theme sheets so the
+   glow keeps the same look in every theme. Colors come from config.roleGlow
+   and can be changed in Editor Mode -> Role Glow. */
+#roleCards .role-card.has-glow {
+  position: relative;
+  isolation: isolate;
+  border-color: var(--role-glow-color, #99d8f5) !important;
+  box-shadow:
+    0 0 0 1px var(--role-glow-color, #99d8f5),
+    0 0 26px color-mix(in srgb, var(--role-glow-color, #99d8f5) 42%, transparent),
+    inset 0 0 22px color-mix(in srgb, var(--role-glow-color, #99d8f5) 12%, transparent);
+  animation: wg-glow-pulse 3.4s ease-in-out infinite;
+}
+#roleCards .role-card.has-glow::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(from 0deg,
+    transparent 0deg,
+    var(--role-glow-color, #99d8f5) 80deg,
+    transparent 160deg,
+    var(--role-glow-color, #99d8f5) 250deg,
+    transparent 330deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: .95;
+  animation: wg-glow-spin 6s linear infinite;
+}
+#roleCards .role-card.has-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(120% 100% at 50% 120%,
+    color-mix(in srgb, var(--role-glow-color, #99d8f5) 14%, transparent), transparent 62%);
+  pointer-events: none;
+  z-index: -1;
+}
+#roleCards .role-card.has-glow > * { position: relative; z-index: 1; }
+#roleCards .role-card.has-glow .role-row-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+#roleCards .role-new {
+  display: inline-block;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: .2em;
+  color: var(--role-new-color, #ffd76a);
+  text-shadow: 0 0 12px color-mix(in srgb, var(--role-new-color, #ffd76a) 70%, transparent);
+  white-space: nowrap;
+}
+@keyframes wg-glow-spin { to { transform: rotate(360deg); } }
+@keyframes wg-glow-pulse {
+  50% {
+    box-shadow:
+      0 0 0 1px var(--role-glow-color, #99d8f5),
+      0 0 36px color-mix(in srgb, var(--role-glow-color, #99d8f5) 58%, transparent),
+      inset 0 0 28px color-mix(in srgb, var(--role-glow-color, #99d8f5) 18%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #roleCards .role-card.has-glow,
+  #roleCards .role-card.has-glow::before { animation: none; }
+}

@@ -2,10 +2,10 @@
 :root {
   --calm-bg:#130f18;--calm-surface:#1a1520;--calm-line:#3b3343;
   --calm-text:#f2ecf4;--calm-muted:#b8aebe;--calm-accent:#825c9e;
-  --calm-link:#d4b8ed;--calm-font:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --calm-link:#d4b8ed;--calm-font:"Manrope",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   --journey-header:88px;--journey-rail:216px;
-  --wx-display:var(--calm-font);--wx-serif:var(--calm-font);--wx-sans:var(--calm-font);
-  --gl-display:var(--calm-font);--gl-serif:var(--calm-font);--gl-sans:var(--calm-font);
+  --wx-display:"Playfair Display",Georgia,serif;--wx-serif:"Playfair Display",Georgia,serif;--wx-sans:var(--calm-font);
+  --gl-display:"Playfair Display",Georgia,serif;--gl-serif:"Playfair Display",Georgia,serif;--gl-sans:var(--calm-font);
   --wx-bg:var(--calm-bg);--wx-surface:var(--calm-surface);--wx-ivory:var(--calm-text);
   --wx-muted:var(--calm-muted);--wx-line:var(--calm-line);--wx-crimson:var(--calm-accent);
   --wx-crimson-bright:var(--calm-link);--gl-rule:var(--calm-line);--gl-gold:var(--calm-link);

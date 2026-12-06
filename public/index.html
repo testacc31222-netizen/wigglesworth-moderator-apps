@@ -4,11 +4,11 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>WIGGLESWORTH — APPLICATIONS PAGE</title>
-<meta name="description" content="Apply to join the Wigglesworth staff team — Moderator, Content Creator, or Developer.">
+<meta name="description" content="Apply to join the Wigglesworth staff team — Moderator, Wiggle Guide, Content Creator, or Developer.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wigglesworth">
 <meta property="og:title" content="WIGGLESWORTH — APPLICATIONS PAGE">
-<meta property="og:description" content="Staff applications are open: Moderator, Content Creator, or Developer.">
+<meta property="og:description" content="Staff applications are open: Moderator, Wiggle Guide, Content Creator, or Developer.">
 <meta property="og:url" content="https://wigglesworth-applications.onrender.com/">
 <meta property="og:image" content="https://wigglesworth-applications.onrender.com/og-gothic.png">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#080809">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Cormorant+Garamond:ital,wght@0,400..700;1,400..700&family=Inter:wght@300..800&family=Manrope:wght@300..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..800&family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 
 <style>
 :root{
@@ -34,9 +34,9 @@
   --red:#C2505A; --green:#8FB89B; --yellow:#C9A86A;
   --radius:8px;
   --shadow:0 24px 60px rgba(0,0,0,.58);
-  --font-display:"Cinzel",Georgia,"Times New Roman",serif;
-  --font-serif:"Cormorant Garamond",Georgia,serif;
-  --font-sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --font-display:"Playfair Display",Georgia,"Times New Roman",serif;
+  --font-serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --font-sans:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -611,6 +611,7 @@ input:focus,textarea:focus,select:focus{border-color:rgba(193,74,84,.78);box-sha
 <link rel="stylesheet" href="/nav-refinement.css?v=20261129e">
 <link rel="stylesheet" href="/loader-refinement.css?v=20261129a">
 <link rel="stylesheet" href="/polish.css?v=20261129d">
+<link rel="stylesheet" href="/role-glow.css?v=1">
 </head>
 <body class="main-page journey-page portal-refresh calm-page cinema-page"><a class="journey-skip" href="#main">Skip to content</a>
 <script>
@@ -619,7 +620,7 @@ window.__showFatal=function(title,msg){
   if(window.__fatalShown)return;window.__fatalShown=true;
   try{
     var d=document.createElement('div');
-    d.style.cssText='position:fixed;inset:0;z-index:200;display:flex;justify-content:center;align-items:center;background:rgba(6,6,7,.95);padding:18px;font-family:system-ui,Arial,sans-serif';
+    d.style.cssText='position:fixed;inset:0;z-index:200;display:flex;justify-content:center;align-items:center;background:rgba(6,6,7,.95);padding:18px;font-family:var(--font-sans, system-ui, Arial, sans-serif)';
     d.innerHTML='<div style="max-width:440px;background:#16161a;border:1px solid rgba(170,165,160,.22);border-radius:8px;padding:26px;color:#E6DED4">'
       +'<div style="font-size:12px;letter-spacing:2px;color:#C14A54">WIGGLESWORTH</div>'
       +'<h2 style="margin:8px 0 6px;font-size:22px">'+title+'</h2>'
@@ -637,15 +638,19 @@ window.addEventListener('error',function(e){
 setTimeout(function(){if(!window.__booted)window.__showFatal('Taking too long to load','The page is stuck contacting the server. Check your connection, turn off VPN or adblocker for this site (school WiFi often blocks it), then retry.');},45000);
 </script>
 <div id="loader">
-  <div class="split">
-    <div class="halo"></div>
-    <div class="half L"></div>
-    <div class="half R"></div>
-    <div class="seam" id="seam"></div>
+  <div class="load-shell">
+    <div class="split">
+      <div class="halo"></div>
+      <div class="half L"></div>
+      <div class="half R"></div>
+      <div class="seam" id="seam"></div>
+    </div>
+    <div class="load-glass">
+      <div class="loadpct" id="loadpct">0%</div>
+      <div class="loadbar"><span id="loadfill"></span></div>
+      <div class="loadtxt" id="loadtxt">Waking the server…</div>
+    </div>
   </div>
-  <div class="loadpct" id="loadpct">0%</div>
-  <div class="loadbar"><span id="loadfill"></span></div>
-  <div class="loadtxt" id="loadtxt">Waking the server…</div>
 </div>
 <div id="stickerLayer"></div>
 <div class="fog" aria-hidden="true"><span class="f1"></span><span class="f2"></span><span class="f3"></span></div>
@@ -699,7 +704,7 @@ setTimeout(function(){if(!window.__booted)window.__showFatal('Taking too long to
 <div class="journey-ornament" aria-hidden="true">◇</div>
 <div class="journey-utilities">
 <a href="#status">Application status</a>
-<a href="#contact">Support</a>
+
 <button type="button" onclick="openCodeModal()">Staff workspace</button>
 </div>
 </nav>
@@ -928,93 +933,6 @@ setTimeout(function(){if(!window.__booted)window.__showFatal('Taking too long to
   </div>
     </div><aside class="calm-role-aside"><div class="calm-returning"><h3>Already applied?</h3><p>Sign in to see your applications and messages from staff.</p><a href="/signin">View your account <span aria-hidden="true">↗</span></a></div></aside></div>
   </section>
-<section class="support-stage portal-section portal-support" aria-labelledby="supportHeading">
-<header class="portal-section-heading">
-<h2 id="supportHeading">Contact the <em>team</em>
-</h2>
-<p>Get help with your application or report a concern.</p>
-</header>
-<div class="portal-support-grid">
-<aside class="portal-support-rail">
-<div class="portal-support-tabs" role="tablist" aria-label="Contact options" aria-orientation="vertical">
-<button id="support-question-tab" type="button" role="tab" aria-selected="true" aria-controls="contact" data-support-panel="contact">
-<svg class="portal-icon" viewBox="0 0 24 24" aria-hidden="true">
-<path d="M3 3h18v14H9l-6 5ZM7 9h.01m5 0h.01m5 0h.01"/>
-</svg>Ask a question</button>
-<button id="support-report-tab" type="button" role="tab" aria-selected="false" aria-controls="report" tabindex="-1" data-support-panel="report">
-<svg class="portal-icon" viewBox="0 0 24 24" aria-hidden="true">
-<path d="m12 2 9 4v6c0 5-5 8-9 10-4-2-9-5-9-10V6ZM8 12l3 3 5-6"/>
-</svg>Report a staff member</button>
-</div>
-<div class="ticket-check">
-<h3>Have a ticket?</h3>
-<div class="row">
-<input aria-label="Ticket ID" id="ticketInput" placeholder="TKT-ABC234" style="flex:3">
-<button class="btn-confirm" onclick="checkTicket()" style="flex:1">Open</button>
-</div>
-<div id="ticketResult">
-</div>
-</div>
-</aside>
-<div class="portal-support-content">      <div class="panel portal-support-panel" id="contact" role="tabpanel" aria-labelledby="support-question-tab">
-        <div class="eyebrow" data-dkey="contactEyebrow">Private tickets</div>
-<h3 style="margin:4px 0 6px" data-dkey="contactTitle">Send a private message</h3>
-        <p class="hint">Only you and the staff team can see this conversation. Sign in to send a message and receive replies.</p>
-        <form id="ticketForm" onsubmit="return submitTicket(event)">
-<label for="t_name">Your name</label>
-<input id="t_name" placeholder="What should we call you?" maxlength="80">
-<label for="t_subject">Subject</label>
-<input id="t_subject" placeholder="What is this about?" maxlength="120">
-<label for="t_message">Message</label>
-<textarea id="t_message" placeholder="Write it here…" rows="4">
-</textarea>
-<button class="btn-primary" type="submit">Send message</button>
-</form>
-        <div id="ticketCreated" style="display:none;text-align:center;padding:10px 0">
-<h3 style="margin:6px 0">Ticket opened</h3>
-<p class="hint" id="ticketEmailNote">Staff replies will be emailed to your account address.</p>
-<p class="hint">You can also open the thread with this ID:</p>
-<div class="appid" id="newTicketId">—</div>
-<div class="row">
-<button class="btn-small" onclick="copyTicketId()">Copy ID</button>
-<button class="btn-small" onclick="resetTicketForm()">Write another</button>
-</div>
-</div>
-        </div>      <div class="panel portal-support-panel" id="report" role="tabpanel" aria-labelledby="support-report-tab" hidden>
-        <div class="eyebrow">Staff report</div>
-        <h3 style="margin:4px 0 6px">Report a staff member</h3>
-        <p class="hint">Tell us what happened. You can leave your name blank to stay anonymous.</p>
-        <form id="reportForm" onsubmit="return submitReport(event)">
-          <label for="r_staff">Staff member's name</label>
-<input id="r_staff" placeholder="Who did this involve?" maxlength="80">
-          <label for="r_name">Your name (optional)</label>
-<input id="r_name" placeholder="Leave empty to stay anonymous" maxlength="80">
-          <label for="r_details">What happened</label>
-<textarea id="r_details" placeholder="What did they do, when, where…" rows="4">
-</textarea>
-          <label for="r_files">Evidence — pictures or video</label>
-<div id="evdrop" role="button" tabindex="0" aria-label="Upload evidence">Drop pictures / video here<span>or click to browse · 12MB max each · up to 3</span>
-<input id="r_files" type="file" accept="image/png,image/jpeg,image/gif,image/webp,video/mp4,video/webm" multiple style="display:none">
-</div>
-          <div id="evList">
-</div>
-<div id="evMsg" class="hint">
-</div>
-<button class="btn-primary" type="submit">Send report</button>
-        </form>
-        <div id="reportDone" style="display:none;text-align:center;padding:10px 0">
-<h3 style="margin:6px 0">Report received</h3>
-<p class="hint">Reference (save it if you want):</p>
-<div class="appid" id="newReportId">—</div>
-<div class="row">
-<button class="btn-small" onclick="copyReportId()">Copy ID</button>
-<button class="btn-small" onclick="resetReportForm()">Write another</button>
-</div>
-</div>
-      </div>
-</div>
-</div>
-</section>
 <section class="answers-stage portal-section portal-answers">
 <section class="portal-status" id="status" aria-labelledby="statusHeading">
 <div class="portal-status-copy">
@@ -1055,7 +973,7 @@ setTimeout(function(){if(!window.__booted)window.__showFatal('Taking too long to
 </section>
 </section>
 <section class="campaign-ending" aria-labelledby="endingHeading"><img src="/wigglesworth-character.png" width="1254" height="1254" loading="lazy" alt="" aria-hidden="true"><div><h2 id="endingHeading">Your world.<br><em>Your next move.</em></h2><div class="ending-actions"><a href="https://www.meta.com/en-gb/experiences/wigglesworth/25557330417282971/" target="_blank" rel="noopener noreferrer">Play Wigglesworth ↗</a><a href="#roleMenu" data-journey-link>Find Your Role ↗</a></div></div></section>
-  <div class="journey-footer-links"><a href="#status">Application status</a><a href="#contact">Contact staff</a><button type="button" onclick="openCodeModal()">Staff workspace</button></div><div class="foot" data-dkey="foot">Wigglesworth Applications<br><span class="buildtag" id="buildTag"></span></div>
+  <div class="journey-footer-links"><a href="#status">Application status</a><button type="button" onclick="openCodeModal()">Staff workspace</button></div><div class="foot" data-dkey="foot">Wigglesworth Applications<br><span class="buildtag" id="buildTag"></span></div>
 
   <div class="panel" id="editor">
     <div class="ed-head">
@@ -1072,6 +990,7 @@ setTimeout(function(){if(!window.__booted)window.__showFatal('Taking too long to
     <div class="tabs" aria-label="Staff tools">
       <button data-tab="general" class="active" onclick="switchTab('general',this)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 5h12M2 11h12"/><circle cx="6" cy="5" r="1.8" fill="var(--card)"/><circle cx="10" cy="11" r="1.8" fill="var(--card)"/></svg>General</button>
       <button data-tab="roles" onclick="switchTab('roles',this)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="5" r="2.5"/><path d="M3 13.5c.6-2.8 2.6-4.2 5-4.2s4.4 1.4 5 4.2"/></svg>Roles</button>
+      <button data-tab="glow" onclick="switchTab('glow',this)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5 9.8 6.2 14.5 8l-4.7 1.8L8 14.5 6.2 9.8 1.5 8l4.7-1.8L8 1.5Z"/></svg>Role Glow</button>
       <button data-tab="design" onclick="switchTab('design',this)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2s5 5.3 5 8.7a5 5 0 0 1-10 0C3 7.3 8 2 8 2z"/></svg>Design & Pictures</button>
       <button data-tab="decor" onclick="switchTab('decor',this)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="10" rx="2"/><circle cx="5.5" cy="6.5" r="1.2"/><path d="M2 11l3.5-3 2.5 2.5L11 7l3 3"/></svg>Drag & Decor</button>
       <button data-tab="team" onclick="switchTab('team',this)">Team profiles</button>
@@ -1081,6 +1000,7 @@ setTimeout(function(){if(!window.__booted)window.__showFatal('Taking too long to
       <button data-tab="reports" onclick="switchTab('reports',this)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14V2m0 1h8l-2 3 2 3H4"/></svg>Reports <span id="reportBadge"></span></button>
       <button data-tab="apps" onclick="switchTab('apps',this)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5L4 4h8l2 5.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/><path d="M2 9.5h12"/></svg>Applications</button>
       <button data-tab="staffaccounts" id="tabBtnStaffAccounts" style="display:none" onclick="switchTab('staffaccounts',this)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="5" r="2.5"/><path d="M3 13.5c.6-2.8 2.6-4.2 5-4.2s4.4 1.4 5 4.2"/><path d="M12.5 9.5v3M11 11h3"/></svg>Staff accounts</button>
+      <button data-tab="staffreview" id="tabBtnStaffReview" style="display:none" onclick="switchTab('staffreview',this)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14V3m0 1h9l-2 3 2 3H3"/><path d="M10 10.5 12 12.5 15 9"/></svg>Staff Review</button>
     </div>
 
     <div class="editor-content">
@@ -1118,8 +1038,20 @@ setTimeout(function(){if(!window.__booted)window.__showFatal('Taking too long to
     </div>
 
     <div id="tab-roles" class="tabpane">
-      <p class="hint">The three application tracks. Names and blurbs appear in the dropdown every applicant sees.</p>
+      <p class="hint">The application tracks, in the order applicants see them. Names and blurbs appear in the dropdown every applicant sees.</p>
       <div id="typeEditor"></div>
+    </div>
+
+    <div id="tab-glow" class="tabpane">
+      <h3>Wiggle Guide highlight</h3>
+      <p class="hint">Controls the animated glow around the Wiggle Guide role card and the <b>NEW</b> badge above its Open label. Save to publish.</p>
+      <label><input type="checkbox" id="e_glowOn" style="width:auto" onchange="markDirty()"> Show the glow and NEW badge</label>
+      <label for="e_glowColor">Glow color</label>
+      <div class="row"><input type="color" id="e_glowColor" oninput="document.getElementById('e_glowColorText').value=this.value;markDirty()"><input id="e_glowColorText" maxlength="7" placeholder="#99d8f5" oninput="if(/^#[0-9a-fA-F]{6}$/.test(this.value))document.getElementById('e_glowColor').value=this.value;markDirty()"></div>
+      <label for="e_newText">Badge text (shown above Open)</label>
+      <input id="e_newText" maxlength="12" placeholder="NEW" oninput="markDirty()">
+      <label for="e_newColor">Badge text color</label>
+      <div class="row"><input type="color" id="e_newColor" oninput="document.getElementById('e_newColorText').value=this.value;markDirty()"><input id="e_newColorText" maxlength="7" placeholder="#ffd76a" oninput="if(/^#[0-9a-fA-F]{6}$/.test(this.value))document.getElementById('e_newColor').value=this.value;markDirty()"></div>
     </div>
 
 <div id="tab-team" class="tabpane">
@@ -1297,6 +1229,40 @@ setTimeout(function(){if(!window.__booted)window.__showFatal('Taking too long to
         <div class="row"><button type="submit" class="btn-confirm">Add staff account</button></div>
       </form>
       <p id="staffAccountMsg" class="hint" role="status" aria-live="polite"></p>
+    </div>
+
+    <div id="tab-staffreview" class="tabpane">
+      <p id="staffOverview_staff" class="staff-overview" role="status"></p>
+      <div id="auditLog_staff" style="margin-bottom:10px"></div>
+      <div class="toolbar">
+        <input id="appSearch_staff" placeholder="Find someone — name, ID, any answer word…" oninput="renderSubs('staff')" style="flex:1;min-width:220px">
+        <button type="button" class="btn-small" onclick="document.getElementById('appFilter_staff').value='pending';renderSubs('staff')">Needs review</button>
+        <button type="button" class="btn-small" onclick="document.getElementById('appSearch_staff').value='';document.getElementById('appFilter_staff').value='';document.getElementById('appTypeFilter_staff').value='';document.getElementById('appDateFrom_staff').value='';document.getElementById('appDateTo_staff').value='';window.__newestLimit=0;renderSubs('staff')">Clear</button>
+      </div>
+      <div class="toolbar">
+        <select id="appTypeFilter_staff" onchange="renderSubs('staff')" style="flex:1"><option value="">All roles</option></select>
+        <label class="staff-sort" for="appSort_staff">Order<select id="appSort_staff" onchange="renderSubs('staff')"><option value="newest">Newest</option><option value="oldest">Oldest</option></select></label><select id="appFilter_staff" onchange="renderSubs('staff')" style="flex:1"><option value="">All statuses</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="denied">Denied</option></select>
+      </div>
+      <div class="toolbar staff-datebar">
+        <label class="staff-date-label" for="appDateFrom_staff">From (MST)<input id="appDateFrom_staff" type="date" onchange="renderSubs('staff')"></label>
+        <label class="staff-date-label" for="appDateTo_staff">To (MST)<input id="appDateTo_staff" type="date" onchange="renderSubs('staff')"></label>
+        <div class="staff-quick-filters">
+          <button type="button" class="btn-small" onclick="setAppDateRange('all','staff')">All</button>
+          <button type="button" class="btn-small" onclick="setAppDateRange('today','staff')">Today</button>
+          <button type="button" class="btn-small" onclick="setAppDateRange('7d','staff')">Last 7 days</button>
+          <button type="button" class="btn-small" onclick="setAppDateRange('30d','staff')">Last 30 days</button>
+          <button type="button" class="btn-small" onclick="setAppDateRange('newest25','staff')">Newest 25</button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button class="btn-small" onclick="exportCSV('staff')">Export CSV</button>
+        <button class="btn-small" onclick="backupAll('staff')">Backup</button>
+        <button class="btn-small" onclick="document.getElementById('restoreFile_staff').click()">Restore</button>
+        <input type="file" id="restoreFile_staff" accept=".json" style="display:none">
+        <button class="btn-small" onclick="clearSubs('staff')">Clear All</button>
+      </div>
+      <h3>Staff application review (<span id="subCount_staff">0</span>)</h3>
+      <div id="subs_staff"></div>
     </div>
 
     <div class="row">

@@ -17,7 +17,7 @@
 html.polish-ready :is(.section-head h2, .section-header h2, .portal-section-heading h2,
   .community-title h2, .world-editorial h2, .application-heading h2,
   .form-section-heading h3, .account-shell h2, .dlg h2) {
-  font-family: "Cinzel", var(--font-display, Georgia, serif);
+  font-family: var(--font-display, Georgia, serif);
   font-weight: 600;
   letter-spacing: .015em;
   line-height: 1.18;
@@ -25,7 +25,7 @@ html.polish-ready :is(.section-head h2, .section-header h2, .portal-section-head
 
 html.polish-ready :is(.world-note p, .community-note p, .role-copy p,
   .portal-section-heading p, .faq-item p, .community-card p) {
-  font-family: "Cormorant Garamond", var(--font-serif, Georgia, serif);
+  font-family: var(--font-serif, Georgia, serif);
   font-size: 1.07em;
   line-height: 1.62;
   letter-spacing: .003em;
@@ -221,7 +221,7 @@ html.polish-ready :is(.section-head, .section-header, .portal-section-heading) {
    --------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: no-preference) {
   html.polish-ready #loader::before {
-    font-family: "Cinzel", var(--font-display, Georgia, serif) !important;
+    font-family: var(--font-display, Georgia, serif) !important;
     font-weight: 700;
     background: linear-gradient(90deg,
       #C9A86A 0%, #E6DED4 38%, #C14A54 70%, #7d6a82 100%);

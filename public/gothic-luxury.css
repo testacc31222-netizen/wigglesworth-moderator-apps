@@ -3,7 +3,7 @@
  --gl-bg:#080809;--gl-panel:#111114;--gl-ivory:#E6DED4;--gl-silver:#AAA5A0;
  --gl-red:#A62C35;--gl-bright:#C14A54;--gl-blood:#741B24;--gl-wine:#381217;--gl-gold:#C9A86A;
  --gl-rule:rgba(201,168,106,.22);--gl-soft:rgba(230,222,212,.09);
- --gl-serif:"Cormorant Garamond",Georgia,serif;--gl-display:"Cinzel",Georgia,serif;
+ --gl-serif:"Playfair Display",Georgia,serif;--gl-display:"Playfair Display",Georgia,serif;
  --gl-ease:cubic-bezier(.2,.7,.2,1);
 }
 html{scroll-padding-top:94px}

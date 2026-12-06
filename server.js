@@ -579,6 +579,27 @@ const DEFAULT_TYPES = [
     ],
   },
   {
+    id: 'wiggle-guide', name: 'Wiggle Guide', prefix: 'GUIDE',
+    blurb: 'Guide the community and help members when they need it.',
+    intro: 'Wiggle Guides are the rank below Moderator. They help members find their way, answer questions, and make everyone feel welcome.',
+    successMessage: 'Thanks! Your Wiggle Guide application was received. Save your Application ID and check your decision below.',
+    showApproved: true,
+    open: true,
+    glow: true,
+    questions: [
+      Q('username', 'In-game Username', 'text', 'Your username', true),
+      Q('discord', 'Discord Username', 'text', 'Your exact Discord username, e.g. quantummzz', true),
+      Q('age', 'Age', 'number', 'e.g. 16', true),
+      Q('timezone', 'Timezone / Availability', 'text', 'e.g. EST, 3-5hrs daily', true),
+      Q('messages', 'How many messages do you have in the Discord (50+)', 'number', '', true),
+      Q('why', 'Why do you want to be a Wiggle Guide?', 'textarea', 'Give detail', true),
+      Q('newmember', 'A new member asks where to start — how would you guide them?', 'textarea', 'Explain step-by-step', true),
+      Q('helped', 'Describe a time you helped someone feel welcome in a community', 'textarea', 'Give detail', true),
+      Q('quiet', 'A member is sitting quiet or being ignored — what would you do?', 'textarea', 'Explain step-by-step', true),
+      Q('rulebreak', 'Have you ever been banned? If so, why?', 'text', 'Be honest', true),
+    ],
+  },
+  {
     id: 'creator', name: 'Content Creator', prefix: 'CC',
     blurb: 'Make videos and streams that grow the community.',
     intro: 'Creators represent Wigglesworth on their channels. Apply here with your best work.',
@@ -649,6 +670,7 @@ const DEFAULT_CONFIG = {
     { q: 'Can I apply for two roles?', a: 'Yes — one application per role. Pick the closest fit first.' },
     { q: 'What gets denied instantly?', a: 'Lying, copied answers, blank fields, or applying twice to skip the queue.' },
   ],
+  roleGlow: { enabled: true, color: '#99d8f5', newText: 'NEW', newColor: '#ffd76a' },
   applicationTypes: JSON.parse(JSON.stringify(DEFAULT_TYPES)),
 };
 
@@ -2017,7 +2039,8 @@ function cleanType(t) {  return {
     id: cleanStr(t.id, 40).toLowerCase().replace(/[^a-z0-9_-]/g, '') || 'role',
     name: cleanStr(t.name, 60) || 'Role',
     blurb: cleanStr(t.blurb, 160),
-    prefix: cleanStr(t.prefix, 4).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4) || 'APP',
+    glow: t.glow === true,
+    prefix: cleanStr(t.prefix, 6).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6) || 'APP',
     intro: cleanStr(t.intro, 2000),
     successMessage: cleanStr(t.successMessage, 1000),
     showApproved: t.showApproved !== false,
@@ -2089,6 +2112,16 @@ app.post('/api/admin/config', adminLimit, express.json({ limit: '8mb' }), (req, 
       })(),
     },
     layout: cleanLayout(c.layout),
+    roleGlow: (() => {
+      const g = c.roleGlow && typeof c.roleGlow === 'object' ? c.roleGlow : {};
+      const d = db.config.roleGlow || DEFAULT_CONFIG.roleGlow;
+      return {
+        enabled: typeof g.enabled === 'boolean' ? g.enabled : d.enabled,
+        color: /^#[0-9a-fA-F]{6}$/.test(g.color || '') ? g.color : d.color,
+        newText: cleanStr(g.newText, 12) || d.newText,
+        newColor: /^#[0-9a-fA-F]{6}$/.test(g.newColor || '') ? g.newColor : d.newColor,
+      };
+    })(),
     decor: Array.isArray(c.decor) ? c.decor.slice(0, 40).map(d => ({
       id: Number(d.id) || Date.now(),
       kind: d.kind === 'text' ? 'text' : 'img',
