@@ -81,12 +81,8 @@ body.cinema-page {background:var(--calm-bg)!important;color:var(--calm-text)}
 .cinema-page #applicationProgressFill {background:#39766f}
 .cinema-page #evdrop {background:#eceadf;color:#193d36;border-color:#778a7c}
 .cinema-page #evdrop span {color:#536361}
-.cinema-page #editor {background:#eee9de;color:#314b42}
+.cinema-page #editor {background:#eee9de}
 .cinema-page #editor .tabs {background:#eee9de}
-.cinema-page #editor :is(.hint,p,label,small,.staff-overview,.sub-head .who .hint) {color:#55685f !important}
-.cinema-page #editor :is(h2,h3,h4,h5) {color:#142e2e}
-.cinema-page #editor .submission .who b,.cinema-page #editor .submission strong {color:#142e2e}
-.cinema-page #editor .submission .ai-summary-head b {color:#a34a44}
 .cinema-page #editor :is(.tab.active,.tabs button.active) {background:#d3e1d6;border-color:#54766b;color:#142e2e}
 .cinema-page.portal-account .top {background:#f5f0e5}
 .cinema-page.portal-account .brand {position:static;transform:none;color:#142e2e;font-weight:400}
@@ -98,13 +94,6 @@ body.cinema-page {background:var(--calm-bg)!important;color:var(--calm-text)}
 .cinema-page.portal-account .pill.denied {color:#803e42;border-color:#a37576}
 .cinema-page.portal-account .msg {color:#244d3c;background:#e4e9df;border-color:#708b78}
 .cinema-page :is(.empty,.status-box,.submission,.ticket-row,.reply) {background:#e9ece1;color:#314b42;border-color:#9bafa0}
-.cinema-page :is(.submission,.ticket-row,.reply) :is(.hint,p,label,small) {color:#4f665b !important}
-.cinema-page :is(.submission,.ticket-row,.reply) .qa-row > span:first-child {color:#4f665b}
-.cinema-page :is(.submission,.ticket-row,.reply) .ans {color:#314b42}
-.cinema-page :is(.submission,.ticket-row,.reply) .who b {color:#142e2e}
-.cinema-page :is(.submission,.ticket-row,.reply) .ai-summary-body {color:#314b42}
-.cinema-page :is(.submission,.ticket-row,.reply) .btn-small {color:#1a3f3f;border-color:#7a9488;background:#f3f0e6}
-.cinema-page :is(.submission,.ticket-row,.reply) .btn-small:hover {background:#e4ece4;color:#142e2e}
 .cinema-page .status.pending {background:#ebe6d6;color:#655329;border-color:#a79975}
 .cinema-page.portal-account .notice {background:#e5e9df;color:#314b3c;border-color:#708b78}
 .cinema-page .portal-section-heading.cinema-entered,.cinema-community.cinema-entered {animation:cinema-reveal .8s cubic-bezier(.2,.65,.3,1) both}
