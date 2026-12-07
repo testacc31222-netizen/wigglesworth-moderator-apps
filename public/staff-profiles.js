@@ -2,6 +2,28 @@
 window.StaffProfiles = (() => {
   const byId = id => document.getElementById(id);
   const node = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+  const ICONS = {
+    youtube:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg>',
+    tiktok:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.7 5.1A5.8 5.8 0 0 0 15.3 1.5h-3.2v13.9a2.6 2.6 0 1 1-2.1-2.55v-3.2a5.8 5.8 0 1 0 5.3 5.77V8.9a8.9 8.9 0 0 0 4.4 1.3V7a5.8 5.8 0 0 1-3-1.9Z"/></svg>',
+    instagram:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></g></svg>',
+    discord:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 2.9l-.6 1.3a18.3 18.3 0 0 0-5.5 0l-.6-1.3A19.8 19.8 0 0 0 3.7 4.4C.5 9.1-.3 13.6.1 18a19.9 19.9 0 0 0 6 3.1l1.3-2.1a12.8 12.8 0 0 1-2.1-1c.2-.1.3-.2.5-.3a14.1 14.1 0 0 0 12 0l.5.3a12.8 12.8 0 0 1-2.1 1l1.3 2.1a19.9 19.9 0 0 0 6-3.1c.5-5.2-.8-9.6-3.2-13.6ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>',
+    x:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23 22h-6.3l-4.9-6.4L6.2 22H3l7.3-8.4L2.7 2h6.4l4.4 5.8L18.9 2Zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20Z"/></svg>',
+    twitch:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 3h16v11l-4 4h-3l-3 3v-3H4V3Zm2 2v9h3v2.6L11.6 14H17l1-1V5H6Zm6 2h2v5h-2V7Zm4 0h2v5h-2V7Z"/></svg>',
+    github:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .8a11.2 11.2 0 0 0-3.5 21.8c.6.1.8-.2.8-.5v-2c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-2.9 0 0 .9-.3 3.1 1.1a10.8 10.8 0 0 1 5.6 0c2.1-1.4 3.1-1.1 3.1-1.1.6 1.5.2 2.6.1 2.9.7.8 1.1 1.8 1.1 3 0 4.3-2.6 5.2-5.1 5.5.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5A11.2 11.2 0 0 0 12 .8Z"/></svg>',
+    globe:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c2.4 2.4 3.6 5.4 3.6 9s-1.2 6.6-3.6 9c-2.4-2.4-3.6-5.4-3.6-9S9.6 5.4 12 3Z"/></g></svg>'
+  };
+  const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 5.2v13.6L19 12 8 5.2Z"/></svg>';
+  function socialIcon(label) {
+    const key = String(label || '').toLowerCase().replace(/[^a-z]/g, '');
+    if (key.includes('youtube')) return ICONS.youtube;
+    if (key.includes('tiktok')) return ICONS.tiktok;
+    if (key.includes('instagram')) return ICONS.instagram;
+    if (key.includes('discord')) return ICONS.discord;
+    if (['x', 'twitter'].includes(key)) return ICONS.x;
+    if (key.includes('twitch')) return ICONS.twitch;
+    if (key.includes('github')) return ICONS.github;
+    return ICONS.globe;
+  }
   function render() {
     const section = byId('team'), grid = byId('teamGrid');
     if (!section || !config) return;
@@ -10,21 +32,45 @@ window.StaffProfiles = (() => {
     let podium=byId('teamPodium');if(!podium){podium=node('div','','team-podium');podium.id='teamPodium';podium.setAttribute('aria-label','Featured leadership');grid.before(podium);}podium.replaceChildren();
     members.forEach(p => {
       const card = node('article', '', 'team-card');
+      const accent = /^#[0-9a-f]{6}$/i.test(p.glowColor || '') ? p.glowColor : '#c9a86a';
+      card.style.setProperty('--team-accent', accent);
       if(p.banner) { const img=node('img','','team-banner');img.src=p.banner;img.alt='';img.loading='lazy';card.prepend(img);card.classList.add('team-has-banner'); }
       if(p.cardSize === 'large') card.classList.add('team-card-large');
-      if(p.featured) { card.classList.add('team-featured'); card.style.setProperty('--team-glow', /^#[0-9a-f]{6}$/i.test(p.glowColor || '') ? p.glowColor : '#99d8f5'); }
-      if (p.photo) { const img = node('img', '', 'team-avatar'); img.src = p.photo; img.alt = ''; img.loading = 'lazy'; img.width = 92; img.height = 92; card.append(img); }
-      else card.append(node('span', p.name.slice(0, 1).toUpperCase(), 'team-avatar'));
-      card.append(node('h3', p.name), node('p', p.role, 'team-role'));
-      if (p.bio) card.append(node('p', p.bio, 'team-bio'));
+      if(p.featured) { card.classList.add('team-featured'); card.style.setProperty('--team-glow', accent); }
+      const avatarRing = node('span', '', 'team-avatar-ring');
+      if (p.photo) { const img = node('img', '', 'team-avatar'); img.src = p.photo; img.alt = ''; img.loading = 'lazy'; img.width = 92; img.height = 92; avatarRing.append(img); }
+      else avatarRing.append(node('span', p.name.slice(0, 1).toUpperCase(), 'team-avatar team-avatar-fallback'));
+      card.append(avatarRing);
+      card.append(node('h3', p.name), node('p', p.role || 'Wigglesworth Team', 'team-role'));
       const badges = node('div', '', 'team-badges');
-      (p.badges || []).forEach(b => { const badge = node('span', '', 'team-badge'); if (b.image) { const img = node('img'); img.src = b.image; img.alt = ''; img.loading = 'lazy'; badge.append(img); } badge.append(document.createTextNode(b.label)); badges.append(badge); });
-      card.append(badges);
+      (p.badges || []).forEach(b => {
+        const badge = node('span', '', 'team-badge');
+        if (b.image) {
+          const img = node('img'); img.src = b.image; img.alt = ''; img.loading = 'lazy';
+          badge.classList.add('team-badge-icon'); badge.setAttribute('role', 'img'); badge.setAttribute('aria-label', b.label); badge.title = b.label;
+          badge.append(img);
+        } else badge.append(document.createTextNode(b.label));
+        badges.append(badge);
+      });
+      if (badges.children.length) card.append(badges);
+      if (p.bio) card.append(node('p', p.bio, 'team-bio'));
+      if (p.socials?.length) {
+        const links = node('nav', '', 'team-socials'); links.setAttribute('aria-label', p.name + ' social links');
+        p.socials.forEach(s => {
+          const a = node('a', '', 'team-social'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+          a.setAttribute('aria-label', p.name + ' on ' + s.label + ' (opens in new tab)'); a.title = s.label;
+          const icon = node('span', '', 'team-social-icon'); icon.innerHTML = socialIcon(s.label); a.append(icon); links.append(a);
+        });
+        card.append(links);
+      }
       if(p.clip?.url) {
-        const play=node('button','▶ Watch clip','team-more');play.type='button';play.setAttribute('aria-label','Play '+p.name+' clip');play.onclick=()=>playClip(p,play);card.append(play);card.classList.add('team-has-clip');
+        const play=node('button','','team-more team-player');play.type='button';play.setAttribute('aria-label','Play '+p.name+' clip');
+        const art=node('span','','team-player-art');art.innerHTML=PLAY_ICON;
+        const copy=node('span','','team-player-copy');copy.append(node('strong','Watch the clip'),node('small','A moment in Wigglesworth'));
+        const action=node('span','','team-player-action');action.innerHTML=PLAY_ICON;
+        play.append(art,copy,action);play.onclick=()=>playClip(p,play);card.append(play);card.classList.add('team-has-clip');
         card.addEventListener('click',e=>{if(!e.target.closest('a,button'))playClip(p,play);});
       }
-      if (p.socials?.length) { const links = node('nav', '', 'team-socials'); links.setAttribute('aria-label', p.name + ' social links'); p.socials.forEach(s => { const a = node('a', s.label + ' ↗'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.setAttribute('aria-label', p.name + ' on ' + s.label + ' (opens in new tab)'); links.append(a); }); card.append(links); }
       let frame = 0;
       card.addEventListener('pointermove', event => {
         if (!matchMedia('(hover:hover) and (pointer:fine)').matches || matchMedia('(prefers-reduced-motion:reduce)').matches) return;

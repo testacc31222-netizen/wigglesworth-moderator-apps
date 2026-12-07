@@ -31,7 +31,7 @@ html.polish-ready :is(.world-note p, .community-note p, .role-copy p,
   letter-spacing: .003em;
 }
 
-html.polish-ready :is(.panel, .card, .role-row, .team-card, .submission,
+html.polish-ready :is(.panel, .card, .role-row, .submission,
   .ticket-row, .app, .faq-item, .dashboard-card, .account-card, .notice) {
   border-color: var(--polish-line);
   border-radius: 14px;
@@ -94,13 +94,13 @@ html.polish-ready :is(.section-head, .section-header, .portal-section-heading) {
     transition: color .25s ease, background-color .25s ease,
       border-color .25s ease, box-shadow .25s ease;
   }
-  html.polish-ready :is(.card, .panel, .role-row, .team-card, .submission,
+  html.polish-ready :is(.card, .panel, .role-row, .submission,
     .ticket-row, .app, .dashboard-card, .showcase-card, .feature-card,
     .contact-card, .info-card, .rule-card) {
     transition: transform .28s var(--polish-ease), box-shadow .28s var(--polish-ease),
       border-color .28s ease, background-color .28s ease;
   }
-  html.polish-ready :is(.card, .panel, .role-row, .team-card, .submission,
+  html.polish-ready :is(.card, .panel, .role-row, .submission,
     .ticket-row, .app, .dashboard-card, .showcase-card, .feature-card,
     .contact-card, .info-card, .rule-card):not(#editor):hover {
     transform: translate3d(0, -2px, 0);
