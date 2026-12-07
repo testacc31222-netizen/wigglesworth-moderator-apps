@@ -2,11 +2,14 @@
 // The three staff-profile endpoints are registered by worker/staff-profiles.js,
 // which index.js calls directly; they are deliberately not registered here.
 
-import { randomBytes, scryptSync } from 'node:crypto';
 import { json } from '../http.js';
-import { safeEq } from '../env.js';
 import { sameOrigin, setSessionCookie, clearSessionCookie } from '../auth.js';
 import { audit, currentStaff, isStaffAdmin, isStaffOwner } from './misc.js';
+import {
+  makeStaffAccount,
+  verifyStaffPassword,
+  setStaffPassword,
+} from '../db.js';
 
 const STAFF_MIN_PASSWORD = 8;
 const STAFF_ROLES = ['owner', 'staff', 'viewer', 'reviewer'];
@@ -14,38 +17,6 @@ const STAFF_USERNAME_RE = /^[a-z0-9][a-z0-9_.-]{2,31}$/;
 
 function cleanStaffRole(role) { return STAFF_ROLES.includes(role) ? role : 'staff'; }
 function cleanUsername(v) { return String(v || '').trim().toLowerCase(); }
-
-function hashStaffPassword(password, saltHex) {
-  const salt = Buffer.from(saltHex, 'hex');
-  return scryptSync(String(password), salt, 64).toString('hex');
-}
-
-function makeStaffAccount(username, password, role = 'staff', createdBy = '') {
-  const salt = randomBytes(16).toString('hex');
-  return {
-    id: 'stf_' + randomBytes(10).toString('hex'),
-    username: String(username || '').trim().toLowerCase(),
-    role: cleanStaffRole(role),
-    salt,
-    hash: hashStaffPassword(password, salt),
-    active: true,
-    createdAt: new Date().toISOString(),
-    createdBy: String(createdBy || ''),
-    lastLoginAt: '',
-  };
-}
-
-function setStaffPassword(acct, password) {
-  acct.salt = randomBytes(16).toString('hex');
-  acct.hash = hashStaffPassword(password, acct.salt);
-}
-
-function verifyStaffPassword(acct, password) {
-  if (!acct || !acct.salt || !acct.hash) return false;
-  let got;
-  try { got = hashStaffPassword(password, acct.salt); } catch { return false; }
-  return safeEq(got, acct.hash);
-}
 
 function publicStaffAccount(a) {
   return {
