@@ -649,6 +649,7 @@ const DEFAULT_CONFIG = {
   editCode: 'MOD123',
   showApproved: true, approvedTitle: 'New team members',
   showBanner: false,
+  videoOrder: ['game-world', 'community', 'team'],
   copy: {},
   about: {
     eyebrow: 'About', titleA: 'Steward the world', titleB: 'we build together.',
@@ -2010,6 +2011,15 @@ app.get('/api/admin/applications', adminLimit, (req, res) => {
   res.json(db.submissions.slice().reverse().slice(0, 1000));
 });
 
+function cleanVideoOrder(v, fallback) {
+  const allowed = ['game-world', 'community', 'team'];
+  const src = Array.isArray(v) ? v : (Array.isArray(fallback) ? fallback : allowed);
+  const out = [];
+  for (const id of src) if (allowed.includes(id) && !out.includes(id)) out.push(id);
+  for (const id of allowed) if (!out.includes(id)) out.push(id);
+  return out;
+}
+
 function cleanLayout(l) {
   const out = {};
   if (!l || typeof l !== 'object') return out;
@@ -2074,6 +2084,7 @@ app.post('/api/admin/config', adminLimit, express.json({ limit: '8mb' }), (req, 
     editCode: cleanStr(c.editCode, 100) || db.config.editCode,
     showApproved: c.showApproved !== false,
     showBanner: c.showBanner === undefined ? db.config.showBanner === true : c.showBanner === true,
+    videoOrder: cleanVideoOrder(c.videoOrder, db.config.videoOrder),
     approvedTitle: cleanStr(c.approvedTitle, 120),
     about: (() => {
       const a = c.about && typeof c.about === 'object' ? c.about : (db.config.about || DEFAULT_CONFIG.about);

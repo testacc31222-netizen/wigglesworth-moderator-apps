@@ -97,6 +97,7 @@ const DEFAULT_CONFIG = {
   editCode: 'MOD123',
   showApproved: true, approvedTitle: 'New team members',
   showBanner: false,
+  videoOrder: ['game-world', 'community', 'team'],
   copy: {},
   about: {
     eyebrow: 'About', titleA: 'Steward the world', titleB: 'we build together.',
@@ -140,6 +141,15 @@ function cleanLayout(l) {
     if (typeof v.orig === 'string' && v.orig) e.orig = cleanStr(v.orig, 500);
     if (Object.keys(e).length) out[k] = e;
   }
+  return out;
+}
+
+function cleanVideoOrder(v, fallback) {
+  const allowed = ['game-world', 'community', 'team'];
+  const src = Array.isArray(v) ? v : (Array.isArray(fallback) ? fallback : allowed);
+  const out = [];
+  for (const id of src) if (allowed.includes(id) && !out.includes(id)) out.push(id);
+  for (const id of allowed) if (!out.includes(id)) out.push(id);
   return out;
 }
 
@@ -208,6 +218,7 @@ export function register(router) {
       editCode: cleanStr(b.editCode, 100) || db.config.editCode,
       showApproved: b.showApproved !== false,
       showBanner: b.showBanner === undefined ? db.config.showBanner === true : b.showBanner === true,
+      videoOrder: cleanVideoOrder(b.videoOrder, db.config.videoOrder),
       approvedTitle: cleanStr(b.approvedTitle, 120),
       about: (() => {
         const a = b.about && typeof b.about === 'object' ? b.about : (db.config.about || DEFAULT_CONFIG.about);

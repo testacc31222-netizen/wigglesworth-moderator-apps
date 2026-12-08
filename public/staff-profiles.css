@@ -5,6 +5,7 @@
   position:relative;
   isolation:isolate;
   overflow:hidden;
+  scroll-margin-top:76px;
   container-type:inline-size;
   padding:clamp(76px,10vw,150px) clamp(20px,6vw,100px) clamp(64px,8vw,120px);
   color:var(--team-ink);
@@ -62,10 +63,10 @@
   --rx:0deg;--ry:0deg;--team-accent:#c9a86a;--team-glow:#c9a86a;
   position:relative;isolation:isolate;overflow:hidden;
   display:flex;flex-direction:column;align-items:center;
-  min-width:0;padding:30px 24px 22px;
+  min-width:0;padding:34px 26px 24px;
   text-align:center;overflow-wrap:anywhere;
   border:1px solid rgba(255,255,255,.115);
-  border-radius:28px;
+  border-radius:26px;
   background:
     radial-gradient(120% 72% at 50% -12%, color-mix(in srgb, var(--team-accent) 17%, transparent), transparent 58%),
     linear-gradient(158deg, rgba(255,255,255,.075), rgba(255,255,255,.024) 46%, rgba(255,255,255,.042));
@@ -73,7 +74,8 @@
     0 26px 64px rgba(0,0,0,.46),
     0 2px 8px rgba(0,0,0,.24),
     inset 0 1px rgba(255,255,255,.14),
-    inset 0 -1px rgba(0,0,0,.26);
+    inset 0 -1px rgba(0,0,0,.26),
+    inset 0 -16px 26px -14px rgba(0,0,0,.38);
   -webkit-backdrop-filter:blur(26px) saturate(135%);
   backdrop-filter:blur(26px) saturate(135%);
   transition:transform .28s ease, border-color .28s ease, box-shadow .28s ease, background-color .28s ease;
@@ -125,7 +127,7 @@
 .team-avatar-ring{
   position:relative;display:grid;place-items:center;flex:none;
   width:104px;height:104px;margin:4px auto 20px;padding:4px;border-radius:50%;
-  background:linear-gradient(145deg, rgba(255,255,255,.36), rgba(255,255,255,.04) 62%, color-mix(in srgb, var(--team-accent) 30%, transparent));
+  background:conic-gradient(from 215deg, color-mix(in srgb, var(--team-accent) 78%, #fff), rgba(255,255,255,.22) 18%, rgba(255,255,255,.05) 42%, color-mix(in srgb, var(--team-accent) 34%, transparent) 68%, rgba(255,255,255,.30) 86%, color-mix(in srgb, var(--team-accent) 78%, #fff));
   box-shadow:0 18px 42px rgba(0,0,0,.44), 0 0 26px color-mix(in srgb, var(--team-accent) 11%, transparent);
 }
 .team-avatar-ring::after{
@@ -139,14 +141,15 @@
   font:34px var(--font-serif,Georgia,serif);
 }
 .team-avatar-fallback{object-fit:none}
-.team-card h3{
-  margin:0 0 6px;color:var(--team-ink);
-  font:700 clamp(21px,2.1vw,25px)/1.2 var(--font-sans,system-ui,sans-serif);
-  letter-spacing:.1em;text-transform:uppercase;text-wrap:balance;
+.team-section .team-card h3{
+  margin:0 0 5px;color:var(--team-ink);text-wrap:balance;
+  font:600 clamp(23px,2.2vw,27px)/1.15 var(--font-serif,Georgia,serif);
+  letter-spacing:.01em;text-transform:none;
 }
-.team-role{
-  margin:0 0 15px;color:color-mix(in srgb, var(--team-accent) 58%, #e6ded4);
-  font:italic 500 14px/1.5 var(--font-serif,Georgia,serif);letter-spacing:.02em;
+.team-section .team-role{
+  margin:0 0 16px;color:color-mix(in srgb, var(--team-accent) 62%, #e6ded4);
+  font:700 11px/1.5 var(--font-sans,system-ui,sans-serif);
+  letter-spacing:.15em;text-transform:uppercase;
 }
 .team-badges{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px;margin:0 0 17px}
 .team-badge{
@@ -190,8 +193,8 @@
   100%{transform:translateX(135%)}
 }
 .team-bio{
-  margin:0;max-width:34ch;color:var(--team-muted);
-  font:400 13.5px/1.72 var(--font-sans,system-ui,sans-serif);white-space:pre-line;
+  margin:0;max-width:36ch;color:var(--team-muted);
+  font:400 14px/1.7 var(--font-sans,system-ui,sans-serif);white-space:pre-line;
 }
 
 /* ---------- Icon social links ---------- */
@@ -257,8 +260,8 @@
 .team-podium .team-avatar{width:100px;height:100px}
 .team-podium-center .team-avatar-ring{width:142px;height:142px;margin-bottom:22px}
 .team-podium-center .team-avatar{width:134px;height:134px}
-.team-podium h3{font-size:23px}
-.team-podium-center h3{font-size:clamp(25px,2.4vw,29px)}
+.team-section .team-podium h3{font-size:24px}
+.team-section .team-podium-center h3{font-size:clamp(27px,2.6vw,32px)}
 .team-podium .team-bio{max-width:36ch}
 .team-podium .team-socials{margin-top:auto}
 

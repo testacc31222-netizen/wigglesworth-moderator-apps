@@ -60,6 +60,50 @@ function dispName(s){ return s.username || s.discord || s.appId || 'Applicant'; 
 function curType(){ return (config.applicationTypes||[]).find(t=>t.id===currentTypeId) || config.applicationTypes[0]; }
 function typeName(id){ const t=(config.applicationTypes||[]).find(x=>x.id===id); return t?t.name:id; }
 function safeHex(v, fallback){ return /^#[0-9a-fA-F]{6}$/.test(v || '') ? v : fallback; }
+const VIDEO_ORDER_IDS = ['game-world','community','team'];
+const VIDEO_ORDER_LABELS = {'game-world':'Gameplay highlights video','community':'Community video','team':'Meet the team'};
+let videoOrderDraft = [...VIDEO_ORDER_IDS];
+function normalizeVideoOrder(order){
+  const out = [];
+  if(Array.isArray(order)) for(const id of order){ if(VIDEO_ORDER_IDS.includes(id) && !out.includes(id)) out.push(id); }
+  for(const id of VIDEO_ORDER_IDS) if(!out.includes(id)) out.push(id);
+  return out;
+}
+function applyVideoOrder(order){
+  const anchor = document.getElementById('apply');
+  if(!anchor || !anchor.parentNode) return;
+  let cursor = anchor;
+  normalizeVideoOrder(order).forEach(id => {
+    const el = document.getElementById(id);
+    if(el && el.parentNode){ cursor.after(el); cursor = el; }
+  });
+}
+function renderVideoOrderEditor(){
+  const list = $('videoOrderList');
+  if(!list) return;
+  list.innerHTML = '';
+  videoOrderDraft.forEach((id, i) => {
+    const row = document.createElement('div');
+    row.className = 'team-editor-row';
+    const label = document.createElement('span');
+    label.textContent = (i + 1) + '. ' + (VIDEO_ORDER_LABELS[id] || id);
+    const up = document.createElement('button');
+    up.type = 'button'; up.className = 'btn-small'; up.textContent = '↑'; up.title = 'Move up'; up.disabled = i === 0;
+    up.addEventListener('click', () => moveVideoSection(i, -1));
+    const down = document.createElement('button');
+    down.type = 'button'; down.className = 'btn-small'; down.textContent = '↓'; down.title = 'Move down'; down.disabled = i === videoOrderDraft.length - 1;
+    down.addEventListener('click', () => moveVideoSection(i, 1));
+    row.append(label, up, down);
+    list.append(row);
+  });
+}
+function moveVideoSection(i, delta){
+  const j = i + delta;
+  if(j < 0 || j >= videoOrderDraft.length) return;
+  [videoOrderDraft[i], videoOrderDraft[j]] = [videoOrderDraft[j], videoOrderDraft[i]];
+  renderVideoOrderEditor();
+  applyVideoOrder(videoOrderDraft);
+}
 
 async function fetchConfig(){
   setStage(35, 'Contacting HQ…');
@@ -107,6 +151,9 @@ async function fetchConfig(){
 }
 function applyConfig(){
   if(window.StaffProfiles) window.StaffProfiles.render();
+  videoOrderDraft = normalizeVideoOrder(config.videoOrder);
+  applyVideoOrder(videoOrderDraft);
+  renderVideoOrderEditor();
   document.documentElement.style.setProperty('--amber', config.accent || '#A62C35');
   document.body.style.backgroundColor = config.bg || '';
   document.body.style.backgroundImage = config.backgroundImage ? `url("${config.backgroundImage}")` : '';
@@ -999,6 +1046,7 @@ function collectEditor(){
   config.showApproved = $('e_showApproved').checked;
   config.approvedTitle = $('e_approvedTitle').value;
   config.accent = $('e_accent').value;
+  config.videoOrder = normalizeVideoOrder(videoOrderDraft);
   config.bg = $('e_bg').value;
   if($('e_glowOn')) config.roleGlow = {
     enabled: $('e_glowOn').checked,
