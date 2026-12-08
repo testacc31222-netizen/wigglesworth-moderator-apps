@@ -16,6 +16,8 @@ assert.throws(() => clean({name:'A',photo:'data:image/svg+xml;base64,abcd'}));
 assert.throws(() => clean({name:''}));
 assert.equal(clean({name:'Alex',badges:[{label:'Moderator'}]}).badges[0].label,'Moderator');
 assert.deepEqual(clean({name:'Alex',badges:[{icon:'crown',color:'#ff00aa',shine:true}]}).badges[0],{label:'',image:'',icon:'crown',color:'#ff00aa',shine:true});
+assert.equal(clean({name:'Alex',badges:[{label:'Owner',icon:'royal-crown',color:'#ffd23f',shine:true}]}).badges[0].icon,'royal-crown');
+assert.equal(clean({name:'Alex',badges:[{label:'Wiggle Guide',icon:'compass',color:'#58d6a4'}]}).badges[0].icon,'compass');
 assert.equal(clean({name:'Alex',badges:[{icon:'crown',color:'not-a-color'}]}).badges[0].color,undefined);
 assert.equal(clean({name:'Alex',badges:[{icon:'bogus',label:'Moderator'}]}).badges[0].icon,undefined);
 const dir = fs.mkdtempSync(path.join(os.tmpdir(),'wiggles-team-'));

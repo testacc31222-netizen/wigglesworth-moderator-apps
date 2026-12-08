@@ -26,7 +26,7 @@ window.StaffProfiles = (() => {
   }
   const BADGE_ICONS = [
     { id:'crown', label:'Crown', color:'#f6c453', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.2 7.2 8 11.8 12 5.6l4 6.2 4.8-4.6L22.2 18H1.8L3.2 7.2Z"/><rect x="2.6" y="19" width="18.8" height="2.3" rx="1.15" fill="currentColor"/></svg>' },
-    { id:'verified', label:'Verified', color:'#3ea6ff', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M12 2.7l2.1 1.8 2.6-.4.8 2.5 2.4 1.1-1 2.4 1 2.4-2.4 1.1-.8 2.5-2.6-.4L12 17.4l-2.1-1.7-2.6.4-.8-2.5-2.4-1.1 1-2.4-1-2.4 2.4-1.1.8-2.5 2.6.4L12 2.7Z"/><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M8.4 12.2l2.5 2.5 4.7-5.1"/></svg>' },
+    { id:'verified', label:'Verified', color:'#3ea6ff', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="translate(12 12) scale(1.14) translate(-12 -12)"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M12 2.7l2.1 1.8 2.6-.4.8 2.5 2.4 1.1-1 2.4 1 2.4-2.4 1.1-.8 2.5-2.6-.4L12 17.4l-2.1-1.7-2.6.4-.8-2.5-2.4-1.1 1-2.4-1-2.4 2.4-1.1.8-2.5 2.6.4L12 2.7Z"/><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M8.4 12.2l2.5 2.5 4.7-5.1"/></g></svg>' },
     { id:'hand', label:'Hand', color:'#ff8fab', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.8 11.2V4.6a1.8 1.8 0 0 1 3.6 0v5h.6V4.2a1.8 1.8 0 0 1 3.6 0v5.4h.6V5a1.8 1.8 0 0 1 3.6 0v7.2c0 4.6-2.8 8.8-7.4 8.8-3.1 0-5-1.3-6.8-4.1l-2-3.2c-.7-1.1.6-2.4 1.8-1.7l2.4 1.6V11.2Z"/></svg>' },
     { id:'sparkles', label:'Sparkles', color:'#ffd166', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M11 3l1.6 5.1L17.7 9.7l-5.1 1.6L11 16.4l-1.6-5.1L4.3 9.7l5.1-1.6L11 3Zm7.4 8.4.9 2.8 2.8.9-2.8.9-.9 2.8-.9-2.8-2.8-.9 2.8-.9.9-2.8ZM5.3 15.2l.7 2.2 2.2.7-2.2.7-.7 2.2-.7-2.2-2.2-.7 2.2-.7.7-2.2Z"/></svg>' },
     { id:'star', label:'Star', color:'#ffe066', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3.1l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8L12 3.1Z"/></svg>' },
@@ -36,16 +36,50 @@ window.StaffProfiles = (() => {
     { id:'trophy', label:'Trophy', color:'#f6c453', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 4h10v5.2a5 5 0 0 1-10 0V4Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M7 5.4H4.2a2.8 2.8 0 0 0 2.9 3.2M17 5.4h2.8a2.8 2.8 0 0 1-2.9 3.2"/><path fill="currentColor" d="M11 14h2v3h-2zM8 20.2h8V22H8zM9.5 17h5l.6 3.2H8.9L9.5 17Z"/></svg>' },
     { id:'bolt', label:'Bolt', color:'#ffd23f', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.2 2.5 4.8 13.8h5.4l-1.5 7.7 8.5-11.3h-5.4l1.4-7.7Z"/></svg>' },
     { id:'fire', label:'Fire', color:'#ff7a45', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.2 2.8c.7 2.7 2 4.6 3.3 6.2 1.2 1.5 2.3 3 2.3 5a5.8 5.8 0 0 1-11.6 0c0-2.1 1.1-3.7 2.2-5.2.5 1 1.2 1.7 2.1 2.2-.8-2.8-.3-5.8 1.7-8.2Z"/></svg>' },
-    { id:'moon', label:'Moon', color:'#a5b4fc', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.2 14.7A8.7 8.7 0 0 1 9.3 3.8a8.7 8.7 0 1 0 10.9 10.9Z"/></svg>' }
+    { id:'moon', label:'Moon', color:'#a5b4fc', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.2 14.7A8.7 8.7 0 0 1 9.3 3.8a8.7 8.7 0 1 0 10.9 10.9Z"/></svg>' },
+    { id:'shield-check', label:'Shield Check', color:'#9db8d2', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3l7 2.6v5.2c0 4.8-3 8.2-7 10.2-4-2-7-5.4-7-10.2V5.6L12 3Z"/><path fill="none" stroke="rgba(0,0,0,.45)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M8.7 11.4l2.3 2.3 4.3-4.8"/></svg>' },
+    { id:'compass', label:'Compass', color:'#58d6a4', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path fill="currentColor" d="M16.2 7.8 13.9 14l-6.1 2.2 2.3-6.2z"/><circle cx="12" cy="12" r="1.1" fill="rgba(0,0,0,.45)"/></svg>' },
+    { id:'clipboard', label:'Clipboard', color:'#7cc7ff', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.2" y="4.6" width="11.6" height="16.8" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="9.2" y="2.7" width="5.6" height="3.4" rx="1.5" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 13.2l2.1 2.1 4.1-4.6"/></svg>' },
+    { id:'shield-star', label:'Shield Star', color:'#ff6b6b', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3l7 2.6v5.2c0 4.8-3 8.2-7 10.2-4-2-7-5.4-7-10.2V5.6L12 3Z"/><path fill="rgba(0,0,0,.42)" d="M12 7.7l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.2-2.4 1.2.5-2.6-1.9-1.8 2.6-.4z"/></svg>' },
+    { id:'tag', label:'Tag', color:'#b388ff', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 4h6.8L20.5 13.7a1.9 1.9 0 0 1 0 2.7l-4.1 4.1a1.9 1.9 0 0 1-2.7 0L4 10.8V4Z"/><circle cx="8.2" cy="8.2" r="1.8" fill="rgba(0,0,0,.42)"/></svg>' },
+    { id:'medal', label:'Medal', color:'#c084fc', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="10" r="6.4" fill="currentColor"/><circle cx="12" cy="10" r="3.1" fill="none" stroke="rgba(0,0,0,.38)" stroke-width="1.3"/><path fill="currentColor" d="M8.7 15.2 5.5 21l3.2-1.7 2.4 1.7-1.1-5.4zM15.3 15.2 18.5 21l-3.2-1.7L12.9 21l1.1-5.4z"/></svg>' },
+    { id:'users', label:'Team', color:'#fda4af', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8.8" r="3.3" fill="currentColor"/><path fill="currentColor" d="M3.4 19.2c.8-3.1 2.9-4.7 5.6-4.7s4.8 1.6 5.6 4.7z"/><circle cx="16.9" cy="9.8" r="2.6" fill="currentColor"/><path fill="currentColor" d="M16 14.6c2.3.3 3.8 1.8 4.4 4.6h-4.8c-.2-1.9-.9-3.4-2-4.4.7-.2 1.5-.2 2.4-.2Z"/></svg>' },
+    { id:'globe', label:'Globe', color:'#2dd4bf', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.8"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3.2c2.4 2.4 3.6 5.4 3.6 8.8s-1.2 6.4-3.6 8.8c-2.4-2.4-3.6-5.4-3.6-8.8s1.2-6.4 3.6-8.8Z"/></g></svg>' },
+    { id:'code', label:'Code', color:'#4ade80', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M8 7.2 3.2 12 8 16.8M16 7.2l4.8 4.8L16 16.8M13.4 4.5l-2.8 15"/></svg>' },
+    { id:'rocket', label:'Rocket', color:'#fbbf24', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3c2.9 2.2 4.4 5.5 4.4 8.8l-2.4 3.1h-4L7.6 11.8C7.6 8.5 9.1 5.2 12 3Z"/><path fill="currentColor" d="M7.9 12.4 5.2 15.9l3.4-.5M16.1 12.4l2.7 3.5-3.4-.5"/><path fill="currentColor" d="M10.4 16.2c.3 1.9.8 3.4 1.6 4.8.8-1.4 1.3-2.9 1.6-4.8z"/><circle cx="12" cy="9.4" r="1.8" fill="rgba(0,0,0,.42)"/></svg>' },
+    { id:'royal-crown', label:'Royal Crown', color:'#ffd23f', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.2 20 3.1 10.8 8 14.3 12 5l4 9.3 4.9-3.5L19.8 20z"/><circle cx="12" cy="4" r="1.7" fill="currentColor"/><circle cx="3.4" cy="9.4" r="1.5" fill="currentColor"/><circle cx="20.6" cy="9.4" r="1.5" fill="currentColor"/><circle cx="12" cy="15.6" r="1.7" fill="rgba(0,0,0,.42)"/></svg>' },
+    { id:'gavel', label:'Gavel', color:'#e7c58a', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="11.2" y="2.8" width="9" height="4.2" rx="1.1" transform="rotate(38 15.7 4.9)" fill="currentColor"/><path d="M13.2 10.2 6 17.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M3.4 20.8h9.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>' },
+    { id:'eye', label:'Watch', color:'#7dd3fc', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M2.6 12S6.1 5.6 12 5.6 21.4 12 21.4 12 17.9 18.4 12 18.4 2.6 12 2.6 12Z"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg>' },
+    { id:'key', label:'Key', color:'#facc15', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="8" cy="14.5" r="4.6"/><path d="M11.3 11.2 19.8 2.7M16.4 5.8l2.9 2.9M13.9 8.3l2.4 2.4"/></g></svg>' },
+    { id:'lock', label:'Lockdown', color:'#fca5a5', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" d="M8.6 10.4V8a3.4 3.4 0 0 1 6.8 0v2.4"/><rect x="5.4" y="10.4" width="13.2" height="9.6" rx="2" fill="currentColor"/><circle cx="12" cy="15.2" r="1.7" fill="rgba(0,0,0,.42)"/></svg>' },
+    { id:'megaphone', label:'Announce', color:'#fda4af', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.6 10v4.2h3l9.2 4.4V5.4L6.6 10z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8.2 14.2v3.6a2.1 2.1 0 0 0 4.2 0v-2.2"/></svg>' },
+    { id:'scroll', label:'Rules', color:'#e2e8f0', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.2 3.4h6.6l4 4v13.2H7.2z"/><path fill="rgba(0,0,0,.35)" d="M13.8 3.4h4v4z"/><path fill="none" stroke="rgba(0,0,0,.42)" stroke-width="1.6" stroke-linecap="round" d="M9.6 11h5.6M9.6 14.6h5.6M9.6 18h3.4"/></svg>' },
+    { id:'hammer', label:'Hammer', color:'#d6b48c', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.8 19.2 12.8 11.2" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="11.8" y="3.6" width="9.2" height="5" rx="1.2" transform="rotate(45 16.4 6.1)" fill="currentColor"/></svg>' }
   ];
   const BADGE_ICON_MAP = Object.fromEntries(BADGE_ICONS.map(i => [i.id, i]));
+  const SHINE_ICONS = new Set(['crown', 'royal-crown', 'sparkles', 'medal']);
+  const BADGE_RANKS = [
+    { label:'S.C.A', icon:'shield-check', color:'#9db8d2' },
+    { label:'Wiggle Guide', icon:'compass', color:'#58d6a4' },
+    { label:'Trial Mod', icon:'clipboard', color:'#7cc7ff' },
+    { label:'Moderator', icon:'shield', color:'#6ea8ff' },
+    { label:'Head Moderator', icon:'shield-star', color:'#ff6b6b' },
+    { label:'Admin', icon:'tag', color:'#b388ff' },
+    { label:'Head Admin', icon:'medal', color:'#c084fc', shine:true },
+    { label:'Wigglesworth Team Management', icon:'users', color:'#fda4af' },
+    { label:'Community Manager', icon:'globe', color:'#2dd4bf' },
+    { label:'Developer', icon:'code', color:'#4ade80' },
+    { label:'Lead Developer', icon:'rocket', color:'#fbbf24' },
+    { label:'Co-Owner', icon:'crown', color:'#f6c453', shine:true },
+    { label:'Owner', icon:'royal-crown', color:'#ffd23f', shine:true }
+  ];
   const validHex = v => /^#[0-9a-f]{6}$/i.test(v || '');
   function badgeColor(badge) { return validHex(badge?.color) ? badge.color : (BADGE_ICON_MAP[badge?.icon]?.color || '#f6c453'); }
   function badgeSvg(id) { return BADGE_ICON_MAP[id]?.svg || ''; }
   function applyBadgeEmoji(span, badge) {
-    span.classList.add('team-badge-icon', 'team-badge-emoji');
+    span.classList.add('team-badge-icon', 'team-badge-emoji', 'team-badge-icon-' + badge.icon);
     if (badge.icon === 'crown') span.classList.add('team-badge-crown');
-    if ((badge.icon === 'crown' || badge.icon === 'sparkles') && badge.shine !== false) span.classList.add('team-badge-shine');
+    if (SHINE_ICONS.has(badge.icon) && badge.shine !== false) span.classList.add('team-badge-shine');
     span.style.setProperty('--badge-color', badgeColor(badge));
     span.innerHTML = badgeSvg(badge.icon);
     span.setAttribute('role', 'img');
@@ -168,36 +202,53 @@ window.StaffProfiles = (() => {
       colorWrap.append(color, node('span', 'Color'));
       const shineWrap = node('label', '', 'team-badge-shine-toggle');
       const shine = node('input'); shine.type = 'checkbox'; shine.checked = badge.shine !== false;
-      shine.disabled = !(badge.icon === 'crown' || badge.icon === 'sparkles');
-      shine.setAttribute('aria-label', 'Badge ' + (i+1) + ' shine'); shine.title = shine.disabled ? 'Shine is available for crowns and sparkles' : 'Flashing shine';
-      shine.onchange = () => { badge.shine = shine.checked; preview.classList.toggle('team-badge-shine', shine.checked && (badge.icon === 'crown' || badge.icon === 'sparkles')); };
+      shine.disabled = !SHINE_ICONS.has(badge.icon);
+      shine.setAttribute('aria-label', 'Badge ' + (i+1) + ' shine'); shine.title = shine.disabled ? 'Shine is available for crowns, medals and sparkles' : 'Flashing shine';
+      shine.onchange = () => { badge.shine = shine.checked; preview.classList.toggle('team-badge-shine', shine.checked && SHINE_ICONS.has(badge.icon)); };
       shineWrap.append(shine, node('span', 'Shine'));
       const file = node('input', '', 'team-badge-file'); file.type = 'file'; file.accept = 'image/png,image/jpeg,image/webp'; file.setAttribute('aria-label','Choose image for badge '+(i+1));
       file.onchange = async () => { if (!file.files[0]) return; try { badge.image = await imageData(file.files[0], 96, false); badge.icon = ''; badgeEditor(); } catch(e) { byId('teamMessage').textContent = e.message; } };
-      const remove = node('button','Remove','btn-small'); remove.type = 'button'; remove.onclick = () => { badgeDraft.splice(i,1); if (openBadgePicker >= badgeDraft.length) openBadgePicker = -1; badgeEditor(); };
+      const remove = node('button','Remove','btn-small team-badge-remove'); remove.type = 'button'; remove.onclick = () => { badgeDraft.splice(i,1); if (openBadgePicker >= badgeDraft.length) openBadgePicker = -1; badgeEditor(); };
       tools.append(pick, colorWrap, shineWrap, file, remove);
       main.append(label, tools);
       if (openBadgePicker === i) {
         const picker = node('div', '', 'team-badge-emoji-picker'); picker.setAttribute('role', 'group'); picker.setAttribute('aria-label', 'Emoji choices for badge ' + (i+1));
+        const pickBadge = (iconId, color, label, shine) => {
+          badge.icon = iconId; badge.image = '';
+          badge.color = color;
+          if (SHINE_ICONS.has(iconId)) badge.shine = shine !== false;
+          if (label) badge.label = label;
+          else if (!String(badge.label || '').trim()) badge.label = BADGE_ICON_MAP[iconId]?.label || '';
+          openBadgePicker = -1; badgeEditor();
+        };
         const clear = node('button', 'No emoji', 'btn-small team-badge-emoji-clear'); clear.type = 'button';
         clear.setAttribute('aria-label', 'Remove emoji from badge ' + (i+1));
         clear.onclick = () => { badge.icon = ''; openBadgePicker = -1; badgeEditor(); };
-        picker.append(clear);
+        picker.append(node('span', 'Wigglesworth ranks', 'team-badge-picker-title'));
+        const rankList = node('div', '', 'team-badge-rank-list');
+        BADGE_RANKS.forEach(rank => {
+          const selected = badge.icon === rank.icon && badge.label === rank.label;
+          const opt = node('button', '', 'team-badge-rank-option' + (selected ? ' is-selected' : '')); opt.type = 'button';
+          opt.style.setProperty('--badge-color', selected ? badgeColor(badge) : rank.color);
+          const iconSpan = node('span', '', 'team-badge-rank-icon team-badge-icon-' + rank.icon); iconSpan.innerHTML = badgeSvg(rank.icon);
+          opt.append(iconSpan, node('span', rank.label));
+          opt.setAttribute('aria-label', 'Use ' + rank.label + ' rank for badge ' + (i+1));
+          if (selected) opt.setAttribute('aria-pressed', 'true');
+          opt.onclick = () => pickBadge(rank.icon, rank.color, rank.label, rank.shine);
+          rankList.append(opt);
+        });
+        picker.append(rankList, node('span', 'All icons', 'team-badge-picker-title'));
+        const grid = node('div', '', 'team-badge-emoji-grid');
         BADGE_ICONS.forEach(def => {
-          const opt = node('button', '', 'team-badge-emoji-option' + (badge.icon === def.id ? ' is-selected' : '')); opt.type = 'button';
+          const opt = node('button', '', 'team-badge-emoji-option team-badge-icon-' + def.id + (badge.icon === def.id ? ' is-selected' : '')); opt.type = 'button';
           opt.style.setProperty('--badge-color', badge.icon === def.id ? badgeColor(badge) : def.color);
           opt.innerHTML = def.svg; opt.title = def.label;
           opt.setAttribute('aria-label', 'Use ' + def.label + ' emoji for badge ' + (i+1));
           if (badge.icon === def.id) opt.setAttribute('aria-pressed', 'true');
-          opt.onclick = () => {
-            badge.icon = def.id; badge.image = '';
-            if (!validHex(badge.color)) badge.color = def.color;
-            if (def.id === 'crown' || def.id === 'sparkles') badge.shine = true;
-            if (!String(badge.label || '').trim()) badge.label = def.label;
-            openBadgePicker = -1; badgeEditor();
-          };
-          picker.append(opt);
+          opt.onclick = () => pickBadge(def.id, validHex(badge.color) && badge.icon === def.id ? badge.color : def.color, '', undefined);
+          grid.append(opt);
         });
+        picker.append(grid, clear);
         main.append(picker);
       }
       row.append(main); list.append(row);

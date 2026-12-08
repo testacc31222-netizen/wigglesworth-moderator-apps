@@ -28,7 +28,7 @@ function clean(value) {
   const banner = url(value.banner, true);
   if (value.banner && !banner) throw new Error('Use an HTTPS banner URL or an uploaded PNG, JPEG or WebP under 70 KB.');
   if (value.photo && !photo) throw new Error('Use an HTTPS image URL or an uploaded PNG, JPEG or WebP.');
-  const BADGE_ICONS = new Set(['crown', 'verified', 'hand', 'sparkles', 'star', 'heart', 'shield', 'gem', 'trophy', 'bolt', 'fire', 'moon']);
+  const BADGE_ICONS = new Set(['crown', 'verified', 'hand', 'sparkles', 'star', 'heart', 'shield', 'gem', 'trophy', 'bolt', 'fire', 'moon', 'shield-check', 'compass', 'clipboard', 'shield-star', 'tag', 'medal', 'users', 'globe', 'code', 'rocket', 'royal-crown', 'gavel', 'eye', 'key', 'lock', 'megaphone', 'scroll', 'hammer']);
   const badges = (Array.isArray(value.badges) ? value.badges : []).slice(0, 8).map(b => {
     const image = url(b.image, true);
     if (b.image && !image) throw new Error('A badge image URL is invalid.');

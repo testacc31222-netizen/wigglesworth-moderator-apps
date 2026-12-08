@@ -24,6 +24,8 @@ const fs=require('node:fs');const assert=require('node:assert/strict');
  await page.evaluate(()=>{config.staffProfiles[0].placement='center';StaffProfiles.render();});assert.equal(await page.locator('#teamPodium .team-podium-center').count(),1);assert.equal(await page.locator('#teamGrid .team-card').count(),3);
   await page.evaluate(()=>{config.staffProfiles[0].badges=[{label:'Crown',icon:'crown',color:'#ff00aa',shine:true},{label:'Verified',icon:'verified',color:'#3ea6ff'}];StaffProfiles.render();});
   assert.equal(await page.locator('.team-badge-crown.team-badge-shine').count(),1);assert.match(await page.locator('.team-badge-emoji').first().evaluate(e=>e.style.getPropertyValue('--badge-color')),/#ff00aa/);assert.equal(await page.locator('.team-badge-emoji svg').count(),2);
+  await page.evaluate(()=>{config.staffProfiles[0].badges=[{label:'Owner',icon:'royal-crown',color:'#ffd23f',shine:true},{label:'Wiggle Guide',icon:'compass',color:'#58d6a4'}];StaffProfiles.render();});
+  assert.equal(await page.locator('.team-badge-icon-royal-crown.team-badge-shine').count(),1);assert.equal(await page.locator('.team-badge-icon-compass svg').count(),1);
   await page.evaluate(()=>{config.staffProfiles[0].badges=[{label:'Active staff'}];StaffProfiles.render();});
  await page.route('**/api/admin/staff-profile-order',route=>{const ids=route.request().postDataJSON().ids;return route.fulfill({json:{profiles:ids.map(id=>({id,name:id==='0'?'Alex':'Member '+id,badges:[],socials:[]}))}});});
  await page.getByRole('button',{name:'Move down Alex',exact:true}).click();await page.waitForFunction(()=>config.staffProfiles[1].id==='0');assert.equal(await page.locator('.team-card h3').nth(1).textContent(),'Alex');
