@@ -70,7 +70,9 @@ function normalizeVideoOrder(order){
   return out;
 }
 function applyVideoOrder(order){
-  const anchor = document.getElementById('apply');
+  const hero = document.getElementById('apply');
+  const intro = document.querySelector('.journey-config');
+  const anchor = (intro && hero && intro.parentNode && hero.parentNode === intro.parentNode) ? intro : hero;
   if(!anchor || !anchor.parentNode) return;
   let cursor = anchor;
   normalizeVideoOrder(order).forEach(id => {

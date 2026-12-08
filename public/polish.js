@@ -22,7 +22,10 @@
     '.faq-item', '.role-row', '.team-card', '.team-featured',
     '.submission', '.ticket-row', '.arow', '.app', '.stat', '.stat-card',
     '.feature-card', '.form-section', '.dashboard-card', '.showcase-card',
-    '.contact-card', '.announce', '.rule-card', '.info-card'
+    '.contact-card', '.announce', '.rule-card', '.info-card',
+    '.portal-section-heading', '.portal-feature-labels > div', '.portal-process-strip > div',
+    '.portal-status-copy', '.portal-status-form', '.community-note', '.showcase-film',
+    '.team-section header', '.campaign-ending > div', '.journey-config'
   ].join(',');
 
   var COUNTERS = '#cdD,#cdH,#cdM,#cdS,#stat0,#subCount,#ticketCount,#reportCount,.role-count';

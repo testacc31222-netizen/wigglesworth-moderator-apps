@@ -48,7 +48,7 @@
     toggle.setAttribute('aria-label', toggle.getAttribute('aria-expanded') === 'true' ? 'Close navigation' : 'Open navigation');
   }).observe(toggle, {attributes:true, attributeFilter:['aria-expanded']});
   if ('IntersectionObserver' in window) {
-    const sections = ['apply', 'game-world', 'community', 'team', 'roleMenu', 'apply-form', 'process', 'faq'].map(id => document.getElementById(id)).filter(Boolean);
+    const sections = ['apply', 'team', 'game-world', 'community', 'process', 'roleMenu', 'apply-form', 'faq'].map(id => document.getElementById(id)).filter(Boolean);
     const positions = new Map();
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => positions.set(entry.target.id, entry.isIntersecting));

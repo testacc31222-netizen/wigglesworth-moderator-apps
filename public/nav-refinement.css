@@ -513,3 +513,40 @@ body.main-page.cinema-page .community-spread figcaption {
     right: 20px;
   }
 }
+
+/* Whole-site flow polish: intro strip under the hero, unified heading accents,
+   staggered scroll reveals (reveal state owned by polish.js). */
+body.main-page.cinema-page .journey-config {
+  border-top: 1px solid rgba(255, 255, 255, .08);
+  padding-top: 30px;
+  padding-bottom: 6px;
+}
+body.main-page.cinema-page .journey-config #appTitle {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .38em;
+  text-transform: uppercase;
+  color: #e9e2d4;
+}
+body.main-page.cinema-page .journey-config .subtitle {
+  color: rgba(233, 226, 212, .72);
+  max-width: 640px;
+}
+body.main-page.cinema-page :is(#process .portal-section-heading, .application-stage .portal-section-heading, .campaign-ending) h2 em {
+  font-family: var(--font-display);
+  font-style: italic;
+  background: linear-gradient(115deg, #ecd3a0, #c89873 45%, #9fd0f2);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.polish-ready .portal-feature-labels > div.ww-reveal:nth-child(2) { transition-delay: .12s; }
+  html.polish-ready .portal-feature-labels > div.ww-reveal:nth-child(3) { transition-delay: .24s; }
+  html.polish-ready .portal-process-strip > div.ww-reveal:nth-child(2) { transition-delay: .12s; }
+  html.polish-ready .portal-process-strip > div.ww-reveal:nth-child(3) { transition-delay: .24s; }
+  html.polish-ready .team-grid > .team-card.ww-reveal:nth-child(3n + 2) { transition-delay: .09s; }
+  html.polish-ready .team-grid > .team-card.ww-reveal:nth-child(3n) { transition-delay: .18s; }
+  html.polish-ready .portal-status-form.ww-reveal { transition-delay: .12s; }
+}
