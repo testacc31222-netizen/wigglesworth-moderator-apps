@@ -1964,41 +1964,30 @@ function decorSet(id,k,v){ const d=config.decor.find(x=>x.id===id); if(!d) retur
 function decorText(id,v){ const d=config.decor.find(x=>x.id===id); if(!d) return; d.text=v; renderDecor(); clearTimeout(window.__dt); window.__dt=setTimeout(saveDecorQuiet,600); }
 function decorFront(id){ const d=config.decor.find(x=>x.id===id); if(!d) return; const m=Math.max(5,...config.decor.map(x=>x.z||5)); d.z=m+1; renderDecor(); }
 
-let pageReady = false, minTime = false, loadPct = 0;
+let pageReady = false, minTime = false, loadPct = 0, loadTarget = 0, loadShown = 0, loadRaf = null;
 function setStage(pct, text){
-  if(pct < loadPct) pct = loadPct;
-  loadPct = pct;
-  const bar = $('loadfill'), num = $('loadpct'), txt = $('loadtxt');
-  if(bar) bar.style.width = pct + '%';
-  if(num) num.textContent = Math.round(pct) + '%';
-  if(txt && text) txt.textContent = text;
+  if(pct < loadTarget) pct = loadTarget;
+  loadTarget = pct; loadPct = pct;
+  const txt = $('loadtxt');
+  if(txt && text && txt.textContent !== text){
+    txt.textContent = text;
+    txt.classList.remove('swap'); void txt.offsetWidth; txt.classList.add('swap');
+  }
+  if(!loadRaf) loadRaf = requestAnimationFrame(tickStage);
+}
+function tickStage(){
+  loadShown += (loadTarget - loadShown) * 0.14;
+  if(Math.abs(loadTarget - loadShown) < 0.5) loadShown = loadTarget;
+  const bar = $('loadfill'), num = $('loadpct');
+  if(bar) bar.style.width = loadShown + '%';
+  if(num) num.textContent = Math.round(loadShown);
+  loadRaf = loadShown < loadTarget ? requestAnimationFrame(tickStage) : null;
 }
 function maybeOpenLoader(){ if(pageReady && minTime) openLoader(); }
 
-// The intro used to clear after 2200ms. Hold it 3500ms longer so the
-// refined loader animation is actually visible on fast connections.
-const LOADER_MIN_MS = 2200 + 3500;
-const loaderStartedAt = (typeof performance !== 'undefined' && performance.now)
-  ? performance.now() : Date.now();
-function loaderNow(){
-  return (typeof performance !== 'undefined' && performance.now)
-    ? performance.now() : Date.now();
-}
-function tickLoaderStage(){
-  const el = document.getElementById('loader');
-  if(!el || el.classList.contains('open')) return;
-  const elapsed = loaderNow() - loaderStartedAt;
-  if(elapsed >= LOADER_MIN_MS) return;
-  const pct = Math.min(96, Math.round(12 + (elapsed / LOADER_MIN_MS) * 84));
-  if(pct >= loadPct){
-    const label = elapsed < 1600 ? 'Waking the server…'
-      : elapsed < 3000 ? 'Contacting HQ…'
-      : elapsed < 4400 ? 'Loading roles…'
-      : 'Polishing pixels…';
-    setStage(pct, label);
-  }
-  requestAnimationFrame(tickLoaderStage);
-}
+// Brief minimum so the intro registers; progress itself is event-driven
+// (setStage targets: 12 start, 35 contacting, 55 visuals, 70 roles, 92 polish).
+const LOADER_MIN_MS = 1500;
 function showLoadError(){
   openLoader();
   document.body.style.overflow = '';
@@ -2031,7 +2020,6 @@ window.addEventListener('load', ()=>setStage(55, 'Waking the visuals…'));
 window.addEventListener('DOMContentLoaded', ()=>{
   document.body.style.overflow = 'hidden';
   setStage(12, 'Waking the server…');
-  requestAnimationFrame(tickLoaderStage);
   $('editor').addEventListener('input', markDirty);
   $('editor').addEventListener('change', markDirty);
   const dz = $('evdrop'), fz = $('r_files');

@@ -609,7 +609,7 @@ input:focus,textarea:focus,select:focus{border-color:rgba(193,74,84,.78);box-sha
 <link rel="stylesheet" href="/campaign.css?v=world-reel-20261114">
 <link rel="stylesheet" href="/ambient.css?v=20261114">
 <link rel="stylesheet" href="/nav-refinement.css?v=20261207d">
-<link rel="stylesheet" href="/loader-refinement.css?v=20261129a">
+<link rel="stylesheet" href="/loader-refinement.css?v=20261207b">
 <link rel="stylesheet" href="/polish.css?v=20261129d">
 <link rel="stylesheet" href="/role-glow.css?v=1">
 </head>
@@ -637,20 +637,19 @@ window.addEventListener('error',function(e){
 });
 setTimeout(function(){if(!window.__booted)window.__showFatal('Taking too long to load','The page is stuck contacting the server. Check your connection, turn off VPN or adblocker for this site (school WiFi often blocks it), then retry.');},45000);
 </script>
-<div id="loader">
-  <div class="load-shell">
-    <div class="split">
-      <div class="halo"></div>
-      <div class="half L"></div>
-      <div class="half R"></div>
-      <div class="seam" id="seam"></div>
-    </div>
-    <div class="load-glass">
-      <div class="loadpct" id="loadpct">0%</div>
-      <div class="loadbar"><span id="loadfill"></span></div>
-      <div class="loadtxt" id="loadtxt">Waking the server…</div>
-    </div>
+<div id="loader" role="status" aria-label="Loading Wigglesworth">
+  <div class="load-scene" aria-hidden="true">
+    <div class="half L"></div>
+    <div class="half R"></div>
+    <div class="load-veil"></div>
   </div>
+  <div class="load-copy">
+    <div class="load-brand" aria-hidden="true"><span>W</span><span>I</span><span>G</span><span>G</span><span>L</span><span>E</span><span>S</span><span>W</span><span>O</span><span>R</span><span>T</span><span>H</span></div>
+    <div class="loadtxt" id="loadtxt">Waking the server…</div>
+    <div class="load-meter"><span id="loadfill"></span></div>
+  </div>
+  <div class="load-pct" aria-hidden="true"><span id="loadpct">0</span><small>%</small></div>
+  <div class="load-seam" aria-hidden="true"></div>
 </div>
 <div id="stickerLayer"></div>
 <div class="fog" aria-hidden="true"><span class="f1"></span><span class="f2"></span><span class="f3"></span></div>
