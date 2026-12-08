@@ -1,0 +1,320 @@
+/* Redesign 2026-12: full recomposition. Fonts and palette are intentionally
+   inherited from the existing theme (Playfair Display + Manrope, ivory/gold/ice
+   on near-black). This sheet only moves things: masthead nav, off-center hero,
+   staggered team grid, edge-to-edge films, editorial rows, offset answers. */
+
+/* ============================ NAV — masthead ============================ */
+@media (min-width:1024px){
+  body.main-page.cinema-page #topnav .nav-inner{
+    justify-content:flex-start;gap:56px;padding-inline:6vw;
+  }
+  body.main-page.cinema-page #topnav .brand{font-size:19px;letter-spacing:.14em;flex:none}
+  body.main-page.cinema-page #topnav .nav-links{
+    position:static;display:flex;align-items:center;gap:34px;
+    padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;
+    backdrop-filter:none;-webkit-backdrop-filter:none;
+  }
+  body.main-page.cinema-page #topnav .nav-links .journey-ornament{display:none}
+  body.main-page.cinema-page #topnav .nav-links a{
+    min-height:0;padding:8px 0;border-radius:0;background:transparent;
+    font-size:12.5px;letter-spacing:.22em;box-shadow:none;
+  }
+  body.main-page.cinema-page #topnav .nav-links a:hover{background:transparent;transform:none}
+  body.main-page.cinema-page #topnav .nav-links a[aria-current="location"]{
+    background:transparent;color:var(--ivory,#e9e2d4);
+    box-shadow:inset 0 -2px 0 #c9a86a;
+  }
+  body.main-page.cinema-page #topnav .nav-actions{
+    margin-left:auto;gap:0;padding:0;border:0;background:transparent;box-shadow:none;
+    backdrop-filter:none;-webkit-backdrop-filter:none;
+  }
+  body.main-page.cinema-page #topnav .nav-actions .cinema-play-nav,
+  body.main-page.cinema-page #topnav .nav-actions .journey-signin{
+    height:auto;min-height:0;padding:8px 20px;border-radius:0;background:transparent;
+    border-left:1px solid rgba(201,168,106,.35);box-shadow:none;
+    font-size:12.5px;letter-spacing:.22em;
+  }
+  body.main-page.cinema-page #topnav .nav-actions .journey-signin{border-left:1px solid rgba(201,168,106,.35)}
+  body.main-page.cinema-page #topnav .nav-actions .cinema-play-nav:hover,
+  body.main-page.cinema-page #topnav .nav-actions .journey-signin:hover{background:transparent;transform:none}
+}
+
+/* Mobile drawer rows: full-width editorial list under the bar */
+@media (max-width:1023px){
+  body.main-page.cinema-page #topnav.nav-open #navLinks{
+    left:0;right:0;top:100%;width:100%;max-width:none;
+    padding:10px 6vw 22px;border-radius:0;border:0;border-bottom:1px solid rgba(201,168,106,.25);
+  }
+  body.main-page.cinema-page #topnav.nav-open #navLinks a{
+    justify-content:flex-start;gap:16px;width:100%;padding:16px 2px;border:0;
+    border-bottom:1px solid rgba(233,226,212,.09);border-radius:0;background:transparent;
+    font-size:13px;letter-spacing:.2em;box-shadow:none;
+  }
+  body.main-page.cinema-page #topnav.nav-open #navLinks a[aria-current="location"]{
+    background:transparent;color:#c9a86a;box-shadow:inset 3px 0 0 #c9a86a;
+  }
+  body.main-page.cinema-page .journey-bottom{
+    border-top:1px solid rgba(201,168,106,.22);
+  }
+  body.main-page.cinema-page .journey-bottom a[aria-current="location"]{
+    box-shadow:inset 0 2px 0 #c9a86a;
+  }
+}
+
+/* ============================ HERO — off-center ============================ */
+body.main-page.cinema-page .eye-character{
+  left:auto;right:-15svh;top:-3svh;width:112svh;height:112svh;
+}
+body.main-page.cinema-page #journeyHeading>span:first-child{top:16%;left:6vw}
+body.main-page.cinema-page #journeyHeading>span:last-child{
+  top:31%;bottom:auto;right:auto;left:27vw;
+}
+body.main-page.cinema-page .eye-intro{left:6vw;bottom:9%;max-width:400px}
+body.main-page.cinema-page .eye-skip{left:6vw;top:104px;right:auto}
+body.main-page.cinema-page .eye-film-controls{top:104px;bottom:auto;left:6vw;right:6vw}
+body.main-page.cinema-page .eye-scroll{right:6vw;bottom:7%}
+
+/* ============================ INTRO STRIP ============================ */
+body.main-page.cinema-page .journey-config{
+  padding:28px 6vw;text-align:left;
+  border-top:1px solid rgba(201,168,106,.18);
+  border-bottom:1px solid rgba(201,168,106,.18);
+}
+body.main-page.cinema-page .journey-config #announceBar{margin-right:auto}
+
+/* ============================ TEAM — left header, staggered rows ============================ */
+body.main-page.cinema-page .team-section{
+  padding:clamp(110px,12vw,170px) 6vw clamp(90px,10vw,150px);
+}
+body.main-page.cinema-page .team-section>header{
+  max-width:640px;margin:0 auto 70px 0;text-align:left;
+}
+body.main-page.cinema-page .team-section>header::after{margin-left:0;text-indent:0;letter-spacing:.6em}
+body.main-page.cinema-page .team-section header p{margin-left:0}
+body.main-page.cinema-page .team-podium{max-width:none;margin:0 0 26px;gap:22px}
+body.main-page.cinema-page .team-podium .team-podium-left,
+body.main-page.cinema-page .team-podium .team-podium-right{margin-top:54px}
+body.main-page.cinema-page .team-podium .team-podium-center{margin-top:0}
+body.main-page.cinema-page .team-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:26px 30px;max-width:none;margin:0;padding-bottom:58px;
+}
+body.main-page.cinema-page .team-grid>.team-card:nth-child(even){margin-top:58px}
+/* Non-podium cards become horizontal rows: avatar rail + text column */
+body.main-page.cinema-page .team-grid>.team-card{
+  display:grid;grid-template-columns:92px minmax(0,1fr);
+  column-gap:22px;align-content:start;text-align:left;
+}
+body.main-page.cinema-page .team-grid>.team-card .team-avatar-ring{grid-column:1;grid-row:1/7;margin:0}
+body.main-page.cinema-page .team-grid>.team-card h3{grid-column:2;margin:4px 0 2px}
+body.main-page.cinema-page .team-grid>.team-card .team-role{grid-column:2;margin-bottom:10px}
+body.main-page.cinema-page .team-grid>.team-card .team-badges{grid-column:2;justify-content:flex-start;margin:0 0 8px}
+body.main-page.cinema-page .team-grid>.team-card .team-bio{grid-column:2;margin:0}
+body.main-page.cinema-page .team-grid>.team-card .team-socials{grid-column:2;justify-content:flex-start;margin-top:14px}
+body.main-page.cinema-page .team-grid>.team-card .team-clip{grid-column:1/-1;margin-top:18px}
+
+/* ============================ GAMEPLAY — edge-to-edge film ============================ */
+body.main-page.cinema-page .game-showcase{padding:clamp(110px,12vw,170px) 0 clamp(90px,10vw,150px)}
+body.main-page.cinema-page .game-showcase .world-editorial{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:48px;
+  padding:0 6vw;max-width:none;
+}
+body.main-page.cinema-page .game-showcase .world-note{max-width:300px;text-align:right;padding-bottom:10px}
+body.main-page.cinema-page .game-showcase .world-note a{display:inline-block;margin-top:10px}
+body.main-page.cinema-page .game-showcase .showcase-film{
+  margin:64px 0 0;width:100%;max-width:none;border-radius:0;
+  border-left:0;border-right:0;
+}
+body.main-page.cinema-page .game-showcase .showcase-film video{
+  border-radius:0;height:min(84svh,780px);
+}
+body.main-page.cinema-page .game-showcase .showcase-film figcaption{
+  padding:20px 6vw;
+}
+
+/* ============================ COMMUNITY — text rail + bleeding film ============================ */
+body.main-page.cinema-page .community-spread{
+  grid-template-columns:minmax(320px,5fr) 7fr;column-gap:6vw;
+  padding:clamp(110px,12vw,170px) 0 clamp(110px,12vw,170px) 6vw;
+}
+body.main-page.cinema-page .community-title{grid-column:1;grid-row:1;max-width:520px}
+body.main-page.cinema-page .community-note{grid-column:1;grid-row:2;align-self:end;max-width:440px}
+body.main-page.cinema-page .community-spread figure{
+  grid-column:2;grid-row:1/3;position:relative;width:100%;max-width:none;
+  justify-self:stretch;margin:0;border-radius:0;
+}
+body.main-page.cinema-page .community-spread figure video{
+  width:100%;height:100%;min-height:560px;object-fit:cover;border-radius:0;
+}
+body.main-page.cinema-page .community-spread figure figcaption{
+  position:absolute;left:0;right:0;bottom:0;display:flex;
+  justify-content:space-between;align-items:center;gap:18px;
+  padding:22px 28px;background:linear-gradient(180deg,transparent,rgba(4,5,8,.72));
+}
+
+/* ============================ PROCESS — numbered rows + vertical steps ============================ */
+body.main-page.cinema-page #process{padding:clamp(110px,12vw,160px) 6vw}
+body.main-page.cinema-page #process .portal-section-heading{max-width:760px}
+body.main-page.cinema-page #process .portal-feature-labels{counter-reset:feat;max-width:920px}
+body.main-page.cinema-page #process .portal-feature-labels>div{
+  display:grid;grid-template-columns:88px minmax(0,1fr);gap:6px 28px;
+  padding:26px 0;border-top:1px solid rgba(201,168,106,.2);
+}
+body.main-page.cinema-page #process .portal-feature-labels>div::before{
+  counter-increment:feat;content:"0" counter(feat);
+  grid-row:1/3;font:600 13px Manrope,sans-serif;letter-spacing:.3em;color:#c9a86a;padding-top:10px;
+}
+body.main-page.cinema-page #process .portal-feature-labels h3{grid-column:2;margin:0 0 4px}
+body.main-page.cinema-page #process .portal-feature-labels p{grid-column:2;margin:0;max-width:560px}
+body.main-page.cinema-page #process .calm-process-heading{margin-top:72px}
+body.main-page.cinema-page #process .portal-process-strip{
+  display:grid;grid-template-columns:1fr;gap:0;max-width:640px;
+  border:0;background:transparent;box-shadow:none;padding:0;margin-top:10px;
+}
+body.main-page.cinema-page #process .portal-process-strip>div{
+  display:grid;grid-template-columns:52px minmax(0,1fr);gap:20px;align-items:start;
+  padding:20px 0;border-top:1px solid rgba(201,168,106,.16);
+}
+body.main-page.cinema-page #process .portal-process-strip>div::before{display:none}
+body.main-page.cinema-page #process .portal-process-strip .portal-icon{
+  width:44px;height:44px;padding:10px;border:1px solid rgba(201,168,106,.4);border-radius:50%;
+}
+body.main-page.cinema-page #process .portal-process-strip a.portal-action{padding:22px 0 0}
+
+/* ============================ APPLY — role index rows ============================ */
+body.main-page.cinema-page .application-stage{padding:clamp(110px,12vw,160px) 6vw}
+body.main-page.cinema-page .application-stage .roles-heading{max-width:720px}
+body.main-page.cinema-page .application-columns{
+  grid-template-columns:minmax(0,1fr) 300px;gap:4vw;align-items:start;
+}
+body.main-page.cinema-page .calm-role-aside{position:sticky;top:132px}
+body.main-page.cinema-page #roleMenu .role-grid{display:flex;flex-direction:column;gap:0}
+body.main-page.cinema-page #roleMenu .role-row{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 28px;align-items:center;
+  width:100%;min-height:0;padding:24px 8px;text-align:left;
+  border:0;border-bottom:1px solid rgba(201,168,106,.2);border-radius:0;background:transparent;
+}
+body.main-page.cinema-page #roleMenu .role-row:hover{
+  background:rgba(233,226,212,.035);box-shadow:inset 3px 0 0 #c9a86a;transform:none;
+}
+body.main-page.cinema-page #roleMenu .role-row .role-copy p{max-width:600px}
+body.main-page.cinema-page #roleMenu .role-row .role-row-actions{
+  display:flex;align-items:center;gap:12px;flex:none;
+}
+body.main-page.cinema-page #roleDetail{
+  margin-top:48px;padding:30px 0 0;border:0;border-top:1px solid rgba(201,168,106,.25);
+  border-radius:0;background:transparent;box-shadow:none;
+}
+
+/* ============================ ANSWERS — status left, FAQ offset right ============================ */
+body.main-page.cinema-page .answers-stage{
+  display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);
+  column-gap:5vw;align-items:start;
+  padding:clamp(120px,13vw,180px) 6vw clamp(120px,13vw,180px);
+}
+body.main-page.cinema-page .answers-stage #status{grid-column:1;grid-row:1;display:block}
+body.main-page.cinema-page .answers-stage #status .portal-status-copy{max-width:540px}
+body.main-page.cinema-page .answers-stage #status .portal-status-form{margin-top:32px;max-width:620px}
+body.main-page.cinema-page .answers-stage #faq{grid-column:2;grid-row:1;margin-top:120px}
+body.main-page.cinema-page .answers-stage #accepted{grid-column:1/-1;grid-row:2}
+
+/* ============================ ENDING — character left, type right ============================ */
+body.main-page.cinema-page .campaign-ending{
+  padding:0;min-height:min(96svh,920px);display:block;
+}
+body.main-page.cinema-page .campaign-ending>img{
+  position:absolute;left:-5svh;bottom:0;right:auto;height:108%;width:auto;opacity:1;
+}
+body.main-page.cinema-page .campaign-ending>div{
+  position:absolute;right:6vw;bottom:12%;left:auto;max-width:660px;text-align:right;
+}
+body.main-page.cinema-page .campaign-ending .ending-actions{justify-content:flex-end}
+
+/* ============================ FOOTER ============================ */
+body.main-page.cinema-page .journey-footer-links{
+  justify-content:flex-start;padding:38px 6vw;gap:14px 44px;
+  border-top:1px solid rgba(201,168,106,.18);
+}
+body.main-page.cinema-page .foot{text-align:left;padding:20px 6vw 48px}
+
+/* ============================ MOTION — varied reveals + hero entrance ============================ */
+@media (prefers-reduced-motion:no-preference){
+  html.polish-ready .portal-section-heading.ww-reveal{transform:translateX(-30px)}
+  html.polish-ready .showcase-film.ww-reveal{transform:scale(.985)}
+  html.polish-ready .team-card.ww-reveal{transform:translateY(28px)}
+  html.polish-ready .campaign-ending>div.ww-reveal{transform:translateX(30px)}
+  html.polish-ready .ww-reveal.ww-in{transform:none!important}
+  body.main-page.cinema-page .eye-copy h1 span{animation:hero-line 1.05s cubic-bezier(.2,.7,.2,1) both}
+  body.main-page.cinema-page .eye-copy h1 span:last-child{animation-delay:.14s}
+  body.main-page.cinema-page .eye-intro{animation:hero-line 1.05s .3s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes hero-line{
+    from{opacity:0;transform:translateY(30px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+}
+
+/* ============================ TABLET ============================ */
+@media (max-width:1023px){
+  body.main-page.cinema-page .team-grid{grid-template-columns:1fr;gap:22px;padding-bottom:0}
+  body.main-page.cinema-page .team-grid>.team-card:nth-child(even){margin-top:0}
+  body.main-page.cinema-page .community-spread{
+    grid-template-columns:1fr;padding:110px 0 120px;
+  }
+  body.main-page.cinema-page .community-title,
+  body.main-page.cinema-page .community-note{grid-column:1;grid-row:auto;padding:0 6vw}
+  body.main-page.cinema-page .community-note{margin-top:44px}
+  body.main-page.cinema-page .community-spread figure{grid-column:1;grid-row:auto;margin-top:44px}
+  body.main-page.cinema-page .community-spread figure video{height:auto;min-height:0;aspect-ratio:16/10}
+  body.main-page.cinema-page .answers-stage{grid-template-columns:1fr;row-gap:0}
+  body.main-page.cinema-page .answers-stage #status,
+  body.main-page.cinema-page .answers-stage #faq{grid-column:1;grid-row:auto}
+  body.main-page.cinema-page .answers-stage #faq{margin-top:80px}
+  body.main-page.cinema-page .answers-stage #accepted{grid-row:auto}
+  body.main-page.cinema-page .application-columns{grid-template-columns:1fr}
+  body.main-page.cinema-page .calm-role-aside{position:static;max-width:520px}
+}
+
+/* ============================ PHONE ============================ */
+@media (max-width:760px){
+  body.main-page.cinema-page .eye-character{
+    left:0;right:0;top:0;width:100%;height:100svh;
+    object-fit:cover;object-position:74% 35%;
+  }
+  body.main-page.cinema-page #journeyHeading{font-size:clamp(48px,15vw,76px)}
+  body.main-page.cinema-page #journeyHeading>span:first-child{top:14%;left:6vw}
+  body.main-page.cinema-page #journeyHeading>span:last-child{top:27%;left:17vw}
+  body.main-page.cinema-page .eye-intro{left:6vw;bottom:11%;max-width:320px}
+  body.main-page.cinema-page .eye-skip{top:96px;left:6vw}
+  body.main-page.cinema-page .eye-film-controls{top:96px;left:6vw;right:6vw}
+  body.main-page.cinema-page .team-section{padding:96px 6vw 80px}
+  body.main-page.cinema-page .team-section>header{margin-bottom:44px}
+  body.main-page.cinema-page .team-podium .team-podium-left,
+  body.main-page.cinema-page .team-podium .team-podium-center,
+  body.main-page.cinema-page .team-podium .team-podium-right{margin-top:0}
+  body.main-page.cinema-page .team-podium .team-podium-center{order:-1}
+  body.main-page.cinema-page .team-grid>.team-card{
+    grid-template-columns:1fr;justify-items:start;
+  }
+  body.main-page.cinema-page .team-grid>.team-card .team-avatar-ring{grid-column:1;grid-row:auto}
+  body.main-page.cinema-page .team-grid>.team-card h3,
+  body.main-page.cinema-page .team-grid>.team-card .team-role,
+  body.main-page.cinema-page .team-grid>.team-card .team-badges,
+  body.main-page.cinema-page .team-grid>.team-card .team-bio,
+  body.main-page.cinema-page .team-grid>.team-card .team-socials{grid-column:1}
+  body.main-page.cinema-page .game-showcase .world-editorial{
+    flex-direction:column;align-items:flex-start;gap:18px;
+  }
+  body.main-page.cinema-page .game-showcase .world-note{text-align:left}
+  body.main-page.cinema-page .game-showcase .showcase-film{margin-top:40px}
+  body.main-page.cinema-page .game-showcase .showcase-film video{height:auto;aspect-ratio:16/10}
+  body.main-page.cinema-page #process .portal-feature-labels>div{grid-template-columns:56px minmax(0,1fr)}
+  body.main-page.cinema-page #roleMenu .role-row{grid-template-columns:1fr auto;padding:20px 4px}
+  body.main-page.cinema-page #roleMenu .role-row .role-row-actions{flex-direction:column;align-items:flex-end;gap:6px}
+  body.main-page.cinema-page .campaign-ending{min-height:88svh}
+  body.main-page.cinema-page .campaign-ending>img{left:-34%;height:74%;opacity:.5}
+  body.main-page.cinema-page .campaign-ending>div{
+    left:6vw;right:6vw;bottom:9%;text-align:left;max-width:none;
+  }
+  body.main-page.cinema-page .campaign-ending .ending-actions{justify-content:flex-start}
+  body.main-page.cinema-page .foot{padding-bottom:150px}
+}
