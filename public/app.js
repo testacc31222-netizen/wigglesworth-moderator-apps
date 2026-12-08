@@ -168,7 +168,21 @@ function applyConfig(){
   $('appRules').style.display = config.rules ? 'block' : 'none';
   $('bottomText').innerHTML = rich(config.bottomText);
   const ab = $('announceBar');
-  if(config.announcement){ ab.style.display='block'; ab.textContent = config.announcement; } else ab.style.display='none';
+  if(ab){
+    const msg = config.announcement || '';
+    const enabled = config.announcementEnabled !== false;
+    const tone = ['open','info','important','celebrate'].includes(config.announcementTone) ? config.announcementTone : 'open';
+    ab.dataset.tone = tone;
+    const m = $('announceMessage'); if(m) m.textContent = msg;
+    const link = $('announceLink');
+    if(link){
+      const href = config.announcementLink || '';
+      const label = config.announcementLinkText || '';
+      if(href && label){ link.href = href; link.textContent = label + ' ↗'; link.hidden = false; }
+      else { link.hidden = true; }
+    }
+    ab.style.display = (msg && enabled) ? 'flex' : 'none';
+  }
   const bi = $('bannerImg');
   if(config.showBanner === true && config.bannerImage){ bi.src = config.bannerImage; bi.style.display='block'; } else bi.style.display='none';
   const li = $('logoImg');
@@ -899,6 +913,21 @@ function syncGlowEditor(){
   const newColor = safeHex(g.newColor, DEFAULT_GLOW.newColor);
   $('e_newColor').value = newColor; $('e_newColorText').value = newColor;
 }
+function renderAnnouncePreview(){
+  const box = $('announcePreview'); if(!box) return;
+  const msg = $('e_announce')?.value.trim();
+  const tone = ['open','info','important','celebrate'].includes($('e_announceTone')?.value) ? $('e_announceTone').value : 'open';
+  box.dataset.tone = tone;
+  box.style.display = msg ? 'flex' : 'none';
+  const m = $('announcePreviewMessage'); if(m) m.textContent = msg || 'Your message will appear here.';
+  const link = $('announcePreviewLink');
+  if(link){
+    const href = $('e_announceLink')?.value.trim();
+    const label = $('e_announceLinkText')?.value.trim();
+    if(href && label){ link.href = href; link.textContent = label + ' ↗'; link.hidden = false; }
+    else link.hidden = true;
+  }
+}
 function showEditor(refetch=true){
   applyStaffTabVisibility();
   applyStaffRoleUI();
@@ -908,6 +937,11 @@ function showEditor(refetch=true){
   $('e_title').value=config.title;
   $('e_subtitle').value=config.subtitle||'';
   $('e_announce').value=config.announcement||'';
+  $('e_announceEnabled').checked=config.announcementEnabled!==false;
+  $('e_announceTone').value=['open','info','important','celebrate'].includes(config.announcementTone)?config.announcementTone:'open';
+  $('e_announceLink').value=config.announcementLink||'';
+  $('e_announceLinkText').value=config.announcementLinkText||'';
+  renderAnnouncePreview();
   $('e_cdShow').checked=!!(config.countdown && config.countdown.show);
   $('e_cdTitle').value=(config.countdown && config.countdown.title)||'';
   $('e_cdTarget').value=isoToLocal(config.countdown && config.countdown.target);
@@ -1032,6 +1066,10 @@ function collectEditor(){
   config.title = $('e_title').value || config.title;
   config.subtitle = $('e_subtitle').value;
   config.announcement = $('e_announce').value;
+  config.announcementEnabled = $('e_announceEnabled').checked;
+  config.announcementTone = ['open','info','important','celebrate'].includes($('e_announceTone').value) ? $('e_announceTone').value : 'open';
+  config.announcementLink = $('e_announceLink').value.trim();
+  config.announcementLinkText = $('e_announceLinkText').value.trim();
   config.countdown = Object.assign({}, config.countdown, {
     show: $('e_cdShow').checked,
     title: $('e_cdTitle').value,
@@ -1612,7 +1650,7 @@ const DREG = {
   topText:{label:'Top text',tab:'texts',field:'e_top'},
   bottomText:{label:'Bottom text',tab:'texts',field:'e_bottom'},
   appRules:{label:'Rules box',tab:'texts',field:'e_rules'},
-  announceBar:{label:'Announcement',tab:'general',field:'e_announce'},
+  announceBar:{label:'Announcement',tab:'announcements',field:'e_announce'},
 };
 let designOn=false, selectedKey=null, dragInfo=null, editingEl=false;
 function registerCopyDesignTargets(){

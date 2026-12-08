@@ -377,6 +377,7 @@ export const DEFAULT_CONFIG = {
   title: 'WIGGLESWORTH',
   subtitle: 'Moderator applications are open. Tell us who you are and why you belong on the team — every application is read by a human.',
   announcement: 'Applications are OPEN',
+  announcementEnabled: true, announcementTone: 'open', announcementLink: '', announcementLinkText: '',
   rules: '• Must be 13+\n• One role per application — pick the closest fit\n• Be honest — lying = instant deny\n• Spamming applications = blacklist',
   accent: '#A62C35', bg: '#080809',
   editCode: 'MOD123',
