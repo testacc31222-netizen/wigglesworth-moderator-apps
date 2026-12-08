@@ -25,7 +25,7 @@ window.StaffProfiles = (() => {
     return ICONS.globe;
   }
   const BADGE_ICONS = [
-    { id:'crown', label:'Crown', color:'#f6c453', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.2 7.2 8 11.8 12 5.6l4 6.2 4.8-4.6L22.2 18H1.8L3.2 7.2Z"/><rect x="2.6" y="19" width="18.8" height="2.3" rx="1.15" fill="currentColor"/></svg>' },
+    { id:'crown', label:'Crown', color:'#f6c453', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.2 7.2 8 11.8 12 5.6l4 6.2 4.8-4.6L22.2 18H1.8L3.2 7.2Z"/><rect x="2.6" y="19" width="18.8" height="2.3" rx="1.15" fill="currentColor"/><circle cx="12" cy="14.6" r="1.7" fill="rgba(0,0,0,.38)"/><circle cx="7.4" cy="15.7" r="1.15" fill="rgba(0,0,0,.38)"/><circle cx="16.6" cy="15.7" r="1.15" fill="rgba(0,0,0,.38)"/><circle cx="11.4" cy="14" r=".55" fill="rgba(255,255,255,.75)"/></svg>' },
     { id:'verified', label:'Verified', color:'#3ea6ff', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g transform="translate(12 12) scale(1.14) translate(-12 -12)"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M12 2.7l2.1 1.8 2.6-.4.8 2.5 2.4 1.1-1 2.4 1 2.4-2.4 1.1-.8 2.5-2.6-.4L12 17.4l-2.1-1.7-2.6.4-.8-2.5-2.4-1.1 1-2.4-1-2.4 2.4-1.1.8-2.5 2.6.4L12 2.7Z"/><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M8.4 12.2l2.5 2.5 4.7-5.1"/></g></svg>' },
     { id:'hand', label:'Hand', color:'#ff8fab', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.8 11.2V4.6a1.8 1.8 0 0 1 3.6 0v5h.6V4.2a1.8 1.8 0 0 1 3.6 0v5.4h.6V5a1.8 1.8 0 0 1 3.6 0v7.2c0 4.6-2.8 8.8-7.4 8.8-3.1 0-5-1.3-6.8-4.1l-2-3.2c-.7-1.1.6-2.4 1.8-1.7l2.4 1.6V11.2Z"/></svg>' },
     { id:'sparkles', label:'Sparkles', color:'#ffd166', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M11 3l1.6 5.1L17.7 9.7l-5.1 1.6L11 16.4l-1.6-5.1L4.3 9.7l5.1-1.6L11 3Zm7.4 8.4.9 2.8 2.8.9-2.8.9-.9 2.8-.9-2.8-2.8-.9 2.8-.9.9-2.8ZM5.3 15.2l.7 2.2 2.2.7-2.2.7-.7 2.2-.7-2.2-2.2-.7 2.2-.7.7-2.2Z"/></svg>' },
@@ -75,7 +75,14 @@ window.StaffProfiles = (() => {
   ];
   const validHex = v => /^#[0-9a-f]{6}$/i.test(v || '');
   function badgeColor(badge) { return validHex(badge?.color) ? badge.color : (BADGE_ICON_MAP[badge?.icon]?.color || '#f6c453'); }
-  function badgeSvg(id) { return BADGE_ICON_MAP[id]?.svg || ''; }
+  function badgeSvg(id) {
+    const svg = BADGE_ICON_MAP[id]?.svg || '';
+    const m = svg.match(/<svg([^>]*)>([\s\S]*)<\/svg>/);
+    if (!m) return svg;
+    // Layered emboss: a dark offset copy and a light offset copy under the main
+    // artwork give every glyph bevel/shadow depth instead of a flat silhouette.
+    return `<svg${m[1]}><g class="emj-shade">${m[2]}</g><g class="emj-tone">${m[2]}</g><g class="emj-main">${m[2]}</g></svg>`;
+  }
   function applyBadgeEmoji(span, badge) {
     span.classList.add('team-badge-icon', 'team-badge-emoji', 'team-badge-icon-' + badge.icon);
     if (badge.icon === 'crown') span.classList.add('team-badge-crown');
@@ -140,7 +147,7 @@ window.StaffProfiles = (() => {
       card.addEventListener('pointermove', event => {
         if (!matchMedia('(hover:hover) and (pointer:fine)').matches || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
         const r = card.getBoundingClientRect(); cancelAnimationFrame(frame);
-        frame = requestAnimationFrame(() => { card.style.setProperty('--rx', (-(event.clientY-r.top-r.height/2)/r.height*8)+'deg'); card.style.setProperty('--ry', ((event.clientX-r.left-r.width/2)/r.width*8)+'deg'); });
+        frame = requestAnimationFrame(() => { card.style.setProperty('--rx', (-(event.clientY-r.top-r.height/2)/r.height*8)+'deg'); card.style.setProperty('--ry', ((event.clientX-r.left-r.width/2)/r.width*8)+'deg'); card.style.setProperty('--mx', ((event.clientX-r.left)/r.width*100)+'%'); card.style.setProperty('--my', ((event.clientY-r.top)/r.height*100)+'%'); });
       });
       card.addEventListener('pointerleave', () => { cancelAnimationFrame(frame); card.style.setProperty('--rx','0deg'); card.style.setProperty('--ry','0deg'); });
       if(['left','center','right'].includes(p.placement)){card.classList.add('team-podium-'+p.placement);podium.append(card);}else grid.append(card);

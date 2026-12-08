@@ -36,8 +36,13 @@
 .team-section .chapter-index{color:rgba(201,168,106,.78);letter-spacing:.26em}
 .team-section h2{
   font:400 clamp(44px,6.4vw,92px)/1.02 var(--font-serif,Georgia,serif);
-  letter-spacing:-.045em;margin:18px 0 20px;text-wrap:balance;color:#f6efe5;
-  text-shadow:0 18px 60px rgba(0,0,0,.45);
+  letter-spacing:-.045em;margin:18px 0 16px;text-wrap:balance;
+  background:linear-gradient(180deg,#fff9ee 8%,#eee3cb 52%,#c3b08a 96%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.team-section>header::after{
+  content:"◆";display:block;margin-top:6px;color:rgba(201,168,106,.72);
+  font-size:10px;line-height:1;letter-spacing:.6em;text-indent:.6em;
 }
 .team-section header p{max-width:540px;margin:0 auto;color:var(--team-muted);font-size:15px;line-height:1.75;text-wrap:balance}
 
@@ -77,7 +82,7 @@
   content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
   background:
     linear-gradient(180deg, rgba(255,255,255,.10), transparent 26%),
-    radial-gradient(80% 50% at 18% 0%, rgba(255,255,255,.075), transparent 70%);
+    radial-gradient(320px circle at var(--mx,50%) var(--my,-10%), rgba(255,255,255,.11), transparent 58%);
 }
 .team-card::after{
   content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;
@@ -89,6 +94,7 @@
   mask-composite:exclude;
 }
 .team-card>*{position:relative;z-index:1}
+.team-card:hover{transform:rotateX(var(--rx)) rotateY(var(--ry)) translateY(-4px)}
 .team-card:hover,.team-card:focus-within{
   border-color:color-mix(in srgb, var(--team-accent) 38%, rgba(255,255,255,.15));
   box-shadow:
@@ -160,6 +166,15 @@
   box-shadow:0 6px 16px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.10);
 }
 .team-badge-emoji svg{position:relative;z-index:1;display:block;width:100%;height:100%;filter:drop-shadow(0 3px 5px rgba(0,0,0,.34))}
+/* Embossed, hand-finished glyphs: offset shade/tone copies under the main artwork. */
+.emj-shade{transform:translate(1.05px,1.25px);opacity:.30}
+.emj-shade *{fill:#000!important}
+.emj-shade [stroke]{stroke:#000!important}
+.emj-shade [fill="none"]{fill:none!important}
+.emj-tone{transform:translate(-1px,-1px);opacity:.5}
+.emj-tone *{fill:#fff!important}
+.emj-tone [stroke]{stroke:#fff!important}
+.emj-tone [fill="none"]{fill:none!important}
 /* Optical size normalization: glyphs with naturally narrow/portrait bounds are scaled up so every icon reads at the same visual weight on the shared 24-unit grid. */
 .team-badge-icon-clipboard svg{transform:scale(1.3,1.04)}
 .team-badge-icon-users svg,.team-badge-icon-medal svg,.team-badge-icon-rocket svg{transform:scale(1.15)}
@@ -187,7 +202,7 @@
 .team-social{
   display:grid;place-items:center;width:44px;height:44px;flex:none;
   border:1px solid rgba(255,255,255,.125);border-radius:13px;
-  background:rgba(255,255,255,.055);color:rgba(243,236,225,.82);text-decoration:none;
+  background:linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,.028));color:rgba(243,236,225,.82);text-decoration:none;
   box-shadow:inset 0 1px rgba(255,255,255,.08);
   transition:transform .2s ease, background-color .2s ease, border-color .2s ease, color .2s ease;
 }
