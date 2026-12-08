@@ -34,11 +34,18 @@ function clean(value) {
   const banner = url(value.banner, true);
   if (value.banner && !banner) throw new Error('Use an HTTPS banner URL or an uploaded PNG, JPEG or WebP under 70 KB.');
   if (value.photo && !photo) throw new Error('Use an HTTPS image URL or an uploaded PNG, JPEG or WebP.');
+  const BADGE_ICONS = new Set(['crown', 'verified', 'hand', 'sparkles', 'star', 'heart', 'shield', 'gem', 'trophy', 'bolt', 'fire', 'moon']);
   const badges = (Array.isArray(value.badges) ? value.badges : []).slice(0, 8).map(b => {
     const image = url(b.image, true);
     if (b.image && !image) throw new Error('A badge image URL is invalid.');
-    return { label: text(b.label, 40), image };
-  }).filter(b => b.label);
+    const badge = { label: text(b.label, 40), image };
+    if (BADGE_ICONS.has(b.icon)) {
+      badge.icon = b.icon;
+      if (/^#[0-9a-f]{6}$/i.test(b.color || '')) badge.color = b.color;
+      badge.shine = b.shine !== false;
+    }
+    return badge;
+  }).filter(b => b.label || b.icon);
   const socials = (Array.isArray(value.socials) ? value.socials : []).slice(0, 8).map(s => {
     const link = url(s.url);
     if (!link) throw new Error('Social links must use a complete HTTPS URL.');

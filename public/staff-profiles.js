@@ -24,6 +24,35 @@ window.StaffProfiles = (() => {
     if (key.includes('github')) return ICONS.github;
     return ICONS.globe;
   }
+  const BADGE_ICONS = [
+    { id:'crown', label:'Crown', color:'#f6c453', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.2 7.2 8 11.8 12 5.6l4 6.2 4.8-4.6L22.2 18H1.8L3.2 7.2Z"/><rect x="2.6" y="19" width="18.8" height="2.3" rx="1.15" fill="currentColor"/></svg>' },
+    { id:'verified', label:'Verified', color:'#3ea6ff', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M12 2.7l2.1 1.8 2.6-.4.8 2.5 2.4 1.1-1 2.4 1 2.4-2.4 1.1-.8 2.5-2.6-.4L12 17.4l-2.1-1.7-2.6.4-.8-2.5-2.4-1.1 1-2.4-1-2.4 2.4-1.1.8-2.5 2.6.4L12 2.7Z"/><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M8.4 12.2l2.5 2.5 4.7-5.1"/></svg>' },
+    { id:'hand', label:'Hand', color:'#ff8fab', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.8 11.2V4.6a1.8 1.8 0 0 1 3.6 0v5h.6V4.2a1.8 1.8 0 0 1 3.6 0v5.4h.6V5a1.8 1.8 0 0 1 3.6 0v7.2c0 4.6-2.8 8.8-7.4 8.8-3.1 0-5-1.3-6.8-4.1l-2-3.2c-.7-1.1.6-2.4 1.8-1.7l2.4 1.6V11.2Z"/></svg>' },
+    { id:'sparkles', label:'Sparkles', color:'#ffd166', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M11 3l1.6 5.1L17.7 9.7l-5.1 1.6L11 16.4l-1.6-5.1L4.3 9.7l5.1-1.6L11 3Zm7.4 8.4.9 2.8 2.8.9-2.8.9-.9 2.8-.9-2.8-2.8-.9 2.8-.9.9-2.8ZM5.3 15.2l.7 2.2 2.2.7-2.2.7-.7 2.2-.7-2.2-2.2-.7 2.2-.7.7-2.2Z"/></svg>' },
+    { id:'star', label:'Star', color:'#ffe066', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3.1l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8L12 3.1Z"/></svg>' },
+    { id:'heart', label:'Heart', color:'#ff5d7d', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 20.6C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.8 0 3.4 1 4.4 2.5C13 6 14.6 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.7Z"/></svg>' },
+    { id:'shield', label:'Shield', color:'#8fb8ff', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3l7 2.6v5.2c0 4.8-3 8.2-7 10.2-4-2-7-5.4-7-10.2V5.6L12 3Z"/></svg>' },
+    { id:'gem', label:'Gem', color:'#67e8f9', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.2 4h9.6L21 9.2 12 20 3 9.2 7.2 4Z"/><path fill="none" stroke="rgba(0,0,0,.28)" stroke-width="1.1" stroke-linejoin="round" d="M3.8 9.2h16.4M7.2 4l2.7 5.2L12 20l2.1-10.8L16.8 4"/></svg>' },
+    { id:'trophy', label:'Trophy', color:'#f6c453', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 4h10v5.2a5 5 0 0 1-10 0V4Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M7 5.4H4.2a2.8 2.8 0 0 0 2.9 3.2M17 5.4h2.8a2.8 2.8 0 0 1-2.9 3.2"/><path fill="currentColor" d="M11 14h2v3h-2zM8 20.2h8V22H8zM9.5 17h5l.6 3.2H8.9L9.5 17Z"/></svg>' },
+    { id:'bolt', label:'Bolt', color:'#ffd23f', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.2 2.5 4.8 13.8h5.4l-1.5 7.7 8.5-11.3h-5.4l1.4-7.7Z"/></svg>' },
+    { id:'fire', label:'Fire', color:'#ff7a45', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.2 2.8c.7 2.7 2 4.6 3.3 6.2 1.2 1.5 2.3 3 2.3 5a5.8 5.8 0 0 1-11.6 0c0-2.1 1.1-3.7 2.2-5.2.5 1 1.2 1.7 2.1 2.2-.8-2.8-.3-5.8 1.7-8.2Z"/></svg>' },
+    { id:'moon', label:'Moon', color:'#a5b4fc', svg:'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.2 14.7A8.7 8.7 0 0 1 9.3 3.8a8.7 8.7 0 1 0 10.9 10.9Z"/></svg>' }
+  ];
+  const BADGE_ICON_MAP = Object.fromEntries(BADGE_ICONS.map(i => [i.id, i]));
+  const validHex = v => /^#[0-9a-f]{6}$/i.test(v || '');
+  function badgeColor(badge) { return validHex(badge?.color) ? badge.color : (BADGE_ICON_MAP[badge?.icon]?.color || '#f6c453'); }
+  function badgeSvg(id) { return BADGE_ICON_MAP[id]?.svg || ''; }
+  function applyBadgeEmoji(span, badge) {
+    span.classList.add('team-badge-icon', 'team-badge-emoji');
+    if (badge.icon === 'crown') span.classList.add('team-badge-crown');
+    if ((badge.icon === 'crown' || badge.icon === 'sparkles') && badge.shine !== false) span.classList.add('team-badge-shine');
+    span.style.setProperty('--badge-color', badgeColor(badge));
+    span.innerHTML = badgeSvg(badge.icon);
+    span.setAttribute('role', 'img');
+    span.setAttribute('aria-label', badge.label || BADGE_ICON_MAP[badge.icon]?.label || 'Badge');
+    span.title = badge.label || BADGE_ICON_MAP[badge.icon]?.label || '';
+    return span;
+  }
   function render() {
     const section = byId('team'), grid = byId('teamGrid');
     if (!section || !config) return;
@@ -45,7 +74,9 @@ window.StaffProfiles = (() => {
       const badges = node('div', '', 'team-badges');
       (p.badges || []).forEach(b => {
         const badge = node('span', '', 'team-badge');
-        if (b.image) {
+        if (b.icon && BADGE_ICON_MAP[b.icon]) {
+          applyBadgeEmoji(badge, b);
+        } else if (b.image) {
           const img = node('img'); img.src = b.image; img.alt = ''; img.loading = 'lazy';
           badge.classList.add('team-badge-icon'); badge.setAttribute('role', 'img'); badge.setAttribute('aria-label', b.label); badge.title = b.label;
           badge.append(img);
@@ -109,20 +140,71 @@ window.StaffProfiles = (() => {
     try { const r=await fetch('/api/admin/staff-profile-order',{method:'POST',headers:headers(),body:JSON.stringify({ids})});const j=await r.json();if(!r.ok)throw Error(j.error);config.staffProfiles=j.profiles;render();editor();byId('teamMessage').textContent='Profile order saved.'; } catch(e){byId('teamMessage').textContent=e.message;}
   }
   let badgeDraft = [];
+  let openBadgePicker = -1;
   function badgeEditor() {
     const list = byId('teamBadgeList'); list.replaceChildren();
     badgeDraft.forEach((badge, i) => {
       const row = node('div', '', 'team-badge-edit');
-      if (badge.image) { const preview = node('img'); preview.src = badge.image; preview.alt = 'Badge preview'; row.append(preview); }
-      const label = node('input'); label.value = badge.label; label.maxLength = 40; label.placeholder = 'Badge name'; label.setAttribute('aria-label','Badge '+(i+1)+' name'); label.oninput = () => badge.label = label.value;
-      const file = node('input'); file.type = 'file'; file.accept = 'image/png,image/jpeg,image/webp'; file.setAttribute('aria-label','Choose image for badge '+(i+1));
-      file.onchange = async () => { if (!file.files[0]) return; try { badge.image = await imageData(file.files[0], 96, false); badgeEditor(); } catch(e) { byId('teamMessage').textContent = e.message; } };
-      const remove = node('button','Remove','btn-small'); remove.type = 'button'; remove.onclick = () => { badgeDraft.splice(i,1); badgeEditor(); };
-      row.append(label,file,remove); list.append(row);
+      const preview = node('span', '', 'team-badge-edit-preview');
+      if (badge.icon && BADGE_ICON_MAP[badge.icon]) {
+        applyBadgeEmoji(preview, badge);
+      } else if (badge.image) {
+        const img = node('img'); img.src = badge.image; img.alt = 'Badge preview'; preview.append(img);
+      } else {
+        preview.append(node('span', (badge.label || '').trim().slice(0, 2).toUpperCase() || '✦', 'team-badge-edit-initial'));
+      }
+      row.append(preview);
+      const main = node('div', '', 'team-badge-edit-main');
+      const label = node('input'); label.value = badge.label || ''; label.maxLength = 40; label.placeholder = 'Badge name'; label.setAttribute('aria-label','Badge '+(i+1)+' name'); label.oninput = () => { badge.label = label.value; };
+      const tools = node('div', '', 'team-badge-edit-tools');
+      const pick = node('button', badge.icon ? 'Change emoji' : 'Choose emoji', 'btn-small'); pick.type = 'button';
+      pick.setAttribute('aria-label', (badge.icon ? 'Change' : 'Choose') + ' emoji for badge ' + (i+1));
+      pick.setAttribute('aria-expanded', openBadgePicker === i ? 'true' : 'false');
+      pick.onclick = () => { openBadgePicker = openBadgePicker === i ? -1 : i; badgeEditor(); };
+      const colorWrap = node('label', '', 'team-badge-color');
+      const color = node('input'); color.type = 'color'; color.value = badgeColor(badge); color.disabled = !badge.icon;
+      color.setAttribute('aria-label', 'Badge ' + (i+1) + ' emoji color'); color.title = badge.icon ? 'Emoji color' : 'Pick an emoji first';
+      color.oninput = () => { badge.color = color.value; preview.style.setProperty('--badge-color', badge.color); };
+      colorWrap.append(color, node('span', 'Color'));
+      const shineWrap = node('label', '', 'team-badge-shine-toggle');
+      const shine = node('input'); shine.type = 'checkbox'; shine.checked = badge.shine !== false;
+      shine.disabled = !(badge.icon === 'crown' || badge.icon === 'sparkles');
+      shine.setAttribute('aria-label', 'Badge ' + (i+1) + ' shine'); shine.title = shine.disabled ? 'Shine is available for crowns and sparkles' : 'Flashing shine';
+      shine.onchange = () => { badge.shine = shine.checked; preview.classList.toggle('team-badge-shine', shine.checked && (badge.icon === 'crown' || badge.icon === 'sparkles')); };
+      shineWrap.append(shine, node('span', 'Shine'));
+      const file = node('input', '', 'team-badge-file'); file.type = 'file'; file.accept = 'image/png,image/jpeg,image/webp'; file.setAttribute('aria-label','Choose image for badge '+(i+1));
+      file.onchange = async () => { if (!file.files[0]) return; try { badge.image = await imageData(file.files[0], 96, false); badge.icon = ''; badgeEditor(); } catch(e) { byId('teamMessage').textContent = e.message; } };
+      const remove = node('button','Remove','btn-small'); remove.type = 'button'; remove.onclick = () => { badgeDraft.splice(i,1); if (openBadgePicker >= badgeDraft.length) openBadgePicker = -1; badgeEditor(); };
+      tools.append(pick, colorWrap, shineWrap, file, remove);
+      main.append(label, tools);
+      if (openBadgePicker === i) {
+        const picker = node('div', '', 'team-badge-emoji-picker'); picker.setAttribute('role', 'group'); picker.setAttribute('aria-label', 'Emoji choices for badge ' + (i+1));
+        const clear = node('button', 'No emoji', 'btn-small team-badge-emoji-clear'); clear.type = 'button';
+        clear.setAttribute('aria-label', 'Remove emoji from badge ' + (i+1));
+        clear.onclick = () => { badge.icon = ''; openBadgePicker = -1; badgeEditor(); };
+        picker.append(clear);
+        BADGE_ICONS.forEach(def => {
+          const opt = node('button', '', 'team-badge-emoji-option' + (badge.icon === def.id ? ' is-selected' : '')); opt.type = 'button';
+          opt.style.setProperty('--badge-color', badge.icon === def.id ? badgeColor(badge) : def.color);
+          opt.innerHTML = def.svg; opt.title = def.label;
+          opt.setAttribute('aria-label', 'Use ' + def.label + ' emoji for badge ' + (i+1));
+          if (badge.icon === def.id) opt.setAttribute('aria-pressed', 'true');
+          opt.onclick = () => {
+            badge.icon = def.id; badge.image = '';
+            if (!validHex(badge.color)) badge.color = def.color;
+            if (def.id === 'crown' || def.id === 'sparkles') badge.shine = true;
+            if (!String(badge.label || '').trim()) badge.label = def.label;
+            openBadgePicker = -1; badgeEditor();
+          };
+          picker.append(opt);
+        });
+        main.append(picker);
+      }
+      row.append(main); list.append(row);
     });
     byId('teamAddBadge').disabled = badgeDraft.length >= 8;
   }
-  function addBadge() { if (badgeDraft.length < 8) { badgeDraft.push({label:'',image:''}); badgeEditor(); } }
+  function addBadge() { if (badgeDraft.length < 8) { badgeDraft.push({label:'',image:'',icon:'',color:'',shine:true}); badgeEditor(); } }
   function editProfile(p = {}) {
     editing = p.id || 'new'; const form = byId('teamEditForm'); form.hidden = false;
     for (const key of ['name','role','bio','photo','details','banner']) byId('team_'+key).value = p[key] || '';
@@ -144,7 +226,7 @@ window.StaffProfiles = (() => {
   async function save(event) {
     event.preventDefault(); const message = byId('teamMessage'), button = byId('teamSave'); button.disabled = true;
     try {
-      if (badgeDraft.some(b=>!b.label.trim())) throw Error('Give each badge a name, or remove the empty badge.');
+      if (badgeDraft.some(b=>!String(b.label || '').trim() && !b.icon && !b.image)) throw Error('Give each badge a name, pick an emoji, or add an image — or remove the empty badge.');
       const p = { visible: byId('team_visible').checked, badges: badgeDraft.map(b=>({...b})), socials: socials() };
       for (const key of ['name','role','bio','photo','details','banner']) p[key] = byId('team_'+key).value.trim();
       p.placement=byId('team_placement').value;p.cardSize=byId('team_cardSize').value;p.featured=byId('team_featured').checked;p.glowColor=byId('team_glowColor').value;

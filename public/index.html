@@ -604,7 +604,7 @@ input:focus,textarea:focus,select:focus{border-color:rgba(193,74,84,.78);box-sha
 <script src="/cinema.js?v=campaign-20261113" defer></script>
 <script src="/polish.js?v=20261129a" defer></script>
 <link rel="stylesheet" href="/staff-workspace.css?v=20261113">
-<link rel="stylesheet" href="/staff-profiles.css?v=20261207a">
+<link rel="stylesheet" href="/staff-profiles.css?v=20261207b">
 <link rel="stylesheet" href="/atmosphere.css?v=20261113">
 <link rel="stylesheet" href="/campaign.css?v=world-reel-20261114">
 <link rel="stylesheet" href="/ambient.css?v=20261114">
@@ -1068,7 +1068,7 @@ setTimeout(function(){if(!window.__booted)window.__showFatal('Taking too long to
 <label for="team_banner">Custom banner HTTPS URL (or upload below)</label><input id="team_banner" oninput="StaffProfiles.bannerPreview()"><label for="team_bannerUpload">Choose banner image</label><input id="team_bannerUpload" type="file" accept="image/png,image/jpeg,image/webp" onchange="StaffProfiles.uploadBanner(event)"><p class="hint">Wide images work best. Uploads are cropped to 3:1.</p><img id="teamBannerPreview" class="team-banner-preview" alt="Banner preview" hidden><button type="button" class="btn-small" onclick="StaffProfiles.clearBanner()">Remove banner</button>
 <label for="team_photo">Profile photo HTTPS URL (or upload below)</label><input id="team_photo">
 <label for="team_upload">Upload profile photo</label><input id="team_upload" type="file" accept="image/png,image/jpeg,image/webp" onchange="StaffProfiles.upload(event)">
-<label>Badges</label><p class="hint">Add a badge name and choose its image from your device. Up to 8 badges.</p><div id="teamBadgeList"></div><button id="teamAddBadge" type="button" class="btn-small" onclick="StaffProfiles.addBadge()">+ Add badge</button>
+<label>Badges</label><p class="hint">Give a badge a name, upload its image, or pick a built-in emoji. Use the color picker to recolor emojis; crowns (and sparkles) can have a flashing shine. Up to 8 badges.</p><div id="teamBadgeList"></div><button id="teamAddBadge" type="button" class="btn-small" onclick="StaffProfiles.addBadge()">+ Add badge</button>
 <label for="team_socials">Social links — paste one HTTPS link per line (platform name optional)</label><textarea id="team_socials" placeholder="YouTube | https://youtube.com/@yourname&#10;TikTok | https://tiktok.com/@yourname"></textarea>
 <label><input id="team_visible" type="checkbox" checked> Show this profile on the site</label>
 <div class="row"><button id="teamSave" type="submit" class="btn-confirm">Save profile</button><button type="button" class="btn-small" onclick="StaffProfiles.stopPreview();document.getElementById('teamEditForm').hidden=true">Cancel</button><button id="teamDelete" type="button" class="btn-small" onclick="StaffProfiles.remove()">Remove profile</button></div>
@@ -1310,7 +1310,7 @@ setTimeout(function(){if(!window.__booted)window.__showFatal('Taking too long to
 </div>
 
 <script src="site-copy.js?v=20261025b"></script>
-<script src="/staff-profiles.js?v=20261207a"></script>
+<script src="/staff-profiles.js?v=20261207b"></script>
 <script src="app.js?v=loader-20261129a"></script>
 <script>
 function toggleNav(){
