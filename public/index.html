@@ -612,7 +612,7 @@ input:focus,textarea:focus,select:focus{border-color:rgba(193,74,84,.78);box-sha
 <link rel="stylesheet" href="/loader-refinement.css?v=20261207b">
 <link rel="stylesheet" href="/polish.css?v=20261129d">
 <link rel="stylesheet" href="/role-glow.css?v=1">
-<link rel="stylesheet" href="/editor-design.css?v=20261208a">
+<link rel="stylesheet" href="/editor-design.css?v=20261208b">
 </head>
 <body class="main-page journey-page portal-refresh calm-page cinema-page"><a class="journey-skip" href="#main">Skip to content</a>
 <script>
@@ -993,6 +993,7 @@ setTimeout(function(){if(!window.__booted)window.__showFatal('Taking too long to
   <div class="journey-footer-links"><a href="#status">Application status</a><button type="button" onclick="openCodeModal()">Staff workspace</button></div><div class="foot" data-dkey="foot">Wigglesworth Applications<br><span class="buildtag" id="buildTag"></span></div>
 
   <div class="panel" id="editor">
+    <div class="ed-topbar">
     <div class="ed-head">
       <div class="ed-titleblock">
         <span class="ed-eyebrow">Wigglesworth / Staff</span>
@@ -1000,11 +1001,14 @@ setTimeout(function(){if(!window.__booted)window.__showFatal('Taking too long to
         <p class="hint" style="margin:4px 0 0">One place for the site, the people, and the pipeline. Changes publish everywhere at once. <span id="dirtyDot">● Unsaved changes</span></p>
       </div>
       <div class="ed-actions">
+        <div class="ed-theme">
+          <button type="button" class="ed-theme-btn" id="edThemeBtn" aria-haspopup="true" aria-expanded="false" aria-label="Change control room theme"><span class="theme-dot" aria-hidden="true"></span><span id="edThemeName">Theme</span><span aria-hidden="true">▾</span></button>
+          <div class="theme-menu" id="edThemeMenu" role="menu" hidden></div>
+        </div>
         <button class="btn-confirm" onclick="saveConfig()">Save changes</button>
         <button class="btn-cancel" onclick="lockEditor()">Lock</button>
       </div>
     </div>
-    <div class="editor-workspace">
     <div class="tabs" aria-label="Staff tools">
       <button data-tab="general" class="active" onclick="switchTab('general',this)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 5h12M2 11h12"/><circle cx="6" cy="5" r="1.8" fill="var(--card)"/><circle cx="10" cy="11" r="1.8" fill="var(--card)"/></svg>General</button>
       <button data-tab="announcements" onclick="switchTab('announcements',this)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5h12v6H2zM4 11.5v2h3v-2M10 3.5h4v2h-4"/></svg>Announcements</button>
@@ -1021,7 +1025,8 @@ setTimeout(function(){if(!window.__booted)window.__showFatal('Taking too long to
       <button data-tab="staffaccounts" id="tabBtnStaffAccounts" style="display:none" onclick="switchTab('staffaccounts',this)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="5" r="2.5"/><path d="M3 13.5c.6-2.8 2.6-4.2 5-4.2s4.4 1.4 5 4.2"/><path d="M12.5 9.5v3M11 11h3"/></svg>Staff accounts</button>
       <button data-tab="staffreview" id="tabBtnStaffReview" style="display:none" onclick="switchTab('staffreview',this)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14V3m0 1h9l-2 3 2 3H3"/><path d="M10 10.5 12 12.5 15 9"/></svg>Staff Review</button>
     </div>
-
+    </div>
+    <div class="editor-workspace">
     <div class="editor-content">
     <div id="tab-general" class="tabpane active" data-title="Overview / site essentials">
       <div class="row"><button class="btn-confirm" id="designToggle" onclick="toggleDesign()">Select &amp; move on page: OFF</button></div>
@@ -1364,7 +1369,7 @@ setTimeout(function(){if(!window.__booted)window.__showFatal('Taking too long to
 
 <script src="site-copy.js?v=20261025b"></script>
 <script src="/staff-profiles.js?v=20261207e"></script>
-<script src="app.js?v=20261208a"></script>
+<script src="app.js?v=20261208b"></script>
 <script>
 function toggleNav(){
   const nav=document.getElementById('topnav');

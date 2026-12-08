@@ -928,7 +928,56 @@ function renderAnnouncePreview(){
     else link.hidden = true;
   }
 }
+const EDITOR_THEMES = [
+  {id:'noir', name:'Noir', swatch:'#c14a54'},
+  {id:'ivory', name:'Ivory', swatch:'#efeae1'},
+  {id:'midnight', name:'Midnight', swatch:'#9fd0f2'},
+  {id:'ember', name:'Ember', swatch:'#e2a35a'},
+  {id:'mono', name:'Mono', swatch:'#dcdcdc'},
+];
+let editorThemeReady = false;
+function applyEditorTheme(id, persist=true){
+  const t = EDITOR_THEMES.find(x=>x.id===id) || EDITOR_THEMES[0];
+  document.body.dataset.editorTheme = t.id;
+  const label = $('edThemeName'); if(label) label.textContent = t.name;
+  const menu = $('edThemeMenu');
+  if(menu) menu.querySelectorAll('button[data-theme]').forEach(b=>b.setAttribute('aria-checked', String(b.dataset.theme===t.id)));
+  if(persist){ try{ localStorage.setItem('ww_editor_theme', t.id); }catch{} }
+}
+function closeThemeMenu(){
+  const menu = $('edThemeMenu'), btn = $('edThemeBtn');
+  if(menu) menu.hidden = true;
+  if(btn) btn.setAttribute('aria-expanded','false');
+}
+function toggleThemeMenu(force){
+  const menu = $('edThemeMenu'), btn = $('edThemeBtn');
+  if(!menu || !btn) return;
+  const open = typeof force === 'boolean' ? force : menu.hidden;
+  menu.hidden = !open;
+  btn.setAttribute('aria-expanded', String(open));
+}
+function initEditorTheme(){
+  if(editorThemeReady) return;
+  editorThemeReady = true;
+  const menu = $('edThemeMenu'), btn = $('edThemeBtn');
+  if(!menu || !btn) return;
+  menu.innerHTML = EDITOR_THEMES.map(t=>
+    `<button type="button" role="menuitemradio" data-theme="${t.id}" aria-checked="false"><span class="swatch" style="background:${t.swatch}"></span>${t.name}</button>`).join('');
+  menu.addEventListener('click', e=>{
+    const b = e.target.closest('button[data-theme]');
+    if(!b) return;
+    applyEditorTheme(b.dataset.theme);
+    closeThemeMenu();
+  });
+  btn.addEventListener('click', e=>{ e.stopPropagation(); toggleThemeMenu(); });
+  document.addEventListener('click', e=>{ if(!e.target.closest('.ed-theme')) closeThemeMenu(); });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeThemeMenu(); });
+  let saved = '';
+  try{ saved = localStorage.getItem('ww_editor_theme') || ''; }catch{}
+  applyEditorTheme(EDITOR_THEMES.some(t=>t.id===saved) ? saved : 'noir', false);
+}
 function showEditor(refetch=true){
+  initEditorTheme();
   applyStaffTabVisibility();
   applyStaffRoleUI();
   if(window.StaffProfiles) window.StaffProfiles.editor();
