@@ -604,7 +604,7 @@ input:focus,textarea:focus,select:focus{border-color:rgba(193,74,84,.78);box-sha
 <script src="/cinema.js?v=campaign-20261113" defer></script>
 <script src="/polish.js?v=20261207a" defer></script>
 <link rel="stylesheet" href="/staff-workspace.css?v=20261113">
-<link rel="stylesheet" href="/staff-profiles.css?v=20261207e">
+<link rel="stylesheet" href="/staff-profiles.css?v=20261208a">
 <link rel="stylesheet" href="/atmosphere.css?v=20261113">
 <link rel="stylesheet" href="/campaign.css?v=world-reel-20261114">
 <link rel="stylesheet" href="/ambient.css?v=20261114">
@@ -812,7 +812,7 @@ setTimeout(function(){if(!window.__booted)window.__showFatal('Taking too long to
 </section>
 <section class="community-spread" id="community" aria-labelledby="communityShowcaseHeading"><div class="community-title"><span class="chapter-index">02 / Community</span><h2 id="communityShowcaseHeading">The world.<br>The characters.<br><em>The people.</em></h2></div><figure><video id="communityGameplay" data-silent-video data-src="/wigglesworth-community.mp4" poster="/wigglesworth-community-poster.png" muted loop playsinline preload="none" aria-label="Community gameplay, silent"></video><figcaption><span>A moment in Wigglesworth</span><button type="button" data-video-control="communityGameplay">Play video</button></figcaption></figure><div class="community-note"><span class="fine-rule"></span><p>A game is only the beginning.<br>It’s the people who make it their own.</p><p>Come for the world. Stay to help shape what it becomes.</p><a href="#roleMenu" data-journey-link>Meet your next role ↗</a></div></section>
 <section id="team" class="team-section" aria-labelledby="teamHeading" hidden>
-<header><span class="chapter-index">The people behind Wigglesworth</span><h2 id="teamHeading">Meet the team.</h2><p>The people helping shape our world, on and off the game.</p></header><div id="teamGrid" class="team-grid"></div></section>
+<header><span class="chapter-index">The people behind Wigglesworth</span><h2 id="teamHeading">Meet the team.</h2><p>The people helping shape our world, on and off the game.</p></header><div class="team-tier-label" id="teamLeadershipLabel" hidden><span class="team-tier-kicker">The people at the top</span><span class="team-tier-name">Leadership</span></div><div class="team-tier-label team-tier-label-team" id="teamTeamLabel" hidden><span class="team-tier-kicker">The people who keep it running</span><span class="team-tier-name">The team</span></div><div id="teamGrid" class="team-grid"></div></section>
 <section id="process" class="portal-section portal-community" aria-labelledby="communityHeading">
 <header class="portal-section-heading" data-generated-copy-ignore>
 <h2 id="communityHeading">
@@ -1117,7 +1117,7 @@ setTimeout(function(){if(!window.__booted)window.__showFatal('Taking too long to
 <label for="team_role">Role / title</label><input id="team_role" maxlength="80">
 <label for="team_bio">Short introduction</label><textarea id="team_bio" maxlength="240"></textarea>
 <label for="team_clipUrl">Funny clip — YouTube link or uploaded video</label><input id="team_clipUrl" oninput="StaffProfiles.stopPreview();document.getElementById('team_clipStart').value=''" type="url" placeholder="https://youtube.com/watch?v=…"><div class="row"><button type="button" class="btn-small" onclick="StaffProfiles.previewClip()">Preview video / pick timestamp</button><button id="teamUseTime" type="button" class="btn-small" disabled onclick="StaffProfiles.useCurrentTime()">Use current time</button></div><div id="teamClipPreview" class="team-clip-preview"></div><label for="team_clipStart">Start time (seconds)</label><input id="team_clipStart" type="number" min="0" max="86400" step="1" placeholder="Start of video"><p class="hint">Scrub in the preview, click Use current time, then Save profile. You can also enter seconds manually.</p><label for="team_clipUpload">Choose a video from your device</label><input id="team_clipUpload" type="file" accept="video/mp4,video/webm" onchange="StaffProfiles.uploadClip(event)"><p class="hint">MP4 or WebM, up to 60 MB. YouTube Shorts and timestamped links work too. Leave the link empty to remove the clip.</p>
-<label for="team_placement">Card placement — choose who gets a podium card</label><select id="team_placement"><option value="team">Team grid</option><option value="left">Podium — left</option><option value="center">Podium — center (largest)</option><option value="right">Podium — right</option></select><p class="hint">One person per podium position. The center is highest; all other staff stay in the team grid.</p>
+<label for="team_placement">Card placement — choose who gets a podium card</label><select id="team_placement"><option value="team">Team grid</option><option value="left">Podium — left</option><option value="center">Podium — center (largest)</option><option value="right">Podium — right</option></select><p class="hint">These three appear together above everyone else as the leadership group. One person per podium position — center is highest. Everyone left on “Team grid” stays in the main team section.</p>
 <label for="team_cardSize">Profile card size</label><select id="team_cardSize"><option value="standard">Standard</option><option value="large">Large — extra space and a bigger photo</option></select>
 <textarea id="team_details" maxlength="3000" hidden></textarea><label><input id="team_featured" type="checkbox"> Highlight this profile with a flowing glow</label><label for="team_glowColor">Glow color</label><input id="team_glowColor" type="color" value="#99d8f5">
 <label for="team_banner">Custom banner HTTPS URL (or upload below)</label><input id="team_banner" oninput="StaffProfiles.bannerPreview()"><label for="team_bannerUpload">Choose banner image</label><input id="team_bannerUpload" type="file" accept="image/png,image/jpeg,image/webp" onchange="StaffProfiles.uploadBanner(event)"><p class="hint">Wide images work best. Uploads are cropped to 3:1.</p><img id="teamBannerPreview" class="team-banner-preview" alt="Banner preview" hidden><button type="button" class="btn-small" onclick="StaffProfiles.clearBanner()">Remove banner</button>
@@ -1368,7 +1368,7 @@ setTimeout(function(){if(!window.__booted)window.__showFatal('Taking too long to
 </div>
 
 <script src="site-copy.js?v=20261025b"></script>
-<script src="/staff-profiles.js?v=20261207e"></script>
+<script src="/staff-profiles.js?v=20261208a"></script>
 <script src="app.js?v=20261208b"></script>
 <script>
 function toggleNav(){

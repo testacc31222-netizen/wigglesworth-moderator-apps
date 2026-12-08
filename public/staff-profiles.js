@@ -99,7 +99,8 @@ window.StaffProfiles = (() => {
     if (!section || !config) return;
     const members = (config.staffProfiles || []).filter(p => p.visible !== false);
     section.hidden = !members.length; grid.replaceChildren();
-    let podium=byId('teamPodium');if(!podium){podium=node('div','','team-podium');podium.id='teamPodium';podium.setAttribute('aria-label','Featured leadership');grid.before(podium);}podium.replaceChildren();
+    const lead=byId('teamLeadershipLabel'), teamLabel=byId('teamTeamLabel');
+    let podium=byId('teamPodium');if(!podium){podium=node('div','','team-podium');podium.id='teamPodium';podium.setAttribute('aria-label','Leadership');(teamLabel||grid).before(podium);}podium.replaceChildren();
     members.forEach(p => {
       const card = node('article', '', 'team-card');
       const accent = /^#[0-9a-f]{6}$/i.test(p.glowColor || '') ? p.glowColor : '#c9a86a';
@@ -153,6 +154,7 @@ window.StaffProfiles = (() => {
       if(['left','center','right'].includes(p.placement)){card.classList.add('team-podium-'+p.placement);podium.append(card);}else grid.append(card);
     });
     podium.hidden=!podium.children.length;grid.hidden=!grid.children.length;
+    if(lead)lead.hidden=!podium.children.length;if(teamLabel)teamLabel.hidden=!grid.children.length;
   }
   function editor() {
     const list = byId('teamEditorList'); if (!list || !config) return;

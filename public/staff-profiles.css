@@ -265,6 +265,30 @@
 .team-podium .team-bio{max-width:36ch}
 .team-podium .team-socials{margin-top:auto}
 
+/* ---------- Group labels: leadership vs. the wider team ---------- */
+.team-tier-label{
+  display:flex;align-items:center;justify-content:center;gap:18px;
+  max-width:1120px;margin:0 auto;color:#eee3cb;
+}
+.team-tier-label[hidden]{display:none}
+.team-tier-label::before,.team-tier-label::after{
+  content:"";height:1px;flex:1;
+  background:linear-gradient(90deg,transparent,rgba(201,168,106,.45),transparent);
+}
+.team-tier-kicker{
+  font:600 10px/1 Manrope,system-ui,sans-serif;letter-spacing:.24em;
+  text-transform:uppercase;white-space:nowrap;color:rgba(201,168,106,.9);
+}
+.team-tier-name{
+  font-family:"Playfair Display",Georgia,serif;font-size:clamp(19px,2.2vw,26px);
+  font-weight:500;letter-spacing:-.02em;white-space:nowrap;
+}
+.team-tier-label+.team-podium{margin-top:18px}
+.team-tier-label-team{margin-top:32px}
+.team-tier-label-team::before,.team-tier-label-team::after{background:linear-gradient(90deg,transparent,rgba(233,226,212,.18),transparent)}
+.team-tier-label-team .team-tier-kicker{color:rgba(233,226,212,.55)}
+.team-tier-label-team+.team-grid{margin-top:20px}
+
 /* ---------- Banner treatment ---------- */
 .team-banner{
   display:block;width:calc(100% + 48px);height:128px;margin:0 -24px 16px;
@@ -390,6 +414,8 @@
   .team-podium .team-avatar-ring{width:108px;height:108px}
   .team-podium-center .team-avatar-ring{width:126px;height:126px}
   .team-podium-center .team-avatar{width:118px;height:118px}
+  .team-tier-label+.team-podium{margin-top:6px}
+  .team-tier-kicker{font-size:9px;letter-spacing:.16em}
 }
 @container (max-width:620px){
   .team-grid{max-width:390px}
@@ -408,6 +434,10 @@
   .team-avatar-ring{width:96px;height:96px;margin-bottom:17px}
   .team-avatar{width:88px;height:88px}
   .team-podium .team-banner,.team-podium-center .team-banner{width:calc(100% + 40px);margin:0 -20px 16px}
+  .team-tier-label{gap:10px}
+  .team-tier-name{font-size:20px}
+  .team-tier-label-team{margin-top:22px}
+  .team-tier-label-team+.team-grid{margin-top:12px}
 }
 @media(prefers-reduced-motion:reduce),(hover:none){
   .team-card{transition:none;transform:none!important}
