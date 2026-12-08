@@ -60,7 +60,7 @@ function dispName(s){ return s.username || s.discord || s.appId || 'Applicant'; 
 function curType(){ return (config.applicationTypes||[]).find(t=>t.id===currentTypeId) || config.applicationTypes[0]; }
 function typeName(id){ const t=(config.applicationTypes||[]).find(x=>x.id===id); return t?t.name:id; }
 function safeHex(v, fallback){ return /^#[0-9a-fA-F]{6}$/.test(v || '') ? v : fallback; }
-const VIDEO_ORDER_IDS = ['game-world','community','team'];
+const VIDEO_ORDER_IDS = ['team','game-world','community'];
 const VIDEO_ORDER_LABELS = {'game-world':'Gameplay highlights video','community':'Community video','team':'Meet the team'};
 let videoOrderDraft = [...VIDEO_ORDER_IDS];
 function normalizeVideoOrder(order){

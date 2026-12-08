@@ -97,7 +97,7 @@ const DEFAULT_CONFIG = {
   editCode: 'MOD123',
   showApproved: true, approvedTitle: 'New team members',
   showBanner: false,
-  videoOrder: ['game-world', 'community', 'team'],
+  videoOrder: ['team', 'game-world', 'community'],
   copy: {},
   about: {
     eyebrow: 'About', titleA: 'Steward the world', titleB: 'we build together.',
@@ -145,7 +145,7 @@ function cleanLayout(l) {
 }
 
 function cleanVideoOrder(v, fallback) {
-  const allowed = ['game-world', 'community', 'team'];
+  const allowed = ['team', 'game-world', 'community'];
   const src = Array.isArray(v) ? v : (Array.isArray(fallback) ? fallback : allowed);
   const out = [];
   for (const id of src) if (allowed.includes(id) && !out.includes(id)) out.push(id);

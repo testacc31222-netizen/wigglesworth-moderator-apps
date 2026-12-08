@@ -427,3 +427,89 @@ body.main-page.cinema-page .eye-intro #applyBtn:focus-visible {
     font-size: 12px;
   }
 }
+
+/* Homepage rearrangement polish: Meet the team now sits first after the
+   hero, followed by the gameplay and community videos in glass frames. */
+body.main-page.cinema-page :is(#game-world, #community, #team) {
+  scroll-margin-top: 72px;
+}
+body.main-page.cinema-page :is(.game-showcase, .community-spread) {
+  border-top: 1px solid rgba(255, 255, 255, .07);
+}
+body.main-page.cinema-page :is(.world-editorial, .community-title) .chapter-index {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+body.main-page.cinema-page :is(.world-editorial, .community-title) .chapter-index::after {
+  content: "";
+  width: 46px;
+  height: 1px;
+  background: linear-gradient(90deg, #c89873, transparent);
+}
+body.main-page.cinema-page :is(.world-editorial h2, .community-title h2) em {
+  font-style: italic;
+  background: linear-gradient(115deg, #ecd3a0, #c89873 55%, #9fd0f2);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+body.main-page.cinema-page .game-showcase .showcase-film {
+  margin: 0 auto;
+  width: min(1160px, calc(100% - 6vw));
+  background: linear-gradient(180deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .018));
+  border: 1px solid rgba(255, 255, 255, .13);
+  border-radius: 26px;
+  padding: 14px 14px 20px;
+  box-shadow: 0 34px 90px rgba(0, 0, 0, .48), inset 0 1px 0 rgba(255, 255, 255, .09);
+}
+body.main-page.cinema-page .game-showcase .showcase-film video {
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, .10);
+  height: min(76svh, 700px);
+}
+body.main-page.cinema-page .game-showcase .showcase-film figcaption {
+  padding: 18px 8px 0;
+}
+body.main-page.cinema-page :is(.showcase-film, .community-spread) figcaption button {
+  border-radius: 999px;
+  background: rgba(10, 17, 28, .55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-color: rgba(255, 255, 255, .28);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .14);
+  transition: border-color .25s ease, background .25s ease, transform .25s ease;
+}
+body.main-page.cinema-page .game-showcase .showcase-film figcaption button {
+  top: 28px;
+  right: 28px;
+}
+body.main-page.cinema-page :is(.showcase-film, .community-spread) figcaption button:hover {
+  border-color: rgba(255, 255, 255, .55);
+  background: rgba(16, 26, 40, .68);
+  transform: translateY(-1px);
+}
+body.main-page.cinema-page .community-spread figure {
+  border-radius: 22px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .015));
+}
+body.main-page.cinema-page .community-spread figcaption {
+  padding: 14px 16px 16px;
+}
+@media (max-width: 760px) {
+  body.main-page.cinema-page .game-showcase .showcase-film {
+    width: calc(100% - 32px);
+    border-radius: 20px;
+    padding: 10px 10px 16px;
+  }
+  body.main-page.cinema-page .game-showcase .showcase-film video {
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+  body.main-page.cinema-page .game-showcase .showcase-film figcaption button {
+    top: 20px;
+    right: 20px;
+  }
+}
