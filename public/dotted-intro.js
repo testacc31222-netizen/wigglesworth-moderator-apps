@@ -1,17 +1,17 @@
-/* Dotted/particle render of the Wigglesworth monkey for the Gilla-style intro.
-   Samples the transparent character PNG and draws dots in the image's own
-   colors (orange/blue gradient preserved, brightness boosted so dark fur
-   still reads). The whole stage (dots + wordmark) drifts gently toward the
-   cursor, like the Gilla monkey in the reference video; at rest it is
-   perfectly centered. Static dot render (seeded jitter), redrawn on resize;
-   only the stage transform animates (pointer parallax). */
+/* Dotted/particle render of the Wigglesworth wiggler for the Gilla-style intro.
+   Samples the dark logo image, treating near-black as outside. Dots keep the
+   image's own orange-left / blue-right rim light and get brighter with
+   luminance, so the silhouette reads as a glowing particle body on black.
+   Static dot render (seeded jitter), redrawn on resize; only the stage
+   transform animates (pointer parallax, like the Gilla reference video). */
 (function () {
   var section = document.querySelector('.gilla-intro');
   var canvas = section && section.querySelector('.gilla-canvas');
   if (!section || !canvas) return;
 
-  var SRC = canvas.getAttribute('data-source') || '/loader-monkey.png';
+  var SRC = canvas.getAttribute('data-source') || '/wigglesworth-wiggler.png';
   var SAMPLE = 240;
+  var THRESH = 16; /* max-channel cutoff: pure black background stays out */
   var sample = null;
 
   function mulberry32(seed) {
@@ -27,7 +27,8 @@
     var off = document.createElement('canvas');
     off.width = SAMPLE; off.height = SAMPLE;
     var octx = off.getContext('2d', { willReadFrequently: true });
-    octx.clearRect(0, 0, SAMPLE, SAMPLE);
+    octx.fillStyle = '#000';
+    octx.fillRect(0, 0, SAMPLE, SAMPLE);
     octx.drawImage(img, 0, 0, SAMPLE, SAMPLE);
     var data;
     try { data = octx.getImageData(0, 0, SAMPLE, SAMPLE).data; }
@@ -38,11 +39,11 @@
     var x0 = SAMPLE, y0 = SAMPLE, x1 = -1, y1 = -1;
     for (var y = 0; y < SAMPLE; y++) {
       for (var x = 0; x < SAMPLE; x++) {
-        var i = y * SAMPLE + x, p = i * 4;
-        var a = data[p + 3];
-        lum[i] = (0.2126 * data[p] + 0.7152 * data[p + 1] + 0.0722 * data[p + 2]) / 255;
-        rgb[i * 3] = data[p]; rgb[i * 3 + 1] = data[p + 1]; rgb[i * 3 + 2] = data[p + 2];
-        if (a > 40) {
+        var i = y * SAMPLE + x, p = i * 4, o = i * 3;
+        var r = data[p], g = data[p + 1], b = data[p + 2];
+        rgb[o] = r; rgb[o + 1] = g; rgb[o + 2] = b;
+        lum[i] = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+        if (Math.max(r, g, b) > THRESH) {
           inside[i] = 1;
           if (x < x0) x0 = x; if (x > x1) x1 = x;
           if (y < y0) y0 = y; if (y > y1) y1 = y;
@@ -65,11 +66,10 @@
     ctx.clearRect(0, 0, W, H);
 
     var bw = sample.x1 - sample.x0 + 1, bh = sample.y1 - sample.y0 + 1;
-    var cell = Math.min((H * 1.12) / bh, (W * 1.6) / bw);
+    var cell = Math.min((H * 1.06) / bh, (W * 1.7) / bw);
     var targetW = cell * bw, targetH = cell * bh;
-    /* Face centre sits ~62% across the source bbox — anchor it to stage centre. */
-    var ox = W * 0.5 - targetW * 0.62;
-    var oy = targetH >= H ? -(targetH - H) * 0.3 : (H - targetH - H * 0.04);
+    var ox = W * 0.5 - targetW * 0.5;
+    var oy = targetH >= H ? -(targetH - H) * 0.32 : (H - targetH - H * 0.03);
     cell = targetW / bw;
     var rnd = mulberry32(42);
 
@@ -77,24 +77,23 @@
       for (var x = sample.x0; x <= sample.x1; x++) {
         var i = y * SAMPLE + x;
         if (!sample.inside[i]) continue;
-        var Lb = Math.sqrt(sample.lum[i]);
-        var r = Math.max(0.6 * dpr, cell * (0.16 + 0.44 * Lb));
-        var cx = ox + (x - sample.x0 + 0.5) * cell + (rnd() - 0.5) * 0.36 * cell;
-        var cy = oy + (y - sample.y0 + 0.5) * cell + (rnd() - 0.5) * 0.36 * cell;
-        /* Keep the image's own colors, boosted with brightness so the
-           orange/blue gradient survives; near-black cells read as dim slate. */
-        var col;
-        if (Lb < 0.08) {
-          col = [40, 58, 84];
-        } else {
-          var gain = 0.55 + 0.85 * Lb, o = i * 3;
-          col = [
-            Math.min(255, Math.round(sample.rgb[o] * gain)),
-            Math.min(255, Math.round(sample.rgb[o + 1] * gain)),
-            Math.min(255, Math.round(sample.rgb[o + 2] * gain))
-          ];
-        }
-        ctx.globalAlpha = Lb < 0.08 ? 0.55 : (0.6 + 0.4 * Lb);
+        var Lb = Math.pow(sample.lum[i], 0.42);
+        var r = Math.max(0.55 * dpr, cell * (0.14 + 0.5 * Lb));
+        var cx = ox + (x - sample.x0 + 0.5) * cell + (rnd() - 0.5) * 0.4 * cell;
+        var cy = oy + (y - sample.y0 + 0.5) * cell + (rnd() - 0.5) * 0.4 * cell;
+        /* Own colours (orange rim left, blue rim right), brightness lifted,
+           blended toward midnight slate in the dark body so it never goes muddy. */
+        var gain = 0.95 + 1.35 * Lb, o = i * 3;
+        var wr = 0.2 + 0.8 * Lb;
+        var cr = Math.min(255, sample.rgb[o] * gain);
+        var cg = Math.min(255, sample.rgb[o + 1] * gain);
+        var cb = Math.min(255, sample.rgb[o + 2] * gain);
+        var col = [
+          Math.round(cr * wr + 26 * (1 - wr)),
+          Math.round(cg * wr + 40 * (1 - wr)),
+          Math.round(cb * wr + 62 * (1 - wr))
+        ];
+        ctx.globalAlpha = 0.68 + 0.32 * Lb;
         ctx.fillStyle = 'rgb(' + col[0] + ',' + col[1] + ',' + col[2] + ')';
         ctx.beginPath();
         ctx.arc(cx, cy, r, 0, Math.PI * 2);
@@ -119,8 +118,8 @@
     resizeTimer = setTimeout(draw, 160);
   }, { passive: true });
 
-  /* Pointer parallax: the stage (dotted monkey + wordmark together) eases
-     a few px toward the cursor and settles back to exact center at rest,
+  /* Pointer parallax: the stage (dotted wiggler + wordmark together) eases a
+     few px toward the cursor and settles back to exact center at rest,
      mirroring the Gilla reference. Fine pointers only; off for reduced motion. */
   var stage = section.querySelector('.gilla-stage');
   var finePointer = window.matchMedia && window.matchMedia('(pointer:fine)').matches;
