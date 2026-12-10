@@ -1,6 +1,7 @@
 /* Gilla-style intro: dotted character on black, handwriting word, scroll chevron.
    Scoped to .gilla-* only — no existing classes touched. */
 .gilla-intro{position:relative;height:100svh;min-height:540px;overflow:hidden;background:#000;color:#e8eef5;isolation:isolate;animation:gilla-in 1.1s ease both}
+.gilla-stage{position:absolute;inset:0;will-change:transform}
 .gilla-fallback{position:absolute;left:50%;bottom:0;height:108%;width:auto;max-width:none;transform:translateX(-66%);transition:opacity .9s ease;z-index:1}
 .gilla-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s ease .15s;z-index:2}
 .gilla-intro.gilla-ready .gilla-canvas{opacity:1}
@@ -18,6 +19,7 @@
 }
 @media(prefers-reduced-motion:reduce){
   .gilla-intro{animation:none}
+  .gilla-stage{transform:none!important}
   .gilla-scroll{animation:none}
   .gilla-canvas,.gilla-fallback{transition:none}
 }
