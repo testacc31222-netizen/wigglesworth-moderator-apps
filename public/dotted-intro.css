@@ -1,0 +1,23 @@
+/* Gilla-style intro: dotted character on black, handwriting word, scroll chevron.
+   Scoped to .gilla-* only — no existing classes touched. */
+.gilla-intro{position:relative;height:100svh;min-height:540px;overflow:hidden;background:#000;color:#e8eef5;isolation:isolate;animation:gilla-in 1.1s ease both}
+.gilla-fallback{position:absolute;left:50%;bottom:0;height:108%;width:auto;max-width:none;transform:translateX(-66%);transition:opacity .9s ease;z-index:1}
+.gilla-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s ease .15s;z-index:2}
+.gilla-intro.gilla-ready .gilla-canvas{opacity:1}
+.gilla-intro.gilla-ready .gilla-fallback{opacity:0}
+.gilla-title{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);width:clamp(280px,56vw,640px);z-index:3;pointer-events:none}
+.gilla-title::before{content:"";position:absolute;inset:-42% -16%;background:radial-gradient(ellipse at center,rgba(0,0,0,.66) 0%,rgba(0,0,0,.34) 55%,transparent 74%);z-index:-1}
+.gilla-word{display:block;width:100%;height:auto;filter:drop-shadow(0 3px 14px rgba(0,0,0,.65))}
+.gilla-scroll{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:4;color:#7fb6e8;line-height:0;filter:drop-shadow(0 1px 6px rgba(0,0,0,.9));animation:gilla-bob 2.6s ease-in-out infinite}
+.gilla-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@keyframes gilla-bob{0%,100%{transform:translate(-50%,0);opacity:.5}50%{transform:translate(-50%,7px);opacity:1}}
+@keyframes gilla-in{from{opacity:0}to{opacity:1}}
+@media(max-width:640px){
+  .gilla-title{top:61%;width:min(80vw,640px)}
+  .gilla-fallback{height:104%}
+}
+@media(prefers-reduced-motion:reduce){
+  .gilla-intro{animation:none}
+  .gilla-scroll{animation:none}
+  .gilla-canvas,.gilla-fallback{transition:none}
+}
