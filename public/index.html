@@ -602,7 +602,7 @@ input:focus,textarea:focus,select:focus{border-color:rgba(193,74,84,.78);box-sha
 <script src="/portal-ui.js?v=20261112" defer></script>
 <link rel="stylesheet" href="/cinema.css?v=20261113b">
 <script src="/cinema.js?v=campaign-20261113" defer></script>
-<script src="/dotted-intro.js?v=20261209d" defer></script>
+<script src="/ww-intro.js?v=20261209e" defer></script>
 <script src="/polish.js?v=20261207a" defer></script>
 <link rel="stylesheet" href="/staff-workspace.css?v=20261113">
 <link rel="stylesheet" href="/staff-profiles.css?v=20261208a">
@@ -614,7 +614,7 @@ input:focus,textarea:focus,select:focus{border-color:rgba(193,74,84,.78);box-sha
 <link rel="stylesheet" href="/polish.css?v=20261129d">
 <link rel="stylesheet" href="/role-glow.css?v=1">
 <link rel="stylesheet" href="/editor-design.css?v=20261208b">
-<link rel="stylesheet" href="/dotted-intro.css?v=20261209d">
+<link rel="stylesheet" href="/ww-intro.css?v=20261209g">
 </head>
 <body class="main-page journey-page portal-refresh calm-page cinema-page"><a class="journey-skip" href="#main">Skip to content</a>
 <script>
@@ -654,6 +654,28 @@ setTimeout(function(){if(!window.__booted)window.__showFatal('Taking too long to
   <div class="load-pct" aria-hidden="true"><span id="loadpct">0</span><small>%</small></div>
   <div class="load-seam" aria-hidden="true"></div>
 </div>
+<section class="ww-intro" id="wwIntro" role="region" aria-label="Wigglesworth introduction">
+  <div class="ww-atmos" aria-hidden="true">
+    <span class="ww-glow ww-glow-copper"></span>
+    <span class="ww-glow ww-glow-ice"></span>
+    <span class="ww-haze"></span>
+    <canvas class="ww-dust"></canvas>
+    <span class="ww-vignette"></span>
+  </div>
+  <div class="ww-stage">
+    <div class="ww-lockup">
+      <p class="ww-title" aria-hidden="true"><span class="ww-letter" style="--i:0">W</span><span class="ww-letter" style="--i:1">I</span><span class="ww-letter" style="--i:2">G</span><span class="ww-letter" style="--i:3">G</span><span class="ww-letter" style="--i:4">L</span><span class="ww-letter" style="--i:5">E</span></p>
+      <div class="ww-sub">
+        <span class="ww-rule" aria-hidden="true"></span>
+        <img class="ww-sig" src="/wigglesworth-handwriting.png" alt="Wigglesworth" width="902" height="198">
+        <p class="ww-caption" aria-hidden="true">A world of our own</p>
+      </div>
+    </div>
+  </div>
+  <button class="ww-skip" id="wwSkip" type="button" autofocus><span>Skip intro</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h8M6.6 2.2 10.4 6l-3.8 3.8"/></svg></button>
+  <p class="ww-sr">Wigglesworth. Introductions are playing. Use the Skip intro button or press Escape to enter the site.</p>
+</section>
+<script>try{if(!sessionStorage.getItem('ww_intro_seen')||/[?&]intro=1/.test(location.search)){document.documentElement.classList.add('ww-intro-lock');setTimeout(function(){document.documentElement.classList.remove('ww-intro-lock')},10000)}}catch(e){}</script>
 <div id="stickerLayer"></div>
 <div class="fog" aria-hidden="true"><span class="f1"></span><span class="f2"></span><span class="f3"></span></div>
 <div id="embers" aria-hidden="true"></div>
@@ -783,15 +805,7 @@ setTimeout(function(){if(!window.__booted)window.__showFatal('Taking too long to
 
 
 
-<section class="gilla-intro" id="intro" aria-label="Wigglesworth">
-<div class="gilla-stage">
-<img class="gilla-fallback" src="/wigglesworth-wiggler.webp" alt="" aria-hidden="true" fetchpriority="high">
-<canvas class="gilla-canvas" data-source="/wigglesworth-wiggler.webp" aria-hidden="true"></canvas>
-<div class="gilla-title"><img class="gilla-word" src="/wigglesworth-handwriting.png" alt="wigglesworth" width="902" height="198"></div>
-</div>
-<span class="gilla-scroll" aria-hidden="true"><svg viewBox="0 0 24 16" width="26" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l8 8 8-8"/></svg></span>
-<p class="gilla-sr">Scroll down to enter Wigglesworth.</p>
-</section>
+
 <section class="eye-journey" id="apply" aria-labelledby="journeyHeading"><span id="discover" class="discover-anchor" aria-hidden="true"></span>
 <div class="eye-stage">
 <img class="eye-character" src="/wigglesworth-character.png" width="1254" height="1254" alt="Wigglesworth character" fetchpriority="high">
@@ -1398,4 +1412,7 @@ document.addEventListener('keydown',function(e){
 </script>
 </body>
 </html>
+
+
+
 
