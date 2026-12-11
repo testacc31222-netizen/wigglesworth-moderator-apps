@@ -81,7 +81,7 @@ body.cinema-page .eye-copy{
 body.cinema-page .eye-intro{
   position:absolute!important;
   left:50%!important;
-  top:63%!important;
+  top:66%!important;
   bottom:auto!important;
   transform:translate(-50%,-50%)!important;
   width:min(94vw,1240px)!important;
@@ -108,8 +108,10 @@ body.cinema-page .hero-sr{
 }
 
 body.cinema-page .hero-wordmark{
+  position:relative;
   display:block;
   width:clamp(300px,68vw,1010px);
+  aspect-ratio:902/198;
   height:auto;
   margin:0 auto;
   mix-blend-mode:screen;
@@ -118,6 +120,20 @@ body.cinema-page .hero-wordmark{
   animation:hero-word-in 1.7s cubic-bezier(.2,.7,.2,1) .45s both,
              hero-glitch 4.8s linear 2.4s infinite;
 }
+/* each letter is a clipped slice of the same wordmark image, dancing on
+   its own delay so a wave ripples through the name */
+body.cinema-page .hw-slice{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  display:block;
+  clip-path:inset(0 var(--r) 0 var(--l));
+  transform-origin:var(--ox) 55%;
+  --amp:-7px;
+  animation:hero-dance 2.4s ease-in-out infinite;
+  animation-delay:calc(var(--i) * -0.22s);
+  will-change:transform;
+}
+body.cinema-page .hw-inf{animation-duration:3.4s}
 
 body.cinema-page .hero-subtitle{
   /* removed from the composition at the owner's request; kept in the DOM */
@@ -273,22 +289,29 @@ body.cinema-page .navbar .nav-inner{
   display:flex!important;
   align-items:center;
   gap:14px!important;
-  max-width:880px;
-  height:56px;
+  max-width:1020px;
+  height:auto;
   margin:0 auto;
-  padding:6px 8px 6px 10px!important;
-  border-radius:999px;
-  /* glass: translucent layer + strong blur/saturation + top highlight */
-  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03)),rgba(10,16,26,.46)!important;
-  border:1px solid rgba(255,255,255,.15)!important;
-  box-shadow:0 12px 34px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.13),inset 0 -1px 0 rgba(255,255,255,.03);
-  -webkit-backdrop-filter:blur(20px) saturate(1.6);
-  backdrop-filter:blur(20px) saturate(1.6);
+  padding:0!important;
+  /* no single bar: the nav is separate floating glass islands (avatar /
+     links / actions) so it does not read as one Gilla-style pill */
+  background:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
 }
 
 body.cinema-page .brand{
   flex:0 0 auto;
-  margin:0 auto 0 0!important;
+  margin:0!important;
+  padding:5px!important;
+  border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03)),rgba(10,16,26,.48);
+  border:1px solid rgba(255,255,255,.15);
+  box-shadow:0 10px 28px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.13);
+  -webkit-backdrop-filter:blur(20px) saturate(1.6);
+  backdrop-filter:blur(20px) saturate(1.6);
   gap:0!important;
   font-size:0!important;
   color:transparent!important;
@@ -299,11 +322,9 @@ body.cinema-page .brand .calm-monogram{
   width:38px;height:38px;
   border-radius:50%;
   overflow:hidden;
-  background:rgba(255,255,255,.07);
-  border:1px solid rgba(255,255,255,.18);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 12px rgba(100,170,255,.14);
-  -webkit-backdrop-filter:blur(10px) saturate(1.4);
-  backdrop-filter:blur(10px) saturate(1.4);
+  background:transparent;
+  border:0;
+  box-shadow:none;
   font-size:0;
 }
 body.cinema-page .brand-avatar{
@@ -319,14 +340,18 @@ body.cinema-page .nav-links{
   flex:0 1 auto;
   align-items:center;
   justify-content:center;
-  gap:1px;
-  margin:0!important;
-  padding:0!important;
-  background:none!important;
-  border:0!important;
-  box-shadow:none!important;
+  gap:2px;
+  margin:0 auto!important;
+  padding:5px!important;
+  border-radius:999px!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03)),rgba(10,16,26,.46)!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  box-shadow:0 12px 34px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.12)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(1.6)!important;
+  backdrop-filter:blur(20px) saturate(1.6)!important;
 }
 body.cinema-page .nav-links a{
+  position:relative;
   display:inline-flex!important;
   align-items:center;
   height:38px;
@@ -342,24 +367,42 @@ body.cinema-page .nav-links a{
   text-decoration:none;
   white-space:nowrap;
   border:1px solid transparent;
-  -webkit-backdrop-filter:blur(8px);
-  backdrop-filter:blur(8px);
-  transition:background .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease;
+  transition:background .2s ease,color .2s ease,border-color .2s ease;
 }
+/* Wigglesworth copper underline on hover, copper dot for the current page
+   (instead of a filled pill like the reference site) */
+body.cinema-page .nav-links a::before{
+  content:"";display:block!important;position:absolute;left:14px;right:14px;bottom:7px;height:1px;
+  background:rgba(212,155,112,.9);
+  transform:scaleX(0);transform-origin:left center;
+  transition:transform .25s ease;
+}
+body.cinema-page .nav-links a:hover::before,
+body.cinema-page .nav-links a:focus-visible::before{transform:scaleX(1)}
+body.cinema-page .nav-links a:focus-visible{outline:2px solid rgba(185,222,245,.85);outline-offset:2px}
 body.cinema-page .nav-links a:hover,
 body.cinema-page .nav-links a:focus-visible{
-  background:rgba(255,255,255,.10);
-  border-color:rgba(255,255,255,.13);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
+  background:rgba(255,255,255,.07);
+  border-color:rgba(255,255,255,.10);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10);
   color:#fff!important;
 }
 body.cinema-page .nav-links a[aria-current="location"],
 body.cinema-page .nav-links a.active,
 body.cinema-page .nav-links a[aria-current="page"]{
   color:#fff!important;
-  background:rgba(255,255,255,.12)!important;
-  border-color:rgba(255,255,255,.16)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.14)!important;
+  font-weight:750;
+  background:transparent!important;
+  border-color:transparent!important;
+  /* copper underline painted on the link itself (reliable indicator);
+     the ::after dot below is a second cue where it isn't buried */
+  box-shadow:inset 0 -2px 0 #d49b70!important;
+}
+body.cinema-page .nav-links a[aria-current="location"]::after,
+body.cinema-page .nav-links a.active::after,
+body.cinema-page .nav-links a[aria-current="page"]::after{
+  content:"";display:block!important;position:absolute;z-index:2;left:50%;bottom:4px;width:5px;height:5px;margin-left:-2.5px;
+  border-radius:50%;background:#d49b70;box-shadow:0 0 8px rgba(212,155,112,.85);
 }
 body.cinema-page .nav-links .j-icon{display:none!important}
 body.cinema-page .journey-ornament{display:none!important}
@@ -368,10 +411,10 @@ body.cinema-page .journey-utilities{
   display:flex!important;
   align-items:center;
   gap:0;
-  margin:0;
-  padding:0;
-  background:none!important;
+  margin:0 2px 0 8px;
+  padding:0 0 0 10px;
   border:0!important;
+  border-left:1px solid rgba(255,255,255,.12)!important;
 }
 body.cinema-page .journey-utilities a{display:none!important}
 body.cinema-page .journey-utilities button{
@@ -395,7 +438,7 @@ body.cinema-page .nav-actions{
   flex:0 0 auto;
   position:static!important;
   right:auto!important;
-  margin-left:auto!important;
+  margin-left:0!important;
   padding-right:2px;
   gap:8px!important;
   display:flex;
@@ -408,10 +451,10 @@ body.cinema-page .cinema-play-nav{
   height:38px!important;
   padding:0 20px!important;
   border-radius:999px!important;
-  border:1px solid rgba(170,214,255,.45)!important;
-  /* translucent blue glass instead of the flat solid gradient */
-  background:linear-gradient(180deg,rgba(96,164,255,.52),rgba(30,94,232,.40))!important;
-  color:#fff!important;
+  border:1px solid rgba(255,255,255,.65)!important;
+  /* ivory glass — deliberately not the reference site's blue pill */
+  background:linear-gradient(180deg,rgba(250,244,232,.97),rgba(219,208,188,.94))!important;
+  color:#141b28!important;
   font-family:var(--font-sans,"Manrope",sans-serif);
   font-size:11.5px;
   font-weight:750;
@@ -419,12 +462,13 @@ body.cinema-page .cinema-play-nav{
   text-transform:none;
   text-decoration:none;
   white-space:nowrap;
-  box-shadow:0 8px 24px rgba(20,89,232,.32),inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(255,255,255,.06);
-  -webkit-backdrop-filter:blur(12px) saturate(1.5);
-  backdrop-filter:blur(12px) saturate(1.5);
+  box-shadow:0 10px 26px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.9);
+  -webkit-backdrop-filter:blur(12px) saturate(1.3);
+  backdrop-filter:blur(12px) saturate(1.3);
   transition:filter .2s ease,transform .2s ease,background .2s ease;
 }
-body.cinema-page .cinema-play-nav:hover{filter:brightness(1.14);transform:translateY(-1px);background:linear-gradient(180deg,rgba(110,176,255,.62),rgba(38,104,240,.48))!important}
+body.cinema-page .cinema-play-nav:hover{filter:brightness(1.04);transform:translateY(-1px);background:linear-gradient(180deg,#ffffff,rgba(232,222,202,.96))!important}
+body.cinema-page .cinema-play-nav:focus-visible{outline:2px solid rgba(185,222,245,.9);outline-offset:2px}
 body.cinema-page .journey-signin{
   display:inline-flex!important;
   align-items:center;
@@ -434,9 +478,9 @@ body.cinema-page .journey-signin{
   min-width:38px!important;
   padding:0!important;
   border-radius:50%!important;
-  background:rgba(255,255,255,.08)!important;
-  border:1px solid rgba(255,255,255,.16)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 4px 14px rgba(0,0,0,.35);
+  background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.05)),rgba(10,16,26,.48)!important;
+  border:1px solid rgba(255,255,255,.17)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 22px rgba(0,0,0,.40);
   -webkit-backdrop-filter:blur(10px) saturate(1.4);
   backdrop-filter:blur(10px) saturate(1.4);
   color:rgba(224,236,249,.82)!important;
@@ -521,7 +565,9 @@ body.cinema-page{padding-bottom:0!important}
     text-align:left;
   }
   body.cinema-page .navbar.nav-open .journey-utilities a{color:rgba(224,236,249,.78)!important}
-  body.cinema-page .navbar .nav-inner{gap:8px}
+  body.cinema-page .navbar.nav-open .nav-links a::before,
+  body.cinema-page .navbar.nav-open .nav-links a::after{display:none!important}
+  body.cinema-page .navbar .nav-inner{gap:8px;height:auto;padding:0!important}
   body.cinema-page .brand{position:static!important;left:auto!important;transform:none!important;margin:0 auto 0 0!important;order:0}
   body.cinema-page .nav-actions{order:2}
   body.cinema-page .nav-toggle{order:3;flex:0 0 auto!important}
@@ -571,10 +617,11 @@ body.main-page.cinema-page #announceBar.announce .announce-link{flex:none!import
 /* ---------- responsive type / composition --------------------------------- */
 @media (max-width:760px){
   body.cinema-page .eye-intro{
-    top:61%!important;
+    top:64%!important;
     width:94vw!important;
   }
   body.cinema-page .hero-wordmark{width:min(94vw,560px)}
+  body.cinema-page .hw-slice{--amp:-4px}
   body.cinema-page .hero-subtitle{
     font-size:8.6px;
     letter-spacing:.3em;
@@ -596,7 +643,7 @@ body.main-page.cinema-page #announceBar.announce .announce-link{flex:none!import
     letter-spacing:.16em;
   }
   body.cinema-page .navbar{padding:10px 10px 0!important}
-  body.cinema-page .navbar .nav-inner{height:52px;padding:5px 6px 5px 7px!important}
+  body.cinema-page .navbar .nav-inner{height:auto;padding:0!important}
   body.cinema-page .brand .calm-monogram{width:34px;height:34px}
   body.cinema-page .cinema-play-nav{height:34px!important;padding:0 13px!important;font-size:10.5px}
   body.cinema-page .journey-signin{width:34px;height:34px;flex-basis:34px!important;min-width:34px!important}
@@ -612,7 +659,7 @@ body.main-page.cinema-page #announceBar.announce .announce-link{flex:none!import
 }
 
 @media (max-height:560px){
-  body.cinema-page .eye-intro{top:60%!important}
+  body.cinema-page .eye-intro{top:62%!important}
   body.cinema-page .hero-wordmark{width:min(66vw,700px)}
   body.cinema-page .hero-subtitle{margin-top:10px}
   body.cinema-page .eye-intro-actions{margin-top:12px}
@@ -641,6 +688,11 @@ body.main-page.cinema-page #announceBar.announce .announce-link{flex:none!import
   93%{transform:translate(-3px,1px) skewX(1.5deg);opacity:.68}
   94%{transform:none;opacity:1}
 }
+@keyframes hero-dance{
+  0%,100%{transform:translateY(0) rotate(0deg)}
+  35%{transform:translateY(var(--amp,-7px)) rotate(var(--rot,-1.2deg))}
+  65%{transform:translateY(2px) rotate(calc(var(--rot,-1.2deg) * -0.6))}
+}
 @keyframes hero-rise{
   0%{opacity:0;transform:translateY(10px)}
   100%{opacity:1;transform:none}
@@ -660,6 +712,7 @@ body.main-page.cinema-page #announceBar.announce .announce-link{flex:none!import
 /* ---------- accessibility ------------------------------------------------- */
 @media (prefers-reduced-motion:reduce){
   body.cinema-page .hero-wordmark{animation:none;opacity:1;transform:none}
+  body.cinema-page .hw-slice{animation:none;transform:none}
   body.cinema-page .hero-subtitle,
   body.cinema-page .eye-intro-actions{animation:none;opacity:1;transform:none}
   body.cinema-page .hero-grain{animation:none}
