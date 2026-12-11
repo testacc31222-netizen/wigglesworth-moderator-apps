@@ -5,11 +5,8 @@
    The photo stays hidden until the first particle frame is painted (no flash
    of the plain image); it is only shown again if sampling fails/times out.
    The dots follow the pointer immediately: the follow point tracks the
-   mouse with no lag, nearby dots (within PRADIUS) swell inside a visible
-   soft circle and are gently nudged toward the cursor, and the whole
-   cloud turns toward the mouse in pseudo-3D (per-dot depth, yaw/pitch,
-   perspective) like the reference point cloud. No scattering, no glow
-   spam — just the one reference circle.
+   mouse with no lag, and nearby dots (within PRADIUS) are gently nudged
+   a few pixels toward it (no scattering, no glow).
    ========================================================================== */
 (function () {
   var stage = document.querySelector('body.cinema-page .eye-stage');
@@ -23,8 +20,7 @@
 
   var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var W = 0, H = 0, dpr = 1;
-  var NX = null, NY = null, SZ = null, BS = null, GROUP = null;
-  var DEST = 0, CX = 0, CY = 0;
+  var SX = null, SY = null, BS = null, GROUP = null;
   var COLORS = [];
   var count = 0, frame = 0, raf = 0, last = 0, started = false;
   var visible = true, dead = false;
@@ -92,18 +88,9 @@
 
         var warm = r > b * 1.12 && r > 58;
         var band = luma > 168 ? 3 : luma > 92 ? 2 : luma > 38 ? 1 : 0;
-        /* pseudo-depth: an ellipse over the figure gives the point cloud a
-           front (face/chest, nz near 1) and a back (silhouette edges, nz
-           slightly negative), which the painter turns/perspectives like a
-           real 3D point cloud, as in the reference */
-        var nnx = x / nw, nny = y / nh;
-        var ex = (nnx - 0.5) / 0.36, ey = (nny - 0.42) / 0.48;
-        var e2 = ex * ex + ey * ey;
-        var nz = e2 < 1 ? Math.sqrt(1 - e2) : -0.3 * Math.min(1, Math.sqrt(e2) - 1);
         raw.push({
-          nx: nnx,
-          ny: nny,
-          nz: nz,
+          nx: x / nw,
+          ny: y / nh,
           r: r, g: g, b: b,
           bucket: (warm ? 4 : 0) + band,
           size: 0.82 + Math.random() * 1.28
@@ -155,17 +142,16 @@
     raw.sort(function (a, b) { return a.bucket - b.bucket; });
 
     count = raw.length;
-    NX = new Float32Array(count);
-    NY = new Float32Array(count);
-    SZ = new Float32Array(count);
+    SX = new Float32Array(count);
+    SY = new Float32Array(count);
     BS = new Float32Array(count);
     GROUP = new Uint8Array(count);
     for (var m = 0; m < count; m++) {
       GROUP[m] = raw[m].bucket;
       BS[m] = raw[m].size;
-      NX[m] = raw[m].nx;
-      NY[m] = raw[m].ny;
-      SZ[m] = raw[m].nz;
+      /* normalized coords kept on a parallel plain array for resize remaps */
+      raw[m]._nx = raw[m].nx;
+      raw[m]._ny = raw[m].ny;
     }
     img.__points = raw;
     return true;
@@ -187,11 +173,14 @@
     var pts = img.__points;
     if (!pts) return;
 
-    /* screen mapping is applied per frame in paint() (it rotates/projects
-       the normalized cloud in 3D), so layout only records dest/centre */
-    DEST = Math.min(H * 1.09, W * 1.45);
-    CX = W / 2;
-    CY = H * 0.46;
+    var dest = Math.min(H * 1.09, W * 1.45);
+    var cx = W / 2;
+    var cy = H * 0.46;
+
+    for (var i = 0; i < pts.length; i++) {
+      SX[i] = cx + (pts[i]._nx - 0.5) * dest;
+      SY[i] = cy + (pts[i]._ny - 0.5) * dest;
+    }
   }
 
   /* ---------- painting ----------------------------------------------------- */
@@ -207,40 +196,25 @@
     } else {
       fStr = 0;
     }
-    /* The cloud turns toward the cursor in 3D, immediately: yaw/pitch from
-       the mouse's offset from centre, projected with perspective so front
-       dots (face/chest) swing further and read larger than the edges —
-       the depth feel of the reference point cloud. Fades back to front
-       when the mouse leaves. */
-    var gx = 0, gy = 0, cosY = 1, sinY = 0, cosX = 1, sinX = 0;
+    /* The whole cloud follows the mouse's direction from screen centre
+       immediately — an offset plus a tiny turn toward the cursor, like
+       the reference model shifting as you move around it. Fades out
+       smoothly when the mouse leaves. */
+    var gx = 0, gy = 0, cosr = 1, sinr = 0;
     if (fStr > 0.01 && fx > -9000) {
       var nx = Math.max(-1, Math.min(1, (fx - W * 0.5) / Math.max(1, W * 0.5)));
       var ny = Math.max(-1, Math.min(1, (fy - H * 0.5) / Math.max(1, H * 0.5)));
       gx = nx * Math.min(26, W * 0.028) * fStr;
       gy = ny * Math.min(16, H * 0.022) * fStr;
-      var angY = nx * 0.38 * fStr;
-      var angX = -ny * 0.2 * fStr;
-      cosY = Math.cos(angY); sinY = Math.sin(angY);
-      cosX = Math.cos(angX); sinX = Math.sin(angX);
+      var rot = nx * 0.022 * fStr;
+      cosr = Math.cos(rot);
+      sinr = Math.sin(rot);
     }
+    var ccx = W * 0.5, ccy = H * 0.46;
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     ctx.globalCompositeOperation = 'lighter';
-
-    /* the big circle from the reference: a soft disc of light around the
-       cursor (dots inside additionally swell, below). Drawn under the
-       dots; the crisp ring is stroked over them at the end */
-    if (fStr > 0.01 && fx > -9000) {
-      var disc = ctx.createRadialGradient(fx + gx, fy + gy, 0, fx + gx, fy + gy, PRADIUS);
-      disc.addColorStop(0, 'rgba(170,212,248,' + (0.13 * fStr).toFixed(3) + ')');
-      disc.addColorStop(0.7, 'rgba(140,190,235,' + (0.05 * fStr).toFixed(3) + ')');
-      disc.addColorStop(1, 'rgba(140,190,235,0)');
-      ctx.fillStyle = disc;
-      ctx.beginPath();
-      ctx.arc(fx + gx, fy + gy, PRADIUS, 0, 6.2832);
-      ctx.fill();
-    }
 
     var current = -1;
     for (var i = 0; i < count; i++) {
@@ -256,21 +230,10 @@
       var size = BS[i] * (0.74 + 0.78 * tw);
       var jx = JX[(i + frame * 5) & 63] * JITTER;
       var jy = JY[(i * 3 + frame * 7) & 63] * JITTER;
+      var x = SX[i] + jx;
+      var y = SY[i] + jy;
 
-      /* project the normalized point through the 3D turn: rotate around
-         Y then X, then perspective-divide (front dots loom larger) */
-      var lx = NX[i] - 0.5, ly = NY[i] - 0.5, lz = SZ[i] * 0.34;
-      var rx1 = lx * cosY + lz * sinY;
-      var rz1 = -lx * sinY + lz * cosY;
-      var ry2 = ly * cosX - rz1 * sinX;
-      var rz2 = ly * sinX + rz1 * cosX;
-      var persp = reduce ? 1 : 2.2 / (2.2 - rz2);
-      var x = CX + rx1 * persp * DEST + jx;
-      var y = CY + ry2 * persp * DEST + jy;
-      size *= persp;
-
-      /* dots near the followed point are drawn gently toward it, and
-         swell inside the circle so the disc reads in the dots too */
+      /* dots near the followed point are drawn gently toward it */
       if (fStr > 0.01 && fx > -9000) {
         var dx = fx - x, dy = fy - y;
         var d2 = dx * dx + dy * dy;
@@ -280,21 +243,16 @@
           var pull = fall * fall * 9 * fStr;
           x += (dx / dist) * pull;
           y += (dy / dist) * pull;
-          size *= 1 + fall * fall * 0.85 * fStr;
         }
       }
 
-      ctx.fillRect(x + gx, y + gy, size, size);
-    }
+      if (sinr !== 0) {
+        var rx = x - ccx, ry = y - ccy;
+        x = ccx + rx * cosr - ry * sinr;
+        y = ccy + rx * sinr + ry * cosr;
+      }
 
-    /* crisp edge of the circle, over the dots */
-    if (fStr > 0.01 && fx > -9000) {
-      ctx.globalCompositeOperation = 'source-over';
-      ctx.strokeStyle = 'rgba(205,232,252,' + (0.38 * fStr).toFixed(3) + ')';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.arc(fx + gx, fy + gy, PRADIUS, 0, 6.2832);
-      ctx.stroke();
+      ctx.fillRect(x + gx, y + gy, size, size);
     }
 
     ctx.globalCompositeOperation = 'source-over';
