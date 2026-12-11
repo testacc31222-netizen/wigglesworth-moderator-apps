@@ -189,21 +189,30 @@
        trailing movement) and fade influence in/out gradually */
     if (!reduce && pointerOn) {
       if (fx < -9000) { fx = px; fy = py; }
-      fx += (px - fx) * 0.045;
-      fy += (py - fy) * 0.045;
-      fStr = Math.min(1, fStr + 0.015);
+      fx += (px - fx) * 0.055;
+      fy += (py - fy) * 0.055;
+      fStr = Math.min(1, fStr + 0.025);
     } else if (fStr > 0.002) {
       fStr *= 0.94;
       if (fStr <= 0.002) fStr = 0;
     } else {
       fStr = 0;
     }
-    /* whole-cloud drift toward the followed point is only a couple of px */
-    var gx = 0, gy = 0;
+    /* The whole cloud slowly follows the mouse's direction from screen
+       centre — a lagged offset plus a tiny turn toward the cursor, like
+       the reference model shifting as you move around it. Fades out
+       smoothly when the mouse leaves. */
+    var gx = 0, gy = 0, cosr = 1, sinr = 0;
     if (fStr > 0.01 && fx > -9000) {
-      gx = Math.max(-3, Math.min(3, (fx - W * 0.5) * 0.006 * fStr));
-      gy = Math.max(-3, Math.min(3, (fy - H * 0.5) * 0.006 * fStr));
+      var nx = Math.max(-1, Math.min(1, (fx - W * 0.5) / Math.max(1, W * 0.5)));
+      var ny = Math.max(-1, Math.min(1, (fy - H * 0.5) / Math.max(1, H * 0.5)));
+      gx = nx * Math.min(26, W * 0.028) * fStr;
+      gy = ny * Math.min(16, H * 0.022) * fStr;
+      var rot = nx * 0.022 * fStr;
+      cosr = Math.cos(rot);
+      sinr = Math.sin(rot);
     }
+    var ccx = W * 0.5, ccy = H * 0.46;
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
@@ -237,6 +246,12 @@
           x += (dx / dist) * pull;
           y += (dy / dist) * pull;
         }
+      }
+
+      if (sinr !== 0) {
+        var rx = x - ccx, ry = y - ccy;
+        x = ccx + rx * cosr - ry * sinr;
+        y = ccy + rx * sinr + ry * cosr;
       }
 
       ctx.fillRect(x + gx, y + gy, size, size);
