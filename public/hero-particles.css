@@ -31,19 +31,26 @@ body.cinema-page .eye-character{
   max-width:none!important;
   transform:translate(-50%,-50%)!important;
   object-fit:contain;
-  opacity:1;
-  transition:opacity .9s ease;
+  /* hidden by default: the photo must never flash before the particles
+     have sampled it. JS adds .is-particles instead; .no-particles (error /
+     timeout / no-canvas) brings the photo back as the fallback. */
+  opacity:0;
+  transition:opacity .6s ease;
   will-change:opacity;
 }
 body.cinema-page .eye-stage.is-particles .eye-character{opacity:0}
+body.cinema-page .eye-stage.no-particles .eye-character{opacity:1}
 
 body.cinema-page .hero-particles{
   position:absolute;inset:0;z-index:2;
   width:100%;height:100%;
   display:block;pointer-events:none;
-  opacity:0;transition:opacity 1.1s ease;
+  opacity:0;transition:opacity .45s ease;
 }
 body.cinema-page .eye-stage.is-particles .hero-particles{opacity:1}
+body.cinema-page .eye-stage.no-particles .hero-particles{opacity:0}
+body.cinema-page .eye-stage.is-particles.no-particles .eye-character{opacity:0}
+body.cinema-page .eye-stage.is-particles.no-particles .hero-particles{opacity:1}
 
 body.cinema-page .hero-vignette{
   position:absolute;inset:0;z-index:4;pointer-events:none;
@@ -74,7 +81,7 @@ body.cinema-page .eye-copy{
 body.cinema-page .eye-intro{
   position:absolute!important;
   left:50%!important;
-  top:59%!important;
+  top:63%!important;
   bottom:auto!important;
   transform:translate(-50%,-50%)!important;
   width:min(94vw,1240px)!important;
@@ -87,7 +94,7 @@ body.cinema-page .eye-intro{
   isolation:isolate;
 }
 body.cinema-page .eye-intro::before{
-  content:"";position:absolute;left:50%;top:46%;z-index:-1;
+  content:"";position:absolute;left:50%;top:50%;z-index:-1;
   width:min(1080px,98vw);height:clamp(230px,44vh,430px);
   transform:translate(-50%,-50%);
   background:radial-gradient(closest-side,rgba(0,4,10,.52),rgba(0,4,10,.28) 52%,transparent 78%);
@@ -108,10 +115,13 @@ body.cinema-page .hero-wordmark{
   mix-blend-mode:screen;
   filter:url(#heroGrain) drop-shadow(0 14px 30px rgba(0,0,0,.72));
   opacity:0;
-  animation:hero-word-in 1.7s cubic-bezier(.2,.7,.2,1) .45s both;
+  animation:hero-word-in 1.7s cubic-bezier(.2,.7,.2,1) .45s both,
+             hero-glitch 4.8s linear 2.4s infinite;
 }
 
 body.cinema-page .hero-subtitle{
+  /* removed from the composition at the owner's request; kept in the DOM */
+  display:none!important;
   margin:clamp(16px,2.6vh,30px) 0 0;
   padding-left:.38em;
   font-family:var(--font-sans,"Manrope",system-ui,sans-serif);
@@ -128,7 +138,9 @@ body.cinema-page .hero-subtitle{
 
 /* ---------- calls to action ----------------------------------------------- */
 body.cinema-page .eye-intro-actions{
-  display:flex!important;
+  /* Get it on Meta Quest + Join the team removed from the hero composition;
+     the anchors (incl. #applyBtn) stay in the DOM for app.js config / links */
+  display:none!important;
   align-items:center;
   justify-content:center;
   gap:clamp(18px,2.6vw,32px);
@@ -266,11 +278,12 @@ body.cinema-page .navbar .nav-inner{
   margin:0 auto;
   padding:6px 8px 6px 10px!important;
   border-radius:999px;
-  background:rgba(8,13,22,.62)!important;
-  border:1px solid rgba(152,183,218,.17)!important;
-  box-shadow:0 14px 34px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06);
-  -webkit-backdrop-filter:blur(16px) saturate(1.15);
-  backdrop-filter:blur(16px) saturate(1.15);
+  /* glass: translucent layer + strong blur/saturation + top highlight */
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03)),rgba(10,16,26,.46)!important;
+  border:1px solid rgba(255,255,255,.15)!important;
+  box-shadow:0 12px 34px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.13),inset 0 -1px 0 rgba(255,255,255,.03);
+  -webkit-backdrop-filter:blur(20px) saturate(1.6);
+  backdrop-filter:blur(20px) saturate(1.6);
 }
 
 body.cinema-page .brand{
@@ -286,9 +299,11 @@ body.cinema-page .brand .calm-monogram{
   width:38px;height:38px;
   border-radius:50%;
   overflow:hidden;
-  background:#0a1420;
-  border:1px solid rgba(158,196,232,.26);
-  box-shadow:inset 0 0 12px rgba(100,170,255,.18);
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 12px rgba(100,170,255,.14);
+  -webkit-backdrop-filter:blur(10px) saturate(1.4);
+  backdrop-filter:blur(10px) saturate(1.4);
   font-size:0;
 }
 body.cinema-page .brand-avatar{
@@ -326,19 +341,25 @@ body.cinema-page .nav-links a{
   text-transform:none!important;
   text-decoration:none;
   white-space:nowrap;
-  transition:background .2s ease,color .2s ease;
+  border:1px solid transparent;
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+  transition:background .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease;
 }
 body.cinema-page .nav-links a:hover,
 body.cinema-page .nav-links a:focus-visible{
-  background:rgba(255,255,255,.075);
+  background:rgba(255,255,255,.10);
+  border-color:rgba(255,255,255,.13);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
   color:#fff!important;
 }
 body.cinema-page .nav-links a[aria-current="location"],
 body.cinema-page .nav-links a.active,
 body.cinema-page .nav-links a[aria-current="page"]{
   color:#fff!important;
-  background:none!important;
-  box-shadow:none!important;
+  background:rgba(255,255,255,.12)!important;
+  border-color:rgba(255,255,255,.16)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14)!important;
 }
 body.cinema-page .nav-links .j-icon{display:none!important}
 body.cinema-page .journey-ornament{display:none!important}
@@ -368,7 +389,7 @@ body.cinema-page .journey-utilities button{
   cursor:pointer;
   white-space:nowrap;
 }
-body.cinema-page .journey-utilities button:hover{background:rgba(255,255,255,.075);color:#fff!important}
+body.cinema-page .journey-utilities button:hover{background:rgba(255,255,255,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);color:#fff!important}
 
 body.cinema-page .nav-actions{
   flex:0 0 auto;
@@ -387,8 +408,9 @@ body.cinema-page .cinema-play-nav{
   height:38px!important;
   padding:0 20px!important;
   border-radius:999px!important;
-  border:1px solid rgba(180,215,255,.36)!important;
-  background:linear-gradient(180deg,#3f8cff 0%,#1459e8 100%)!important;
+  border:1px solid rgba(170,214,255,.45)!important;
+  /* translucent blue glass instead of the flat solid gradient */
+  background:linear-gradient(180deg,rgba(96,164,255,.52),rgba(30,94,232,.40))!important;
   color:#fff!important;
   font-family:var(--font-sans,"Manrope",sans-serif);
   font-size:11.5px;
@@ -397,10 +419,12 @@ body.cinema-page .cinema-play-nav{
   text-transform:none;
   text-decoration:none;
   white-space:nowrap;
-  box-shadow:0 5px 18px rgba(20,89,232,.42),inset 0 1px 0 rgba(255,255,255,.26);
-  transition:filter .2s ease,transform .2s ease;
+  box-shadow:0 8px 24px rgba(20,89,232,.32),inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(255,255,255,.06);
+  -webkit-backdrop-filter:blur(12px) saturate(1.5);
+  backdrop-filter:blur(12px) saturate(1.5);
+  transition:filter .2s ease,transform .2s ease,background .2s ease;
 }
-body.cinema-page .cinema-play-nav:hover{filter:brightness(1.08);transform:translateY(-1px)}
+body.cinema-page .cinema-play-nav:hover{filter:brightness(1.14);transform:translateY(-1px);background:linear-gradient(180deg,rgba(110,176,255,.62),rgba(38,104,240,.48))!important}
 body.cinema-page .journey-signin{
   display:inline-flex!important;
   align-items:center;
@@ -410,11 +434,14 @@ body.cinema-page .journey-signin{
   min-width:38px!important;
   padding:0!important;
   border-radius:50%!important;
-  background:rgba(255,255,255,.055)!important;
-  border:1px solid rgba(158,196,232,.2)!important;
+  background:rgba(255,255,255,.08)!important;
+  border:1px solid rgba(255,255,255,.16)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 4px 14px rgba(0,0,0,.35);
+  -webkit-backdrop-filter:blur(10px) saturate(1.4);
+  backdrop-filter:blur(10px) saturate(1.4);
   color:rgba(224,236,249,.82)!important;
 }
-body.cinema-page .journey-signin:hover{background:rgba(255,255,255,.11)!important}
+body.cinema-page .journey-signin:hover{background:rgba(255,255,255,.15)!important}
 body.cinema-page .journey-signin span{display:none!important}
 body.cinema-page .journey-signin .j-icon{width:17px;height:17px;display:block}
 body.cinema-page .nav-toggle{
@@ -425,8 +452,11 @@ body.cinema-page .nav-toggle{
   width:38px;height:38px;
   padding:0;
   border-radius:50%;
-  background:rgba(255,255,255,.055)!important;
-  border:1px solid rgba(158,196,232,.2)!important;
+  background:rgba(255,255,255,.08)!important;
+  border:1px solid rgba(255,255,255,.16)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13);
+  -webkit-backdrop-filter:blur(10px) saturate(1.4);
+  backdrop-filter:blur(10px) saturate(1.4);
   color:#eaf3ff;
 }
 body.cinema-page .nav-toggle span{
@@ -450,11 +480,11 @@ body.cinema-page{padding-bottom:0!important}
     gap:2px!important;
     padding:10px!important;
     border-radius:20px!important;
-    background:rgba(7,12,20,.97)!important;
-    border:1px solid rgba(152,183,218,.18)!important;
-    box-shadow:0 22px 50px rgba(0,0,0,.66);
-    -webkit-backdrop-filter:blur(18px);
-    backdrop-filter:blur(18px);
+    background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03)),rgba(10,16,26,.72)!important;
+    border:1px solid rgba(255,255,255,.14)!important;
+    box-shadow:0 22px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12);
+    -webkit-backdrop-filter:blur(20px) saturate(1.6);
+    backdrop-filter:blur(20px) saturate(1.6);
   }
   body.cinema-page .navbar.nav-open .nav-links{display:flex!important}
   body.cinema-page .navbar.nav-open .nav-links > a,
@@ -516,11 +546,11 @@ body.main-page.cinema-page #announceBar.announce{
   flex-wrap:nowrap!important;
   justify-content:center;
   border-radius:999px!important;
-  border:1px solid rgba(152,183,218,.16)!important;
-  background:rgba(8,13,22,.72)!important;
-  -webkit-backdrop-filter:blur(12px);
-  backdrop-filter:blur(12px);
-  box-shadow:0 10px 26px rgba(0,0,0,.4)!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03)),rgba(10,16,26,.58)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(1.5);
+  backdrop-filter:blur(16px) saturate(1.5);
+  box-shadow:0 10px 26px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.12)!important;
   font-size:11px;
   color:#cfe0f0;
 }
@@ -541,7 +571,7 @@ body.main-page.cinema-page #announceBar.announce .announce-link{flex:none!import
 /* ---------- responsive type / composition --------------------------------- */
 @media (max-width:760px){
   body.cinema-page .eye-intro{
-    top:57%!important;
+    top:61%!important;
     width:94vw!important;
   }
   body.cinema-page .hero-wordmark{width:min(94vw,560px)}
@@ -582,7 +612,7 @@ body.main-page.cinema-page #announceBar.announce .announce-link{flex:none!import
 }
 
 @media (max-height:560px){
-  body.cinema-page .eye-intro{top:56%!important}
+  body.cinema-page .eye-intro{top:60%!important}
   body.cinema-page .hero-wordmark{width:min(66vw,700px)}
   body.cinema-page .hero-subtitle{margin-top:10px}
   body.cinema-page .eye-intro-actions{margin-top:12px}
@@ -599,6 +629,17 @@ body.main-page.cinema-page #announceBar.announce .announce-link{flex:none!import
   42%{opacity:.5}
   56%{opacity:1;filter:url(#heroGrain) blur(0) drop-shadow(0 14px 30px rgba(0,0,0,.72))}
   100%{opacity:1;transform:none;filter:url(#heroGrain) blur(0) drop-shadow(0 14px 30px rgba(0,0,0,.72))}
+}
+@keyframes hero-glitch{
+  /* mostly still and readable; brief digital bursts every few seconds */
+  0%,86%,100%{transform:none;opacity:1}
+  87%{transform:translate(-4px,1px) skewX(-2deg);opacity:.72}
+  88%{transform:translate(3px,-1px);opacity:.95}
+  89%{transform:translate(-2px,0) scaleX(1.012);opacity:.55}
+  90%{transform:none;opacity:1}
+  92%{transform:translate(2px,0);opacity:.85}
+  93%{transform:translate(-3px,1px) skewX(1.5deg);opacity:.68}
+  94%{transform:none;opacity:1}
 }
 @keyframes hero-rise{
   0%{opacity:0;transform:translateY(10px)}

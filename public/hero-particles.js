@@ -2,7 +2,10 @@
    Wigglesworth hero — point-cloud character
    Samples the supplied character art once, then paints it as a few thousand
    flickering, jittering particles. No libraries, no per-point state changes.
-   Falls back to the plain character image if anything is unavailable.
+   The photo stays hidden until the first particle frame is painted (no flash
+   of the plain image); it is only shown again if sampling fails/times out.
+   Moving the pointer through the cloud pushes the dots aside and lights a
+   soft glow under the cursor.
    ========================================================================== */
 (function () {
   var stage = document.querySelector('body.cinema-page .eye-stage');
@@ -12,7 +15,7 @@
 
   var ctx = null;
   try { ctx = canvas.getContext('2d', { alpha: true, desynchronized: true }); } catch (e) {}
-  if (!ctx) return;
+  if (!ctx) { stage.classList.add('no-particles'); return; }
 
   var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var W = 0, H = 0, dpr = 1;
@@ -20,6 +23,11 @@
   var COLORS = [];
   var count = 0, frame = 0, raf = 0, last = 0, started = false;
   var visible = true, dead = false;
+  /* pointer interaction (disabled under reduced motion) */
+  var pointerOn = false, px = -9999, py = -9999;
+  var PRADIUS = window.innerWidth < 700 ? 95 : 155;
+  var PR2 = PRADIUS * PRADIUS;
+  var bootTimer = 0;
   var JX = null, JY = null, SIN = null;
 
   /* ---------- lookup tables ------------------------------------------------ */
@@ -191,8 +199,34 @@
       var size = BS[i] * (0.74 + 0.78 * tw);
       var jx = JX[(i + frame * 5) & 63] * JITTER;
       var jy = JY[(i * 3 + frame * 7) & 63] * JITTER;
+      var x = SX[i] + jx;
+      var y = SY[i] + jy;
 
-      ctx.fillRect(SX[i] + jx, SY[i] + jy, size, size);
+      /* cursor stirs the cloud: nearby dots flee and swell */
+      if (pointerOn) {
+        var dx = x - px, dy = y - py;
+        var d2 = dx * dx + dy * dy;
+        if (d2 < PR2) {
+          var dist = Math.sqrt(d2) || 1;
+          var fall = 1 - dist / PRADIUS;
+          var push = fall * fall * 24;
+          x += (dx / dist) * push;
+          y += (dy / dist) * push;
+          size *= 1 + fall * 0.9;
+        }
+      }
+
+      ctx.fillRect(x, y, size, size);
+    }
+
+    /* soft light carried by the pointer */
+    if (pointerOn) {
+      var glow = ctx.createRadialGradient(px, py, 0, px, py, PRADIUS * 0.85);
+      glow.addColorStop(0, 'rgba(170,214,250,0.16)');
+      glow.addColorStop(0.55, 'rgba(120,180,240,0.06)');
+      glow.addColorStop(1, 'rgba(120,180,240,0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(px - PRADIUS, py - PRADIUS, PRADIUS * 2, PRADIUS * 2);
     }
 
     ctx.globalCompositeOperation = 'source-over';
@@ -200,9 +234,19 @@
   }
 
   function show() {
+    if (bootTimer) { clearTimeout(bootTimer); bootTimer = 0; }
+    stage.classList.remove('no-particles');
     if (!stage.classList.contains('is-particles')) {
       stage.classList.add('is-particles');
     }
+  }
+
+  /* sampling failed / image never arrived: reveal the photo (only path
+     that shows it; the common case paints particles before any photo) */
+  function fallback() {
+    if (started) return;
+    stage.classList.remove('is-particles');
+    stage.classList.add('no-particles');
   }
 
   function tick(ts) {
@@ -231,8 +275,8 @@
 
   /* ---------- init --------------------------------------------------------- */
   function init() {
-    if (dead) return;
-    if (!sample()) return;
+    if (dead) { fallback(); return; }
+    if (!sample()) { fallback(); return; }
     layout();
     paint();
     show();
@@ -252,7 +296,35 @@
     boot();
   } else {
     img.addEventListener('load', boot, { once: true });
-    img.addEventListener('error', function () { dead = true; }, { once: true });
+    img.addEventListener('error', function () { dead = true; fallback(); }, { once: true });
+    /* if the image stalls, don't leave a black void forever */
+    bootTimer = setTimeout(function () {
+      if (!started) fallback();
+    }, 5000);
+  }
+
+  /* ---------- pointer stirring -------------------------------------------- */
+  if (!reduce) {
+    var setPointer = function (e) {
+      var rect = stage.getBoundingClientRect();
+      px = e.clientX - rect.left;
+      py = e.clientY - rect.top;
+      pointerOn = true;
+      if (!started) return;
+      frame++;
+      paint();
+      if (visible && !document.hidden) start();
+    };
+    stage.addEventListener('pointermove', setPointer, { passive: true });
+    stage.addEventListener('pointerdown', setPointer, { passive: true });
+    stage.addEventListener('pointerleave', function () {
+      pointerOn = false;
+      px = -9999; py = -9999;
+      if (started && !reduce) { frame++; paint(); }
+    }, { passive: true });
+    stage.addEventListener('pointercancel', function () {
+      pointerOn = false; px = -9999; py = -9999;
+    }, { passive: true });
   }
 
   /* pause whenever the character is off-screen or the tab is hidden */
