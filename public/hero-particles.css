@@ -81,7 +81,7 @@ body.cinema-page .eye-copy{
 body.cinema-page .eye-intro{
   position:absolute!important;
   left:50%!important;
-  top:66%!important;
+  top:72%!important;
   bottom:auto!important;
   transform:translate(-50%,-50%)!important;
   width:min(94vw,1240px)!important;
@@ -289,15 +289,14 @@ body.cinema-page .navbar .nav-inner{
   display:flex!important;
   align-items:center;
   gap:14px!important;
-  max-width:1020px;
-  height:auto;
+  max-width:1040px;
+  height:52px;
   margin:0 auto;
-  padding:0!important;
-  /* no single bar: the nav is separate floating glass islands (avatar /
-     links / actions) so it does not read as one Gilla-style pill */
-  background:none!important;
-  border:0!important;
-  box-shadow:none!important;
+  padding:6px 8px!important;
+  /* one flat matte bar — plain surfaces, no glass/blur/glow treatment */
+  background:rgba(9,12,17,.92)!important;
+  border:1px solid rgba(255,255,255,.08)!important;
+  box-shadow:0 6px 20px rgba(0,0,0,.35)!important;
   -webkit-backdrop-filter:none!important;
   backdrop-filter:none!important;
 }
@@ -305,13 +304,13 @@ body.cinema-page .navbar .nav-inner{
 body.cinema-page .brand{
   flex:0 0 auto;
   margin:0!important;
-  padding:5px!important;
+  padding:0!important;
   border-radius:999px;
-  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03)),rgba(10,16,26,.48);
-  border:1px solid rgba(255,255,255,.15);
-  box-shadow:0 10px 28px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.13);
-  -webkit-backdrop-filter:blur(20px) saturate(1.6);
-  backdrop-filter:blur(20px) saturate(1.6);
+  background:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
   gap:0!important;
   font-size:0!important;
   color:transparent!important;
@@ -342,13 +341,13 @@ body.cinema-page .nav-links{
   justify-content:center;
   gap:2px;
   margin:0 auto!important;
-  padding:5px!important;
+  padding:0!important;
   border-radius:999px!important;
-  background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03)),rgba(10,16,26,.46)!important;
-  border:1px solid rgba(255,255,255,.14)!important;
-  box-shadow:0 12px 34px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.12)!important;
-  -webkit-backdrop-filter:blur(20px) saturate(1.6)!important;
-  backdrop-filter:blur(20px) saturate(1.6)!important;
+  background:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
 }
 body.cinema-page .nav-links a{
   position:relative;
@@ -382,9 +381,9 @@ body.cinema-page .nav-links a:focus-visible::before{transform:scaleX(1)}
 body.cinema-page .nav-links a:focus-visible{outline:2px solid rgba(185,222,245,.85);outline-offset:2px}
 body.cinema-page .nav-links a:hover,
 body.cinema-page .nav-links a:focus-visible{
-  background:rgba(255,255,255,.07);
-  border-color:rgba(255,255,255,.10);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.10);
+  background:none;
+  border-color:transparent;
+  box-shadow:none;
   color:#fff!important;
 }
 body.cinema-page .nav-links a[aria-current="location"],
@@ -432,7 +431,7 @@ body.cinema-page .journey-utilities button{
   cursor:pointer;
   white-space:nowrap;
 }
-body.cinema-page .journey-utilities button:hover{background:rgba(255,255,255,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);color:#fff!important}
+body.cinema-page .journey-utilities button:hover{background:none;box-shadow:none;color:#fff!important}
 
 body.cinema-page .nav-actions{
   flex:0 0 auto;
@@ -451,9 +450,9 @@ body.cinema-page .cinema-play-nav{
   height:38px!important;
   padding:0 20px!important;
   border-radius:999px!important;
-  border:1px solid rgba(255,255,255,.65)!important;
-  /* ivory glass — deliberately not the reference site's blue pill */
-  background:linear-gradient(180deg,rgba(250,244,232,.97),rgba(219,208,188,.94))!important;
+  border:1px solid rgba(255,255,255,.35)!important;
+  /* flat ivory — a plain solid button, no gradient/glass/glow */
+  background:#ede6d6!important;
   color:#141b28!important;
   font-family:var(--font-sans,"Manrope",sans-serif);
   font-size:11.5px;
@@ -462,12 +461,12 @@ body.cinema-page .cinema-play-nav{
   text-transform:none;
   text-decoration:none;
   white-space:nowrap;
-  box-shadow:0 10px 26px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.9);
-  -webkit-backdrop-filter:blur(12px) saturate(1.3);
-  backdrop-filter:blur(12px) saturate(1.3);
-  transition:filter .2s ease,transform .2s ease,background .2s ease;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  transition:background .15s ease;
 }
-body.cinema-page .cinema-play-nav:hover{filter:brightness(1.04);transform:translateY(-1px);background:linear-gradient(180deg,#ffffff,rgba(232,222,202,.96))!important}
+body.cinema-page .cinema-play-nav:hover{background:#fff!important}
 body.cinema-page .cinema-play-nav:focus-visible{outline:2px solid rgba(185,222,245,.9);outline-offset:2px}
 body.cinema-page .journey-signin{
   display:inline-flex!important;
@@ -478,14 +477,14 @@ body.cinema-page .journey-signin{
   min-width:38px!important;
   padding:0!important;
   border-radius:50%!important;
-  background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.05)),rgba(10,16,26,.48)!important;
-  border:1px solid rgba(255,255,255,.17)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 22px rgba(0,0,0,.40);
-  -webkit-backdrop-filter:blur(10px) saturate(1.4);
-  backdrop-filter:blur(10px) saturate(1.4);
+  background:rgba(255,255,255,.06)!important;
+  border:1px solid rgba(255,255,255,.10)!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
   color:rgba(224,236,249,.82)!important;
 }
-body.cinema-page .journey-signin:hover{background:rgba(255,255,255,.15)!important}
+body.cinema-page .journey-signin:hover{background:rgba(255,255,255,.12)!important}
 body.cinema-page .journey-signin span{display:none!important}
 body.cinema-page .journey-signin .j-icon{width:17px;height:17px;display:block}
 body.cinema-page .nav-toggle{
@@ -496,11 +495,11 @@ body.cinema-page .nav-toggle{
   width:38px;height:38px;
   padding:0;
   border-radius:50%;
-  background:rgba(255,255,255,.08)!important;
-  border:1px solid rgba(255,255,255,.16)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.13);
-  -webkit-backdrop-filter:blur(10px) saturate(1.4);
-  backdrop-filter:blur(10px) saturate(1.4);
+  background:rgba(255,255,255,.06)!important;
+  border:1px solid rgba(255,255,255,.10)!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
   color:#eaf3ff;
 }
 body.cinema-page .nav-toggle span{
@@ -524,11 +523,11 @@ body.cinema-page{padding-bottom:0!important}
     gap:2px!important;
     padding:10px!important;
     border-radius:20px!important;
-    background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03)),rgba(10,16,26,.72)!important;
-    border:1px solid rgba(255,255,255,.14)!important;
-    box-shadow:0 22px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12);
-    -webkit-backdrop-filter:blur(20px) saturate(1.6);
-    backdrop-filter:blur(20px) saturate(1.6);
+    background:rgba(9,12,17,.97)!important;
+    border:1px solid rgba(255,255,255,.08)!important;
+    box-shadow:0 18px 40px rgba(0,0,0,.5);
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
   }
   body.cinema-page .navbar.nav-open .nav-links{display:flex!important}
   body.cinema-page .navbar.nav-open .nav-links > a,
@@ -575,28 +574,29 @@ body.cinema-page{padding-bottom:0!important}
   body.cinema-page .eye-scroll{display:inline-flex!important}
 }
 
-/* announcement becomes a slim chip under the pill, only when the app shows it.
-   ID+class selector with !important beats editor-design.css's full-width bar. */
+/* announcement: flat chip pinned top-right under the nav (moved off the
+   character's head), only when the app shows it. ID+class + !important
+   beats editor-design.css's full-width bar. */
 body.main-page.cinema-page #announceBar.announce{
   position:fixed!important;
-  top:82px!important;
-  left:50%!important;
-  right:auto!important;
-  transform:translateX(-50%)!important;
+  top:78px!important;
+  left:auto!important;
+  right:16px!important;
+  transform:none!important;
   z-index:100;
   width:auto!important;
-  max-width:calc(100vw - 30px)!important;
+  max-width:calc(100vw - 32px)!important;
   min-height:0!important;
   margin:0!important;
-  padding:8px 16px!important;
+  padding:8px 14px!important;
   flex-wrap:nowrap!important;
-  justify-content:center;
-  border-radius:999px!important;
-  border:1px solid rgba(255,255,255,.14)!important;
-  background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03)),rgba(10,16,26,.58)!important;
-  -webkit-backdrop-filter:blur(16px) saturate(1.5);
-  backdrop-filter:blur(16px) saturate(1.5);
-  box-shadow:0 10px 26px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.12)!important;
+  justify-content:flex-end;
+  border-radius:8px!important;
+  border:1px solid rgba(255,255,255,.08)!important;
+  background:rgba(9,12,17,.92)!important;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+  box-shadow:0 6px 18px rgba(0,0,0,.35)!important;
   font-size:11px;
   color:#cfe0f0;
 }
@@ -617,7 +617,7 @@ body.main-page.cinema-page #announceBar.announce .announce-link{flex:none!import
 /* ---------- responsive type / composition --------------------------------- */
 @media (max-width:760px){
   body.cinema-page .eye-intro{
-    top:64%!important;
+    top:69%!important;
     width:94vw!important;
   }
   body.cinema-page .hero-wordmark{width:min(94vw,560px)}
@@ -648,7 +648,7 @@ body.main-page.cinema-page #announceBar.announce .announce-link{flex:none!import
   body.cinema-page .cinema-play-nav{height:34px!important;padding:0 13px!important;font-size:10.5px}
   body.cinema-page .journey-signin{width:34px;height:34px;flex-basis:34px!important;min-width:34px!important}
   body.cinema-page .nav-toggle{width:34px;height:34px}
-  body.main-page.cinema-page #announceBar.announce{top:70px!important;font-size:10px;padding:7px 12px!important}
+  body.main-page.cinema-page #announceBar.announce{top:66px!important;left:10px!important;right:10px!important;max-width:none!important;font-size:10px;padding:7px 12px!important;justify-content:center}
   body.main-page.cinema-page #announceBar.announce .announce-message{font-size:11px!important}
   body.cinema-page .eye-scroll{bottom:max(12px,env(safe-area-inset-bottom))!important}
 }
@@ -659,7 +659,7 @@ body.main-page.cinema-page #announceBar.announce .announce-link{flex:none!import
 }
 
 @media (max-height:560px){
-  body.cinema-page .eye-intro{top:62%!important}
+  body.cinema-page .eye-intro{top:66%!important}
   body.cinema-page .hero-wordmark{width:min(66vw,700px)}
   body.cinema-page .hero-subtitle{margin-top:10px}
   body.cinema-page .eye-intro-actions{margin-top:12px}

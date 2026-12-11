@@ -4,8 +4,9 @@
    flickering, jittering particles. No libraries, no per-point state changes.
    The photo stays hidden until the first particle frame is painted (no flash
    of the plain image); it is only shown again if sampling fails/times out.
-   Moving the pointer through the cloud pushes the dots aside and lights a
-   soft glow under the cursor.
+   The dots follow the pointer very slowly and gently: the pointer target is
+   heavily smoothed each frame and nearby dots are only nudged a few pixels
+   toward it (no scattering, no glow).
    ========================================================================== */
 (function () {
   var stage = document.querySelector('body.cinema-page .eye-stage');
@@ -23,9 +24,12 @@
   var COLORS = [];
   var count = 0, frame = 0, raf = 0, last = 0, started = false;
   var visible = true, dead = false;
-  /* pointer interaction (disabled under reduced motion) */
+  /* slow pointer follow (disabled under reduced motion):
+     px,py = raw target; fx,fy = heavily smoothed follow point that lags
+     far behind the mouse; fStr = 0..1 influence, ramps in/out gently */
   var pointerOn = false, px = -9999, py = -9999;
-  var PRADIUS = window.innerWidth < 700 ? 95 : 155;
+  var fx = -9999, fy = -9999, fStr = 0;
+  var PRADIUS = window.innerWidth < 700 ? 120 : 170;
   var PR2 = PRADIUS * PRADIUS;
   var bootTimer = 0;
   var JX = null, JY = null, SIN = null;
@@ -181,6 +185,26 @@
 
   /* ---------- painting ----------------------------------------------------- */
   function paint() {
+    /* ease the follow point toward the mouse (tiny step per frame = slow,
+       trailing movement) and fade influence in/out gradually */
+    if (!reduce && pointerOn) {
+      if (fx < -9000) { fx = px; fy = py; }
+      fx += (px - fx) * 0.045;
+      fy += (py - fy) * 0.045;
+      fStr = Math.min(1, fStr + 0.015);
+    } else if (fStr > 0.002) {
+      fStr *= 0.94;
+      if (fStr <= 0.002) fStr = 0;
+    } else {
+      fStr = 0;
+    }
+    /* whole-cloud drift toward the followed point is only a couple of px */
+    var gx = 0, gy = 0;
+    if (fStr > 0.01 && fx > -9000) {
+      gx = Math.max(-3, Math.min(3, (fx - W * 0.5) * 0.006 * fStr));
+      gy = Math.max(-3, Math.min(3, (fy - H * 0.5) * 0.006 * fStr));
+    }
+
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     ctx.globalCompositeOperation = 'lighter';
@@ -202,31 +226,20 @@
       var x = SX[i] + jx;
       var y = SY[i] + jy;
 
-      /* cursor stirs the cloud: nearby dots flee and swell */
-      if (pointerOn) {
-        var dx = x - px, dy = y - py;
+      /* dots near the followed point are drawn gently toward it */
+      if (fStr > 0.01 && fx > -9000) {
+        var dx = fx - x, dy = fy - y;
         var d2 = dx * dx + dy * dy;
         if (d2 < PR2) {
           var dist = Math.sqrt(d2) || 1;
           var fall = 1 - dist / PRADIUS;
-          var push = fall * fall * 24;
-          x += (dx / dist) * push;
-          y += (dy / dist) * push;
-          size *= 1 + fall * 0.9;
+          var pull = fall * fall * 9 * fStr;
+          x += (dx / dist) * pull;
+          y += (dy / dist) * pull;
         }
       }
 
-      ctx.fillRect(x, y, size, size);
-    }
-
-    /* soft light carried by the pointer */
-    if (pointerOn) {
-      var glow = ctx.createRadialGradient(px, py, 0, px, py, PRADIUS * 0.85);
-      glow.addColorStop(0, 'rgba(170,214,250,0.16)');
-      glow.addColorStop(0.55, 'rgba(120,180,240,0.06)');
-      glow.addColorStop(1, 'rgba(120,180,240,0)');
-      ctx.fillStyle = glow;
-      ctx.fillRect(px - PRADIUS, py - PRADIUS, PRADIUS * 2, PRADIUS * 2);
+      ctx.fillRect(x + gx, y + gy, size, size);
     }
 
     ctx.globalCompositeOperation = 'source-over';
@@ -303,27 +316,25 @@
     }, 5000);
   }
 
-  /* ---------- pointer stirring -------------------------------------------- */
+  /* ---------- pointer follow (slow, gentle) ------------------------------- */
   if (!reduce) {
     var setPointer = function (e) {
       var rect = stage.getBoundingClientRect();
       px = e.clientX - rect.left;
       py = e.clientY - rect.top;
+      if (fx < -9000) { fx = px; fy = py; }
       pointerOn = true;
-      if (!started) return;
-      frame++;
-      paint();
-      if (visible && !document.hidden) start();
+      /* no immediate paint: the rAF loop eases fx,fy toward px,py slowly */
+      if (started && visible && !document.hidden) start();
     };
     stage.addEventListener('pointermove', setPointer, { passive: true });
     stage.addEventListener('pointerdown', setPointer, { passive: true });
     stage.addEventListener('pointerleave', function () {
-      pointerOn = false;
-      px = -9999; py = -9999;
-      if (started && !reduce) { frame++; paint(); }
+      pointerOn = false; /* fStr decays inside paint() over several frames */
+      if (started && visible && !document.hidden) start();
     }, { passive: true });
     stage.addEventListener('pointercancel', function () {
-      pointerOn = false; px = -9999; py = -9999;
+      pointerOn = false;
     }, { passive: true });
   }
 
