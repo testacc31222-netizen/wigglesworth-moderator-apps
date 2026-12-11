@@ -602,7 +602,7 @@ input:focus,textarea:focus,select:focus{border-color:rgba(193,74,84,.78);box-sha
 <script src="/portal-ui.js?v=20261112" defer></script>
 <link rel="stylesheet" href="/cinema.css?v=20261113b">
 <script src="/cinema.js?v=campaign-20261113" defer></script>
-<script src="/dotted-intro.js?v=20261209d" defer></script>
+<script src="/hero-particles.js?v=20261210c" defer></script>
 <script src="/polish.js?v=20261207a" defer></script>
 <link rel="stylesheet" href="/staff-workspace.css?v=20261113">
 <link rel="stylesheet" href="/staff-profiles.css?v=20261208a">
@@ -614,7 +614,7 @@ input:focus,textarea:focus,select:focus{border-color:rgba(193,74,84,.78);box-sha
 <link rel="stylesheet" href="/polish.css?v=20261129d">
 <link rel="stylesheet" href="/role-glow.css?v=1">
 <link rel="stylesheet" href="/editor-design.css?v=20261208b">
-<link rel="stylesheet" href="/dotted-intro.css?v=20261209d">
+<link rel="stylesheet" href="/hero-particles.css?v=20261210c">
 </head>
 <body class="main-page journey-page portal-refresh calm-page cinema-page"><a class="journey-skip" href="#main">Skip to content</a>
 <script>
@@ -668,7 +668,7 @@ setTimeout(function(){if(!window.__booted)window.__showFatal('Taking too long to
 </span>
 </button>
 <a class="brand" href="#apply" aria-label="Wigglesworth Applications home">
-<span class="calm-monogram" aria-hidden="true">W</span>
+<span class="calm-monogram" aria-hidden="true"><img class="brand-avatar" src="/wigglesworth-character.png" alt=""></span>
 <span>Wigglesworth <small>Applications</small>
 </span>
 </a>
@@ -783,26 +783,25 @@ setTimeout(function(){if(!window.__booted)window.__showFatal('Taking too long to
 
 
 
-<section class="gilla-intro" id="intro" aria-label="Wigglesworth">
-<div class="gilla-stage">
-<img class="gilla-fallback" src="/wigglesworth-wiggler.webp" alt="" aria-hidden="true" fetchpriority="high">
-<canvas class="gilla-canvas" data-source="/wigglesworth-wiggler.webp" aria-hidden="true"></canvas>
-<div class="gilla-title"><img class="gilla-word" src="/wigglesworth-handwriting.png" alt="wigglesworth" width="902" height="198"></div>
-</div>
-<span class="gilla-scroll" aria-hidden="true"><svg viewBox="0 0 24 16" width="26" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l8 8 8-8"/></svg></span>
-<p class="gilla-sr">Scroll down to enter Wigglesworth.</p>
-</section>
+
 <section class="eye-journey" id="apply" aria-labelledby="journeyHeading"><span id="discover" class="discover-anchor" aria-hidden="true"></span>
+<svg class="hero-defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="heroGrain" x="-6%" y="-10%" width="112%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" seed="11" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <div class="eye-stage">
-<img class="eye-character" src="/wigglesworth-character.png" width="1254" height="1254" alt="Wigglesworth character" fetchpriority="high">
-<div class="eye-copy"><h1 id="journeyHeading"><span>A world</span><span>of our own.</span></h1>
-<div class="eye-intro"><p>Step into Wigglesworth.<br>Be part of what comes next.</p><div class="eye-intro-actions"><a class="hero-discover" href="#game-world">Discover Wigglesworth <span aria-hidden="true">↓</span></a><a id="applyBtn" data-dkey="applyBtn" href="#roleMenu" data-journey-link>Join the Team ↗</a></div></div></div>
+<img class="eye-character" src="/wiggle-hero.png" width="1254" height="1254" alt="Wigglesworth character" fetchpriority="high">
+<canvas class="hero-particles" aria-hidden="true"></canvas>
+<span class="hero-vignette" aria-hidden="true"></span>
+<span class="hero-grain" aria-hidden="true"></span>
+<div class="eye-copy"><h1 id="journeyHeading" class="hero-sr">Wigglesworth</h1>
+<div class="eye-intro">
+<img class="hero-wordmark" src="/wigglesworth-handwriting.png" alt="" width="902" height="198" aria-hidden="true">
+<p class="hero-subtitle">Multiplayer VR · Meta Quest · Early access</p>
+<div class="eye-intro-actions"><a class="hero-discover" href="https://www.meta.com/en-gb/experiences/wigglesworth/25557330417282971/" target="_blank" rel="noopener noreferrer">Get it on Meta Quest <span aria-hidden="true">↗</span></a><a id="applyBtn" data-dkey="applyBtn" class="hero-join" href="#roleMenu" data-journey-link>Join the team <span aria-hidden="true">›</span></a></div>
+</div></div>
 <div class="eye-darkness" aria-hidden="true"></div><div class="eye-passage" aria-hidden="true">A little closer.</div>
 <a class="eye-skip" href="#game-world">Skip the entrance ↓</a>
 <video class="eye-gameplay" id="heroGameplay" data-silent-video data-src="/wigglesworth-gameplay.mp4" poster="/wigglesworth-gameplay-poster.png" muted loop playsinline preload="none" aria-label="Wigglesworth gameplay, silent"></video>
 <div class="eye-film-controls"><span>Wigglesworth / In game</span><button id="heroPlayback" type="button" data-video-control="heroGameplay">Play gameplay</button></div>
-
-<button class="eye-scroll" type="button">Scroll to enter <span aria-hidden="true">↓</span></button>
+<button class="eye-scroll" type="button" aria-label="Scroll to explore Wigglesworth"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
 </div></section>
 <section class="journey-config" aria-label="Community announcements">
 <img id="bannerImg" class="heroimg" style="display:none" alt="Community banner">
@@ -1398,4 +1397,6 @@ document.addEventListener('keydown',function(e){
 </script>
 </body>
 </html>
+
+
 
