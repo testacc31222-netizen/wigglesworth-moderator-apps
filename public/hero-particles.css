@@ -499,25 +499,44 @@ body.cinema-page{padding-bottom:0!important}
   body.cinema-page .eye-scroll{display:inline-flex!important}
 }
 
-/* announcement becomes a slim chip under the pill, only when the app shows it */
-body.cinema-page .announce{
-  position:fixed;
-  top:82px;
-  left:50%;
-  transform:translateX(-50%);
+/* announcement becomes a slim chip under the pill, only when the app shows it.
+   ID+class selector with !important beats editor-design.css's full-width bar. */
+body.main-page.cinema-page #announceBar.announce{
+  position:fixed!important;
+  top:82px!important;
+  left:50%!important;
+  right:auto!important;
+  transform:translateX(-50%)!important;
   z-index:100;
-  width:auto;
-  max-width:calc(100vw - 30px);
-  padding:8px 15px;
-  border-radius:999px;
-  border:1px solid rgba(152,183,218,.16);
-  background:rgba(8,13,22,.72);
+  width:auto!important;
+  max-width:calc(100vw - 30px)!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:8px 16px!important;
+  flex-wrap:nowrap!important;
+  justify-content:center;
+  border-radius:999px!important;
+  border:1px solid rgba(152,183,218,.16)!important;
+  background:rgba(8,13,22,.72)!important;
   -webkit-backdrop-filter:blur(12px);
   backdrop-filter:blur(12px);
-  box-shadow:0 10px 26px rgba(0,0,0,.4);
+  box-shadow:0 10px 26px rgba(0,0,0,.4)!important;
   font-size:11px;
   color:#cfe0f0;
 }
+body.main-page.cinema-page #announceBar.announce .announce-message{
+  flex:0 1 auto!important;
+  font-family:var(--font-sans,"Manrope",system-ui,sans-serif)!important;
+  font-size:12px!important;
+  font-weight:600;
+  line-height:1.4;
+  color:#e6f0fa;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+body.main-page.cinema-page #announceBar.announce .announce-tag{font-size:9px!important}
+body.main-page.cinema-page #announceBar.announce .announce-link{flex:none!important;margin-left:0!important}
 
 /* ---------- responsive type / composition --------------------------------- */
 @media (max-width:760px){
@@ -552,7 +571,8 @@ body.cinema-page .announce{
   body.cinema-page .cinema-play-nav{height:34px!important;padding:0 13px!important;font-size:10.5px}
   body.cinema-page .journey-signin{width:34px;height:34px;flex-basis:34px!important;min-width:34px!important}
   body.cinema-page .nav-toggle{width:34px;height:34px}
-  body.cinema-page .announce{top:70px;font-size:10px;padding:7px 12px}
+  body.main-page.cinema-page #announceBar.announce{top:70px!important;font-size:10px;padding:7px 12px!important}
+  body.main-page.cinema-page #announceBar.announce .announce-message{font-size:11px!important}
   body.cinema-page .eye-scroll{bottom:max(12px,env(safe-area-inset-bottom))!important}
 }
 
