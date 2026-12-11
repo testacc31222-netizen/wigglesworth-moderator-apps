@@ -303,6 +303,7 @@ body.cinema-page .navbar .nav-inner{
 
 body.cinema-page .brand{
   flex:0 0 auto;
+  order:1;
   margin:0!important;
   padding:0!important;
   border-radius:999px;
@@ -337,10 +338,11 @@ body.cinema-page .nav-links{
   position:static!important;
   display:flex!important;
   flex:0 1 auto;
+  order:3;
   align-items:center;
   justify-content:center;
   gap:2px;
-  margin:0 auto!important;
+  margin:0 0 0 auto!important;
   padding:0!important;
   border-radius:999px!important;
   background:none!important;
@@ -407,7 +409,9 @@ body.cinema-page .nav-links .j-icon{display:none!important}
 body.cinema-page .journey-ornament{display:none!important}
 
 body.cinema-page .journey-utilities{
-  display:flex!important;
+  /* Staff workspace lives further down the page — keep it out of the top nav
+     (element stays in the DOM so journey.js handlers still bind). */
+  display:none!important;
   align-items:center;
   gap:0;
   margin:0 2px 0 8px;
@@ -435,6 +439,7 @@ body.cinema-page .journey-utilities button:hover{background:none;box-shadow:none
 
 body.cinema-page .nav-actions{
   flex:0 0 auto;
+  order:2;
   position:static!important;
   right:auto!important;
   margin-left:0!important;
@@ -567,19 +572,19 @@ body.cinema-page{padding-bottom:0!important}
   body.cinema-page .navbar.nav-open .nav-links a::before,
   body.cinema-page .navbar.nav-open .nav-links a::after{display:none!important}
   body.cinema-page .navbar .nav-inner{gap:8px;height:auto;padding:0!important}
-  body.cinema-page .brand{position:static!important;left:auto!important;transform:none!important;margin:0 auto 0 0!important;order:0}
+  body.cinema-page .brand{position:static!important;left:auto!important;transform:none!important;margin:0!important;order:1}
   body.cinema-page .nav-actions{order:2}
-  body.cinema-page .nav-toggle{order:3;flex:0 0 auto!important}
+  body.cinema-page .nav-toggle{order:3;flex:0 0 auto!important;margin-left:auto!important}
   body.cinema-page .cinema-play-nav{height:38px!important;padding:0 15px!important}
   body.cinema-page .eye-scroll{display:inline-flex!important}
 }
 
-/* announcement: flat chip pinned top-right under the nav (moved off the
-   character's head), only when the app shows it. ID+class + !important
-   beats editor-design.css's full-width bar. */
+/* announcement: flat chip pinned bottom-right, only when the app shows it.
+   ID+class + !important beats editor-design.css's full-width bar. */
 body.main-page.cinema-page #announceBar.announce{
   position:fixed!important;
-  top:78px!important;
+  top:auto!important;
+  bottom:max(18px,env(safe-area-inset-bottom))!important;
   left:auto!important;
   right:16px!important;
   transform:none!important;
@@ -648,7 +653,7 @@ body.main-page.cinema-page #announceBar.announce .announce-link{flex:none!import
   body.cinema-page .cinema-play-nav{height:34px!important;padding:0 13px!important;font-size:10.5px}
   body.cinema-page .journey-signin{width:34px;height:34px;flex-basis:34px!important;min-width:34px!important}
   body.cinema-page .nav-toggle{width:34px;height:34px}
-  body.main-page.cinema-page #announceBar.announce{top:66px!important;left:10px!important;right:10px!important;max-width:none!important;font-size:10px;padding:7px 12px!important;justify-content:center}
+  body.main-page.cinema-page #announceBar.announce{top:auto!important;bottom:max(58px,env(safe-area-inset-bottom))!important;left:auto!important;right:10px!important;max-width:74vw!important;font-size:10px;padding:7px 12px!important;justify-content:flex-end}
   body.main-page.cinema-page #announceBar.announce .announce-message{font-size:11px!important}
   body.cinema-page .eye-scroll{bottom:max(12px,env(safe-area-inset-bottom))!important}
 }
