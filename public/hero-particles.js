@@ -4,9 +4,9 @@
    flickering, jittering particles. No libraries, no per-point state changes.
    The photo stays hidden until the first particle frame is painted (no flash
    of the plain image); it is only shown again if sampling fails/times out.
-   The dots follow the pointer very slowly and gently: the pointer target is
-   heavily smoothed each frame and nearby dots are only nudged a few pixels
-   toward it (no scattering, no glow).
+   The dots follow the pointer immediately: the follow point tracks the
+   mouse with no lag, and nearby dots (within PRADIUS) are gently nudged
+   a few pixels toward it (no scattering, no glow).
    ========================================================================== */
 (function () {
   var stage = document.querySelector('body.cinema-page .eye-stage');
@@ -24,12 +24,12 @@
   var COLORS = [];
   var count = 0, frame = 0, raf = 0, last = 0, started = false;
   var visible = true, dead = false;
-  /* slow pointer follow (disabled under reduced motion):
-     px,py = raw target; fx,fy = heavily smoothed follow point that lags
-     far behind the mouse; fStr = 0..1 influence, ramps in/out gently */
+  /* pointer follow (disabled under reduced motion):
+     px,py = raw target; fx,fy tracked immediately (no lag);
+     fStr = 0..1 influence, fades in/out quickly */
   var pointerOn = false, px = -9999, py = -9999;
   var fx = -9999, fy = -9999, fStr = 0;
-  var PRADIUS = window.innerWidth < 700 ? 120 : 170;
+  var PRADIUS = window.innerWidth < 700 ? 190 : 300;
   var PR2 = PRADIUS * PRADIUS;
   var bootTimer = 0;
   var JX = null, JY = null, SIN = null;
@@ -185,21 +185,19 @@
 
   /* ---------- painting ----------------------------------------------------- */
   function paint() {
-    /* ease the follow point toward the mouse (tiny step per frame = slow,
-       trailing movement) and fade influence in/out gradually */
+    /* follow point tracks the mouse immediately (no lag); influence fades
+       in/out quickly so it never feels delayed */
     if (!reduce && pointerOn) {
-      if (fx < -9000) { fx = px; fy = py; }
-      fx += (px - fx) * 0.055;
-      fy += (py - fy) * 0.055;
-      fStr = Math.min(1, fStr + 0.025);
+      fx = px; fy = py;
+      fStr = Math.min(1, fStr + 0.25);
     } else if (fStr > 0.002) {
-      fStr *= 0.94;
+      fStr *= 0.8;
       if (fStr <= 0.002) fStr = 0;
     } else {
       fStr = 0;
     }
-    /* The whole cloud slowly follows the mouse's direction from screen
-       centre — a lagged offset plus a tiny turn toward the cursor, like
+    /* The whole cloud follows the mouse's direction from screen centre
+       immediately — an offset plus a tiny turn toward the cursor, like
        the reference model shifting as you move around it. Fades out
        smoothly when the mouse leaves. */
     var gx = 0, gy = 0, cosr = 1, sinr = 0;
@@ -331,7 +329,7 @@
     }, 5000);
   }
 
-  /* ---------- pointer follow (slow, gentle) ------------------------------- */
+  /* ---------- pointer follow (immediate, gentle) -------------------------- */
   if (!reduce) {
     var setPointer = function (e) {
       var rect = stage.getBoundingClientRect();
@@ -339,7 +337,7 @@
       py = e.clientY - rect.top;
       if (fx < -9000) { fx = px; fy = py; }
       pointerOn = true;
-      /* no immediate paint: the rAF loop eases fx,fy toward px,py slowly */
+      /* no immediate paint: the rAF loop picks up px,py this frame (no lag) */
       if (started && visible && !document.hidden) start();
     };
     stage.addEventListener('pointermove', setPointer, { passive: true });
